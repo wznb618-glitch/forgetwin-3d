@@ -18,7 +18,7 @@ Turn 2D CAD layouts, packaging machinery specs, and MES/ERP workflows into **sin
   - 12 Factory Infrastructure L0 assets (48×30×8m steel hall, AGV/AMR, electric forklift, pallet racks, Andon tower, video wall)
   - Dual LOD (`.glb` + `.lod2.glb`), Meshopt + WebP PBR textures, Three.js Y-up floor origin, OPC UA / EUROMAP 77 semantic JSON
 
-## Commercial Licensing & Custom Simulators
-- **Custom 3D Pre-Sales Line Simulators**: Starting at **$1,490 USD** (3–10 business days, free 48h 1-station POC)
-- **Digital Asset Packs & Pro Source Templates**: **$69 – $299 USD** (Royalty-free commercial license)
+## Commercial Licensing & Custom Simulators (Launch Pricing)
+- **Custom 3D Pre-Sales Line Simulators**: Starting at **$490 USD** (Branded Pilot) / **$1,290 USD** (Custom Line) / **$2,990+ USD** (Full Digital Factory, free 48h 1-station POC)
+- **Digital Asset Packs & Pro Source Templates**: **$19 – $49 USD** ($99 Studio + Blender source, royalty-free commercial license)
 - **Contact**: `wzw618618@gmail.com`
