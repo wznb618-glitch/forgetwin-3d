@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ForgeTwin Studio · Interactive 3D Industrial Sales Simulators &amp; Digital Twin Assets</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d63b24'/%3E%3Crect x='7' y='19' width='18' height='6' rx='2' fill='%23f5bc1b'/%3E%3Ccircle cx='16' cy='11' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <meta name="description" content="Turn 2D CAD drawings and automation proposals into interactive, single-file WebGL 3D simulators in 3-7 days. Starting at $490 USD." />
+  <meta name="description" content="Turn 2D CAD drawings, packaging machinery specs, and MES/ERP workflows into interactive single-file WebGL 3D simulators in 3-7 days. Starting at $490 USD." />
   <style>
     :root {
       --bg: #f6f2e8;
       --paper: #ffffff;
       --paper-warm: #fffdf8;
+      --paper-tint: #faf6ec;
       --stripe: #ebe4d4;
       --border: #dfd6c5;
+      --border-strong: #cfc3ae;
       --ink: #241f1a;
       --muted: #665c50;
       --red: #d63b24;
@@ -20,20 +22,22 @@
       --red-soft: #fdece8;
       --yellow: #f4b71a;
       --yellow-soft: #fff6d6;
-      --yellow-ink: #805600;
+      --yellow-border: #ecc65a;
+      --yellow-ink: #7a5200;
       --green: #1e7a52;
+      --green-soft: #e9f6ef;
       --shadow: 0 12px 32px rgba(72, 54, 30, 0.08);
+      --shadow-lg: 0 18px 46px rgba(82, 60, 32, 0.13);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        linear-gradient(180deg, #fffdf7 0%, var(--bg) 38%, #f2ede1 100%);
+      background: linear-gradient(180deg, #fffdf7 0%, var(--bg) 36%, #f2ede1 100%);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.58;
     }
-    /* Subtle industrial floor stripe accent at top */
+
     .hazard-bar {
       height: 5px;
       background: repeating-linear-gradient(
@@ -44,14 +48,15 @@
         var(--yellow) 28px
       );
     }
+
     .nav {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 253, 248, 0.94);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 253, 248, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 13px 20px;
+      max-width: 1220px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .logo {
@@ -70,130 +75,395 @@
     }
     .logo-mark::before {
       content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: #fff; position: absolute; top: 5px;
+      background: #ffffff; position: absolute; top: 5px;
     }
-    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: #4a4238; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #4a4238; text-decoration: none; font-size: 13.5px; font-weight: 650; transition: color .14s; }
     .nav-links a:hover { color: var(--red); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 11px 19px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      padding: 10px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
       text-decoration: none; cursor: pointer; transition: .16s;
       border: 1.5px solid var(--border); color: var(--ink); background: var(--paper);
       box-shadow: 0 2px 6px rgba(60, 44, 24, 0.05);
+      font-family: inherit;
     }
     .btn:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
     .btn.primary {
       background: linear-gradient(135deg, var(--red), #e34c2b);
-      border-color: transparent; color: #fff;
-      box-shadow: 0 8px 20px rgba(214, 59, 36, 0.26);
+      border-color: transparent; color: #ffffff;
+      box-shadow: 0 8px 20px rgba(214, 59, 36, 0.25);
     }
-    .btn.primary:hover { background: var(--red-dark); color: #fff; }
+    .btn.primary:hover { background: var(--red-dark); color: #ffffff; }
     .btn.yellow {
       background: linear-gradient(135deg, #f8c62d, var(--yellow));
       border-color: #e0a30a; color: #2b1f00;
-      box-shadow: 0 6px 16px rgba(244, 183, 26, 0.28);
+      box-shadow: 0 6px 16px rgba(244, 183, 26, 0.26);
     }
-    .btn.yellow:hover { filter: brightness(1.04); color: #2b1f00; border-color: #c78f00; }
+    .btn.yellow:hover { filter: brightness(1.03); color: #2b1f00; border-color: #c78f00; }
+    .btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
 
-    .hero { padding: 52px 0 44px; }
+    /* HERO */
+    .hero { padding: 38px 0 34px; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
       background: var(--yellow-soft); border: 1px solid #f0d06b; color: var(--yellow-ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .badge::before {
       content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red);
     }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px; align-items: center; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 26px; align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+
     .hero h1 {
-      font-size: clamp(30px, 4.1vw, 48px); line-height: 1.15; letter-spacing: -0.7px;
-      margin-bottom: 16px; color: var(--ink);
+      font-size: clamp(28px, 3.6vw, 44px); line-height: 1.13; letter-spacing: -0.7px;
+      margin-bottom: 14px; color: var(--ink);
     }
     .hero h1 span {
       color: var(--red);
-      background: linear-gradient(transparent 72%, rgba(244, 183, 26, 0.48) 72%);
+      background: linear-gradient(transparent 72%, rgba(244, 183, 26, 0.5) 72%);
       padding: 0 3px;
     }
-    .hero p.lead { font-size: 16.5px; color: var(--muted); margin-bottom: 24px; max-width: 600px; }
-    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #574e43; font-weight: 600; }
+    .hero p.lead { font-size: 15.5px; color: var(--muted); margin-bottom: 20px; max-width: 560px; }
+    .hero-ctas { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 18px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #574e43; font-weight: 650; }
     .trust-row span::before { content: "✓ "; color: var(--red); font-weight: 900; }
 
+    /* 3-DEMO INTERACTIVE LIVE SWITCHER */
     .demo-frame {
       background: var(--paper); border: 2px solid var(--border); border-radius: 18px;
-      overflow: hidden; box-shadow: 0 18px 46px rgba(82, 60, 32, 0.13);
+      overflow: hidden; box-shadow: var(--shadow-lg);
     }
+    .demo-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 8px 10px; background: var(--paper-tint); border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 560px) { .demo-tabs { grid-template-columns: 1fr; } }
+    .demo-tab {
+      appearance: none; border: 1.5px solid var(--border); background: var(--paper);
+      color: #4c4237; border-radius: 10px; padding: 8px 10px; cursor: pointer;
+      text-align: left; font-family: inherit; transition: .15s;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .demo-tab:hover { border-color: var(--red); color: var(--red); }
+    .demo-tab .tab-kicker {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted);
+    }
+    .demo-tab .tab-name { font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .demo-tab.active {
+      background: linear-gradient(135deg, var(--red), #e34c2b);
+      border-color: var(--red); color: #ffffff;
+      box-shadow: 0 5px 14px rgba(214, 59, 36, 0.24);
+    }
+    .demo-tab.active .tab-kicker { color: #ffe7a3; }
+
     .demo-bar {
-      display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
-      background: var(--paper-warm); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 14px; background: var(--paper-warm); border-bottom: 1px solid var(--border);
       font-size: 12px; color: #52483d; font-weight: 700;
     }
-    .dots { display: flex; gap: 6px; }
+    .demo-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .demo-bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dots { display: flex; gap: 6px; flex-shrink: 0; }
     .dots i:nth-child(1) { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; }
     .dots i:nth-child(2) { width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); display: block; }
     .dots i:nth-child(3) { width: 9px; height: 9px; border-radius: 50%; background: #26a169; display: block; }
     .demo-preview { position: relative; aspect-ratio: 16/10; background: #f4f1e9; overflow: hidden; }
-    .demo-preview iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .demo-footer {
-      padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      background: var(--paper-warm); border-top: 1px solid var(--border); font-size: 13px; color: var(--muted);
+    .demo-preview iframe {
+      width: 100%; height: 100%; border: 0; display: block;
+      transition: opacity .22s ease;
     }
+    .demo-preview iframe.swapping { opacity: 0.35; }
+    .demo-footer {
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--paper-warm); border-top: 1px solid var(--border); font-size: 12.2px; color: var(--muted);
+    }
+    .demo-footer span { flex: 1; min-width: 0; }
+    .demo-footer .btn { flex-shrink: 0; white-space: nowrap; }
+    @media (max-width: 560px) { .demo-footer { flex-wrap: wrap; } }
 
-    section.block { padding: 52px 0; border-top: 1px solid var(--border); }
+    /* DEDICATED 3-DEMO + GLB INSPECTOR SHOWCASE ROW */
+    .showcase-strip { padding: 14px 0 46px; }
+    .showcase-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .showcase-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+    }
+    @media (max-width: 1080px) { .showcase-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .showcase-grid { grid-template-columns: 1fr; } }
+
+    .demo-card {
+      background: var(--paper); border: 1.5px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+      transition: transform .16s, border-color .16s;
+    }
+    .demo-card:hover { transform: translateY(-2px); border-color: var(--red); }
+    .demo-card-stripe {
+      height: 5px; background: linear-gradient(90deg, var(--red), var(--yellow));
+    }
+    .demo-card.inspector .demo-card-stripe {
+      background: linear-gradient(90deg, var(--yellow), var(--red));
+    }
+    .demo-card-body { padding: 17px 17px 16px; display: flex; flex-direction: column; flex: 1; }
+    .demo-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .demo-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--yellow-soft); border: 1px solid var(--yellow-border); color: var(--red);
+    }
+    .demo-card h3 { font-size: 16px; line-height: 1.3; margin-bottom: 6px; color: var(--ink); }
+    .demo-card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .mini-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .mini-tag {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: var(--paper-tint); border: 1px solid var(--border); color: #544a3e;
+    }
+    .demo-card-actions {
+      margin-top: auto; display: flex; gap: 7px; flex-wrap: wrap;
+    }
+    .demo-card-actions .btn { flex: 1; white-space: nowrap; }
+
+    /* TRUST / ESCROW BAR */
+    .escrow-bar {
+      background: linear-gradient(100deg, #fffdf6 0%, #fff5d1 52%, #fdeee9 100%);
+      border: 2px solid var(--yellow-border); border-radius: 18px;
+      padding: 20px 22px; margin-bottom: 30px; box-shadow: 0 10px 28px rgba(180, 128, 12, 0.1);
+    }
+    .escrow-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed #e2c575;
+    }
+    .escrow-title {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 850; color: var(--ink); letter-spacing: -0.1px;
+    }
+    .escrow-summary {
+      font-size: 13px; font-weight: 700; color: #5e4309;
+    }
+    .escrow-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    @media (max-width: 960px) { .escrow-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .escrow-grid { grid-template-columns: 1fr; } }
+    .escrow-item {
+      background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 13px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .escrow-item svg { flex-shrink: 0; color: var(--red); margin-top: 2px; }
+    .escrow-item strong { display: block; font-size: 13px; color: var(--ink); line-height: 1.3; margin-bottom: 2px; }
+    .escrow-item span { font-size: 12px; color: var(--muted); display: block; line-height: 1.4; }
+
+    /* SECTIONS & CARDS */
+    section.block { padding: 48px 0; border-top: 1px solid var(--border); }
     .sec-eyebrow {
       font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
       color: var(--red); margin-bottom: 6px; display: block;
     }
-    h2.sec-title { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.4px; margin-bottom: 10px; color: var(--ink); }
-    p.sec-sub { color: var(--muted); max-width: 720px; font-size: 15px; margin-bottom: 26px; }
+    h2.sec-title { font-size: clamp(23px, 2.9vw, 33px); letter-spacing: -0.4px; margin-bottom: 9px; color: var(--ink); }
+    p.sec-sub { color: var(--muted); max-width: 740px; font-size: 14.8px; margin-bottom: 24px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 920px) { .grid-3 { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--paper); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow);
+      padding: 22px; display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
     .card.highlight {
       border: 2px solid var(--red);
       background: linear-gradient(180deg, #fffaf6 0%, var(--paper) 100%);
       box-shadow: 0 16px 38px rgba(214, 59, 36, 0.12);
-      position: relative;
     }
     .pill {
       display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 6px;
       font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      background: #f2ece0; color: #5c5145; margin-bottom: 12px;
+      background: #f2ece0; color: #5c5145; margin-bottom: 10px;
     }
-    .pill.hot { background: var(--red); color: #fff; }
+    .pill.hot { background: var(--red); color: #ffffff; }
     .pill.gold { background: var(--yellow-soft); color: var(--yellow-ink); border: 1px solid #efd071; }
-    .card h3 { font-size: 19px; margin-bottom: 8px; color: var(--ink); }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-    .card ul { list-style: none; margin: 4px 0 18px; }
-    .card ul li { font-size: 14px; color: #3a332b; padding: 4px 0 4px 18px; position: relative; }
+    .pill.green { background: var(--green-soft); color: var(--green); border: 1px solid #b8e0ca; }
+
+    .card h3 { font-size: 18.5px; margin-bottom: 7px; color: var(--ink); line-height: 1.3; }
+    .card p { font-size: 13.8px; color: var(--muted); margin-bottom: 13px; }
+    .card ul { list-style: none; margin: 2px 0 16px; }
+    .card ul li { font-size: 13.5px; color: #3a332b; padding: 3.5px 0 3.5px 18px; position: relative; }
     .card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--red); font-weight: 900; }
 
-    .price-row { margin-top: auto; padding-top: 16px; border-top: 1.5px dashed var(--border); }
-    .price { font-size: 30px; font-weight: 900; color: var(--red); letter-spacing: -0.5px; }
-    .price small { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .delivery { font-size: 12.5px; color: #7c5800; font-weight: 700; margin: 2px 0 14px; }
+    .price-row { margin-top: auto; padding-top: 14px; border-top: 1.5px dashed var(--border); }
+    .price { font-size: 28px; font-weight: 900; color: var(--red); letter-spacing: -0.5px; line-height: 1.15; }
+    .price small { font-size: 13px; color: var(--muted); font-weight: 650; }
+    .delivery { font-size: 12.5px; color: var(--yellow-ink); font-weight: 700; margin: 3px 0 12px; }
 
-    .thumb-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 24px;
+    /* INTERACTIVE QUOTE ESTIMATOR */
+    .estimator-wrap {
+      margin-top: 30px; background: var(--paper); border: 2px solid var(--border-strong);
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg);
     }
+    .estimator-banner {
+      padding: 16px 24px;
+      background: linear-gradient(90deg, #fffdf6 0%, #fff4cc 65%, #fdeae5 100%);
+      border-bottom: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .estimator-banner h3 { font-size: 19px; color: var(--ink); letter-spacing: -0.2px; }
+    .estimator-banner p { font-size: 13.5px; color: #54493c; }
+    .estimator-grid {
+      display: grid; grid-template-columns: 1.18fr 0.82fr;
+    }
+    @media (max-width: 920px) { .estimator-grid { grid-template-columns: 1fr; } }
+
+    .est-controls { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .est-group-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.65px;
+      color: #544a3d; margin-bottom: 8px;
+    }
+    .est-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .est-type-grid { grid-template-columns: 1fr; } }
+
+    .est-radio {
+      position: relative; display: flex; flex-direction: column; gap: 3px;
+      padding: 12px 13px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--paper-warm); transition: .15s;
+    }
+    .est-radio input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+    .est-radio:hover { border-color: var(--red); }
+    .est-radio.selected {
+      border: 2px solid var(--red); background: var(--red-soft);
+      box-shadow: 0 4px 14px rgba(214, 59, 36, 0.12);
+    }
+    .est-radio strong { font-size: 13.5px; color: var(--ink); line-height: 1.25; }
+    .est-radio .est-p { font-size: 15px; font-weight: 900; color: var(--red); }
+    .est-radio .est-d { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .est-addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .est-addons-grid { grid-template-columns: 1fr; } }
+
+    .est-check {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 12px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--paper-warm); transition: .15s;
+    }
+    .est-check:hover { border-color: var(--red); }
+    .est-check.selected {
+      border-color: var(--red); background: var(--yellow-soft);
+    }
+    .est-check input {
+      margin-top: 3px; width: 16px; height: 16px; accent-color: var(--red); cursor: pointer; flex-shrink: 0;
+    }
+    .est-check-text strong { display: block; font-size: 13px; color: var(--ink); line-height: 1.25; }
+    .est-check-text span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .est-check-price {
+      margin-left: auto; font-size: 12.5px; font-weight: 850; color: var(--red); white-space: nowrap;
+    }
+
+    .est-turnaround { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .est-turnaround { grid-template-columns: 1fr; } }
+    .est-turn-opt {
+      position: relative; padding: 10px 11px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--paper-warm); text-align: left; transition: .15s;
+    }
+    .est-turn-opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+    .est-turn-opt.selected { border: 2px solid var(--red); background: var(--yellow-soft); }
+    .est-turn-opt strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .est-turn-opt span { display: block; font-size: 11.5px; color: var(--muted); }
+
+    .est-note-input {
+      width: 100%; padding: 10px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--paper-warm);
+      color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    .est-note-input:focus { border-color: var(--red); background: var(--paper); }
+
+    .est-summary {
+      padding: 22px 24px; background: var(--paper-tint);
+      border-left: 1.5px solid var(--border);
+      display: flex; flex-direction: column;
+    }
+    @media (max-width: 920px) {
+      .est-summary { border-left: 0; border-top: 1.5px solid var(--border); }
+    }
+    .est-total-box {
+      background: var(--paper); border: 2px solid var(--red); border-radius: 15px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .est-total-label {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted);
+    }
+    .est-total-price {
+      font-size: 36px; font-weight: 900; color: var(--red); letter-spacing: -0.8px; line-height: 1.1; margin: 4px 0;
+    }
+    .est-total-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12.5px; font-weight: 700; color: var(--yellow-ink);
+      padding-top: 8px; margin-top: 8px; border-top: 1px dashed var(--border);
+    }
+    .est-breakdown {
+      list-style: none; margin: 0 0 14px; background: var(--paper);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .est-breakdown li {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; padding: 4px 0; color: #443b32; border-bottom: 1px dashed #ece5d8;
+    }
+    .est-breakdown li:last-child { border-bottom: none; }
+    .est-breakdown li b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+    .est-actions { display: flex; flex-direction: column; gap: 9px; margin-top: auto; }
+    .est-trust-note {
+      font-size: 11.8px; color: #544a3e; margin-top: 10px; line-height: 1.45;
+    }
+    .copy-msg { font-size: 12px; color: var(--green); font-weight: 700; min-height: 18px; margin-top: 6px; }
+
+    /* DIGITAL PACKS (1 FLAGSHIP + 6 IN 3x2 GRID) */
+    .thumb-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    @media (max-width: 820px) { .thumb-strip { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
     .thumb-card {
       background: var(--paper); border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden;
       text-decoration: none; color: var(--ink); transition: .15s; box-shadow: 0 4px 14px rgba(72, 54, 30, 0.06);
     }
     .thumb-card:hover { border-color: var(--red); transform: translateY(-2px); }
     .thumb-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #ede7da; }
-    .thumb-card div { padding: 9px 11px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .thumb-card div { padding: 8px 10px; font-size: 12px; font-weight: 700; color: var(--ink); }
 
+    .flagship-pack {
+      background: linear-gradient(105deg, #fffaf4 0%, var(--paper) 55%, #fff7df 100%);
+      border: 2px solid var(--red); border-radius: 18px; padding: 24px 26px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; align-items: center;
+      box-shadow: 0 16px 38px rgba(214, 59, 36, 0.11);
+    }
+    @media (max-width: 860px) { .flagship-pack { grid-template-columns: 1fr; } }
+    .flagship-pack h3 { font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+    .flagship-pack p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .flagship-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .flagship-spec {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      background: var(--paper); border: 1px solid var(--border); color: #433a30;
+    }
+    .flagship-cta {
+      background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .pack-grid-6 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    @media (max-width: 960px) { .pack-grid-6 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .pack-grid-6 { grid-template-columns: 1fr; } }
+    .pack-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pack-actions .btn { flex: 1; }
+
+    /* COMPARISON TABLE */
     .table-wrap {
       overflow-x: auto; background: var(--paper); border: 1.5px solid var(--border);
       border-radius: 16px; box-shadow: var(--shadow);
@@ -205,15 +475,16 @@
     .good { color: var(--green); font-weight: 800; }
     .bad { color: #b93829; }
 
+    /* POC BOX */
     .poc-box {
       background: linear-gradient(135deg, #fffaf0 0%, #fff2cc 52%, #fdeae5 100%);
-      border: 2px solid var(--yellow); border-radius: 20px; padding: 34px 30px;
+      border: 2px solid var(--yellow); border-radius: 20px; padding: 32px 28px;
       display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
       box-shadow: 0 16px 38px rgba(180, 128, 12, 0.12);
     }
     @media (max-width: 820px) { .poc-box { grid-template-columns: 1fr; } }
-    .poc-box h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 10px; color: var(--ink); }
-    .poc-box p { color: #4d4337; font-size: 15px; }
+    .poc-box h2 { font-size: clamp(22px, 2.9vw, 30px); margin-bottom: 10px; color: var(--ink); }
+    .poc-box p { color: #4d4337; font-size: 14.8px; }
     .contact-panel {
       background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 20px;
       box-shadow: 0 8px 24px rgba(72, 54, 30, 0.08);
@@ -223,12 +494,14 @@
       font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 800; color: var(--red);
       margin-bottom: 14px; word-break: break-all;
     }
-    .copy-msg { font-size: 12px; color: var(--green); font-weight: 700; margin-top: 8px; min-height: 18px; }
+
     footer {
       border-top: 1px solid var(--border); background: var(--paper-warm);
-      padding: 26px 20px 42px; text-align: center; color: var(--muted); font-size: 13px;
+      padding: 26px 20px 40px; text-align: center; color: var(--muted); font-size: 13px;
     }
     footer a { color: var(--red); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { margin-top: 8px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
   </style>
 </head>
 <body>
@@ -237,60 +510,183 @@
     <div class="nav-inner">
       <a class="logo" href="#"><span class="logo-mark"></span> ForgeTwin Studio</a>
       <nav class="nav-links">
-        <a href="#live-demos">Live 3D Demos</a>
+        <a href="#live-demos">3D Demos</a>
         <a href="#b2b-pricing">Custom Simulators</a>
-        <a href="#digital-packs">3D Asset Packs</a>
-        <a href="demos/asset-gallery.html">53-Model Catalog</a>
-        <a class="btn primary" style="padding:8px 14px;font-size:13px;" href="#free-poc">Free 48h POC</a>
+        <a href="#quote-estimator">Quote Estimator</a>
+        <a href="#digital-packs">7 Asset &amp; Code Packs</a>
+        <a href="demos/asset-gallery.html">53-Model 3D Inspector</a>
+        <a class="btn primary sm" href="#free-poc">Free 48h POC</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="badge">Daylight Industrial WebGL · Single-File Offline Delivery · Worldwide</span>
+    <!-- HERO + 3-DEMO INTERACTIVE SWITCHER -->
+    <section class="hero" id="live-demos">
+      <span class="badge">Daylight Industrial WebGL · 3 Playable Live Simulators · Single-File Offline Delivery</span>
       <div class="hero-grid">
         <div>
           <h1>Close More Automation Deals With <span>Interactive 3D Line Simulators</span> Your Buyers Can Run in Any Browser</h1>
           <p class="lead">
-            Stop pitching packaging lines, sortation conveyors, and MES/ERP rollouts with flat 2D CAD PDFs.
-            We turn your machinery layouts into bright, self-contained HTML 3D simulators—prospects inject test loads, adjust cycle speed, and trigger fault alarms live on their laptop.
+            Stop pitching sortation conveyors, AI vision packing cells, and WMS/MES/ERP rollouts with flat 2D CAD PDFs.
+            We turn your machinery layouts into bright, self-contained HTML 3D simulators—buyers test throughput, trigger fault alarms, and explore every station live on their laptop.
           </p>
           <div class="hero-ctas">
-            <a class="btn primary" href="demos/sorting-line-3d.html">Launch Fullscreen 3D Sorting Demo →</a>
-            <a class="btn yellow" href="#free-poc">Free 48h 1-Station POC</a>
-            <a class="btn" href="demos/asset-gallery.html">Browse 53 Industrial 3D Assets</a>
+            <a class="btn primary" id="heroLaunchBtn" href="demos/sorting-line-3d.html">Launch Fullscreen 3D Demo →</a>
+            <a class="btn yellow" href="#quote-estimator">Instant Quote Estimator</a>
+            <a class="btn" href="demos/asset-gallery.html">53-Asset Live 3D Inspector</a>
             <a class="btn" href="https://github.com/wznb618-glitch/forgetwin-3d/releases/tag/v1.0.0" target="_blank" rel="noopener">Free 3-Model GLB Sample ↓</a>
           </div>
           <div class="trust-row">
             <span>Starts at $490 USD</span>
-            <span>3–7 day turnaround</span>
-            <span>Works 100% offline (1 HTML file)</span>
-            <span>Brand-neutral GLB + OPC UA ready</span>
+            <span>Free 48h 1-Station POC</span>
+            <span>100% offline single HTML</span>
+            <span>Escrow via Fiverr / Upwork</span>
           </div>
         </div>
 
-        <div class="demo-frame" id="live-demos">
+        <div class="demo-frame" aria-label="Interactive 3-Demo WebGL Switcher">
+          <div class="demo-tabs" role="tablist" aria-label="Select Live 3D Industrial Demo">
+            <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-demo="sorting">
+              <span class="tab-kicker">Demo 01 · Sortation</span>
+              <span class="tab-name">30-Chute Auto Sortation</span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="vision">
+              <span class="tab-kicker">Demo 02 · Vision QC</span>
+              <span class="tab-name">AI Vision Packing &amp; QC</span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="erp">
+              <span class="tab-kicker">Demo 03 · Smart Plant</span>
+              <span class="tab-name">Smart Plant WMS/MES/ERP</span>
+            </button>
+          </div>
           <div class="demo-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span>LIVE INTERACTIVE WEBGL · 30-Chute Automated Sortation Line</span>
-            <a href="demos/sorting-line-3d.html" style="color:var(--red);text-decoration:none;font-weight:800;">Fullscreen ↗</a>
+            <div class="demo-bar-left">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="demo-bar-title" id="demoBarTitle">LIVE INTERACTIVE WEBGL · 30-Chute Automated Sortation Line</span>
+            </div>
+            <a id="demoBarFull" href="demos/sorting-line-3d.html" style="color:var(--red);text-decoration:none;font-weight:800;white-space:nowrap;">Fullscreen ↗</a>
           </div>
           <div class="demo-preview">
-            <iframe src="demos/sorting-line-3d.html?embed=1" title="Live Interactive 3D 30-Chute Automated Sortation Line" loading="lazy"></iframe>
+            <iframe id="heroDemoFrame" src="demos/sorting-line-3d.html?embed=1" title="Live Interactive 3D Industrial Simulator"></iframe>
           </div>
           <div class="demo-footer">
-            <span>Drag to orbit live in 3D, or open fullscreen to test <strong>Parcel Injection</strong> &amp; <strong>Fault Interlocks</strong>.</span>
-            <a class="btn primary" style="padding:7px 13px;font-size:12px;" href="demos/sorting-line-3d.html">Open Fullscreen</a>
+            <span id="demoFooterCaption">Drag to orbit in 3D, or open fullscreen for <strong>Parcel Injection</strong> &amp; <strong>4 Fault Interlocks</strong>.</span>
+            <a class="btn primary sm" id="demoFooterFull" href="demos/sorting-line-3d.html">Open Fullscreen ↗</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- DEDICATED 3-DEMO + LIVE 3D GLB INSPECTOR SHOWCASE ROW -->
+    <section class="showcase-strip" id="showcase-row">
+      <div class="showcase-head">
+        <div>
+          <span class="sec-eyebrow">Playable Live Right Now · Zero Installs · Offline WebGL</span>
+          <h2 class="sec-title" style="margin-bottom:4px;">3 Live 3D Simulators + 53-Asset GLB Inspector</h2>
+        </div>
+        <a class="btn sm" href="#digital-packs">View All 7 Downloadable Packs ↓</a>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="demo-card">
+          <div class="demo-card-stripe"></div>
+          <div class="demo-card-body">
+            <div class="demo-card-top">
+              <span class="pill hot" style="margin:0;">Demo 01 · Logistics</span>
+              <span class="demo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 17v3"/><path d="M18 17v3"/><path d="M7 12h10"/></svg>
+              </span>
+            </div>
+            <h3>30-Chute Auto Sortation</h3>
+            <p>Bilateral cross-belt sorter with parcel injection, 4 fault interlocks (No-Read, Jam, Oversize, Double-Feed), PiP tracking cam &amp; CSV export.</p>
+            <div class="mini-tags">
+              <span class="mini-tag">30 Chutes</span>
+              <span class="mini-tag">4 Fault Modes</span>
+              <span class="mini-tag">~814 KB HTML</span>
+            </div>
+            <div class="demo-card-actions">
+              <button type="button" class="btn sm js-preview-demo" data-demo="sorting">Preview Above</button>
+              <a class="btn primary sm" href="demos/sorting-line-3d.html">Fullscreen ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card-stripe"></div>
+          <div class="demo-card-body">
+            <div class="demo-card-top">
+              <span class="pill hot" style="margin:0;">Demo 02 · Vision QC</span>
+              <span class="demo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+            <h3>AI Vision Packing &amp; QC</h3>
+            <p>Overhead AI camera inspection portal, sequential packing line, live anomaly rejection, and interactive manual QC review console.</p>
+            <div class="mini-tags">
+              <span class="mini-tag">Vision Inspection</span>
+              <span class="mini-tag">Manual QC Desk</span>
+              <span class="mini-tag">Offline HTML</span>
+            </div>
+            <div class="demo-card-actions">
+              <button type="button" class="btn sm js-preview-demo" data-demo="vision">Preview Above</button>
+              <a class="btn primary sm" href="demos/ai-vision-packing-3d.html">Fullscreen ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card-stripe"></div>
+          <div class="demo-card-body">
+            <div class="demo-card-top">
+              <span class="pill hot" style="margin:0;">Demo 03 · WMS / ERP</span>
+              <span class="demo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>
+              </span>
+            </div>
+            <h3>Smart Plant WMS/MES/ERP</h3>
+            <p>Full food plant training &amp; pre-sales sandbox: Gamified Adventure + Free 8-Act mode, Fault Lab, 3D ERP Data Tower &amp; 28-question assessment.</p>
+            <div class="mini-tags">
+              <span class="mini-tag">8-Act Sandbox</span>
+              <span class="mini-tag">14 ERP Modules</span>
+              <span class="mini-tag">11 Cameras</span>
+            </div>
+            <div class="demo-card-actions">
+              <button type="button" class="btn sm js-preview-demo" data-demo="erp">Preview Above</button>
+              <a class="btn primary sm" href="demos/smart-factory-erp-3d.html">Fullscreen ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo-card inspector">
+          <div class="demo-card-stripe"></div>
+          <div class="demo-card-body">
+            <div class="demo-card-top">
+              <span class="pill gold" style="margin:0;">Live 3D GLB Inspector</span>
+              <span class="demo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m12 12 8-4.5"/><path d="M12 12v9"/><path d="M12 12 4 7.5"/></svg>
+              </span>
+            </div>
+            <h3>53-Asset GLB Catalog &amp; Viewer</h3>
+            <p>Inspect real Meshopt+WebP GLBs live in Chrome with OEM Paint Theme Swapper, wireframe, animation player &amp; OPC UA semantic node inspector.</p>
+            <div class="mini-tags">
+              <span class="mini-tag">53 Models</span>
+              <span class="mini-tag">Paint Swapper</span>
+              <span class="mini-tag">Dual LOD</span>
+            </div>
+            <div class="demo-card-actions">
+              <a class="btn yellow sm" href="demos/asset-gallery.html">Open Live 3D Inspector ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY OEM SALES TEAMS SWITCH -->
     <section class="block">
-      <span class="sec-eyebrow">Why OEM Sales Teams Switch</span>
+      <span class="sec-eyebrow">Why OEM Sales &amp; Systems Integrators Switch</span>
       <h2 class="sec-title">3× Faster Buyer Sign-Off at a Fraction of 3D Video Cost</h2>
-      <p class="sec-sub">Built for packaging machinery OEMs, conveyor &amp; sortation integrators, robotic vision builders, and MES/WMS/ERP consultancies.</p>
+      <p class="sec-sub">Built for packaging machinery OEMs, conveyor &amp; sortation integrators, machine vision builders, and MES/WMS/ERP consultancies.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -306,151 +702,374 @@
               <td><strong>Executive Understanding</strong></td>
               <td class="bad">Slow — non-engineers struggle with 2D layouts</td>
               <td>Passive — fixed camera angles only</td>
-              <td class="good">Instant — orbit, zoom &amp; inspect any station</td>
+              <td class="good">Instant — orbit, zoom &amp; inspect any station live</td>
             </tr>
             <tr>
               <td><strong>Live Q&amp;A &amp; Throughput Proof</strong></td>
               <td class="bad">Static slides, cannot prove fault recovery</td>
               <td class="bad">Re-rendering costs weeks &amp; thousands extra</td>
-              <td class="good">Inject test parcels, tweak pace &amp; trigger jams live</td>
+              <td class="good">Inject test loads, tweak pace &amp; trigger faults live</td>
             </tr>
             <tr>
               <td><strong>Cost &amp; Lead Time</strong></td>
               <td>Low upfront, high lost-deal cost</td>
               <td class="bad">$10,000 – $30,000 · 4–8 weeks</td>
-              <td class="good">$490 – $1,290 · Delivered in 3–7 days</td>
+              <td class="good">$490 – $2,990 · Delivered in 3–14 days</td>
             </tr>
             <tr>
               <td><strong>Distribution &amp; Trade Shows</strong></td>
               <td>Static PDFs, low engagement</td>
               <td>500 MB MP4, zero interactivity</td>
-              <td class="good">~814 KB single HTML file · Works 100% offline</td>
+              <td class="good">Single offline HTML file · Zero Wi-Fi failures</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
+    <!-- CUSTOM B2B PRICING + TRUST BAR + INTERACTIVE QUOTE ESTIMATOR -->
     <section class="block" id="b2b-pricing">
       <span class="sec-eyebrow">Launch Pricing · Custom B2B Services</span>
-      <h2 class="sec-title">Accessible Fixed-Price Packages (USD)</h2>
-      <p class="sec-sub">Designed for fast credit-card approval without red tape. Every deliverable ships as a royalty-free, single-file offline HTML bundle ready for proposals, websites, or trade show kiosks.</p>
+      <h2 class="sec-title">Accessible Fixed-Price Packages &amp; Instant Scope Estimator (USD)</h2>
+      <p class="sec-sub">Designed for fast credit-card or milestone approval without enterprise red tape. Every deliverable ships as a royalty-free, single-file offline HTML bundle ready for proposals, websites, or trade show kiosks.</p>
+
+      <!-- SAFE BUYER PAYMENT & ESCROW TRUST BAR -->
+      <div class="escrow-bar" aria-label="Safe Buyer Payment and Escrow Trust Guarantees">
+        <div class="escrow-header">
+          <div class="escrow-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Safe Buyer Payment &amp; Escrow Protection
+          </div>
+          <div class="escrow-summary">0% Upfront Risk (Free 48h 1-Station POC First) · Escrow Payments Supported via Fiverr / Upwork · Direct Commercial Invoices via PayPal / Wise / Wire · Royalty-Free Full Ownership</div>
+        </div>
+        <div class="escrow-grid">
+          <div class="escrow-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><strong>0% Upfront Risk</strong><span>Free 48h 1-Station POC delivered first before you commit a dollar.</span></div>
+          </div>
+          <div class="escrow-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div><strong>Escrow via Fiverr / Upwork</strong><span>Milestone-protected checkout available on Fiverr &amp; Upwork upon request.</span></div>
+          </div>
+          <div class="escrow-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <div><strong>Direct Commercial Invoices</strong><span>Clean PDF B2B invoices payable via PayPal, Wise, or International Wire.</span></div>
+          </div>
+          <div class="escrow-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div><strong>Royalty-Free Full Ownership</strong><span>Perpetual commercial usage rights, zero annual SaaS seat fees.</span></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-3">
         <div class="card">
           <span class="pill gold">Fast Pilot · Easy Approval</span>
-          <h3>Branded Line Demo</h3>
-          <p>Fastest way to upgrade your sales deck or trade show booth with an interactive 3D simulator.</p>
+          <h3>Branded Template Simulator</h3>
+          <p>Fastest way to upgrade your sales deck or trade show booth with a live branded 3D simulator.</p>
           <ul>
-            <li>Adapted from our proven sortation, vision, food, or molding lines</li>
+            <li>Adapted from our proven sortation, AI vision packing, or food/molding lines</li>
             <li>Your brand colors, machine signage, HMI readout &amp; logo</li>
-            <li>Custom cycle rate &amp; throughput calculator</li>
+            <li>Custom cycle rate &amp; live throughput calculator</li>
             <li>Offline single-file HTML + 30s HD capture clip</li>
           </ul>
           <div class="price-row">
             <div class="price">$490 <small>USD fixed</small></div>
             <div class="delivery">Delivery: 2–3 business days</div>
-            <a class="btn" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Branded%203D%20Line%20Demo%20Order%20(%24490)&body=Hi%20ForgeTwin%20Studio%2C%0A%0AWe%27d%20like%20to%20book%20the%20%24490%20Branded%203D%20Line%20Demo.%20Machine%20type%20%26%20target%20date%3A%0A">Book $490 Pilot</a>
+            <button type="button" class="btn js-select-tier" data-tier="branded" style="width:100%;">Configure $490 Pilot ↓</button>
           </div>
         </div>
 
         <div class="card highlight">
           <span class="pill hot">Most Popular · OEM Best-Seller</span>
-          <h3>Custom Production Line Simulator</h3>
+          <h3>Custom Production Line</h3>
           <p>Engineered to your exact 2D CAD floorplan or spec sheet for $100k–$2M+ turnkey equipment bids.</p>
           <ul>
-            <li>Custom 3D stations, conveyors, diverters, robots &amp; HMI screen</li>
+            <li>Custom 3D stations, conveyors, diverters, vision portals &amp; robots</li>
             <li>Interactive test-item injection &amp; live KPI/OEE counters</li>
-            <li>3–5 real-world fault interlocks (jam, no-read, oversize, reject QC)</li>
+            <li>3–5 real-world fault interlocks (jam, no-read, oversize, QC reject)</li>
             <li>8 camera presets, CSV telemetry export &amp; offline HTML</li>
           </ul>
           <div class="price-row">
             <div class="price">$1,290 <small>USD starting</small></div>
             <div class="delivery">Delivery: 5–7 business days (multi-bid retainer available)</div>
-            <a class="btn primary" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Custom%203D%20Line%20Simulator%20Quote%20(%241%2C290)&body=Hi%20ForgeTwin%20Studio%2C%0A%0AWe%27d%20like%20to%20scope%20a%20Custom%203D%20Production%20Line%20Simulator%20(%241%2C290%2B).%20Line%20type%20%26%20timeline%3A%0A">Request Custom Line Quote</a>
+            <button type="button" class="btn primary js-select-tier" data-tier="custom" style="width:100%;">Configure $1,290 Line ↓</button>
           </div>
         </div>
 
         <div class="card">
           <span class="pill">ERP / MES / Full Plant</span>
-          <h3>Digital Factory &amp; 3D Training Sandbox</h3>
-          <p>Built for MES/WMS/ERP consultancies and smart factories needing executive demos or onboarding.</p>
+          <h3>Full Digital Factory &amp; Training</h3>
+          <p>Built for MES/WMS/ERP consultancies and smart factories needing executive demos or operator training.</p>
           <ul>
-            <li>Full multi-zone factory floor + animated material &amp; data-flow pulses</li>
-            <li>Interactive SOP error-proofing scenarios &amp; operator quiz engine</li>
+            <li>Full multi-zone factory floor + animated material &amp; 3D ERP data pulses</li>
+            <li>Gamified onboarding + free sandbox + SOP error-proofing quiz engine</li>
             <li>OPC UA / EUROMAP 77 JSON semantic binding readiness</li>
             <li>White-label partner licensing &amp; agency reseller terms available</li>
           </ul>
           <div class="price-row">
-            <div class="price">$2,990+ <small>USD</small></div>
+            <div class="price">$2,990 <small>USD starting</small></div>
             <div class="delivery">Delivery: 10–14 business days</div>
-            <a class="btn" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Full%20Plant%20Digital%20Twin%20%2F%20MES%20Sandbox%20(%242%2C990%2B)&body=Hi%20ForgeTwin%20Studio%2C%0A%0AWe%27re%20exploring%20a%20Full%20Plant%20Digital%20Twin%20or%20ERP%2FMES%203D%20Training%20Sandbox.%0A">Discuss Partner Scope</a>
+            <button type="button" class="btn js-select-tier" data-tier="factory" style="width:100%;">Configure $2,990 Factory ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE INSTANT PROJECT SCOPE & QUOTE ESTIMATOR -->
+      <div class="estimator-wrap" id="quote-estimator">
+        <div class="estimator-banner">
+          <div>
+            <h3>Instant Project Scope &amp; Quote Estimator</h3>
+            <p>Select your simulator tier, optional modules, and turnaround to calculate exact USD pricing and generate a 1-click Free 48h POC brief.</p>
+          </div>
+          <span class="pill gold" style="margin:0;">$0 Due Today · Free 48h POC First</span>
+        </div>
+
+        <div class="estimator-grid">
+          <div class="est-controls">
+            <div>
+              <div class="est-group-label"><span>1. Project Type</span><span>Fixed Base Scope</span></div>
+              <div class="est-type-grid" id="estTypeGroup">
+                <label class="est-radio" data-tier-card="branded">
+                  <input type="radio" name="estTier" value="branded" data-label="Branded Template" data-price="490" data-min-days="2" data-max-days="3" />
+                  <strong>Branded Template</strong>
+                  <span class="est-p">$490</span>
+                  <span class="est-d">2–3 business days</span>
+                </label>
+                <label class="est-radio selected" data-tier-card="custom">
+                  <input type="radio" name="estTier" value="custom" data-label="Custom Production Line" data-price="1290" data-min-days="5" data-max-days="7" checked />
+                  <strong>Custom Production Line</strong>
+                  <span class="est-p">$1,290</span>
+                  <span class="est-d">5–7 business days</span>
+                </label>
+                <label class="est-radio" data-tier-card="factory">
+                  <input type="radio" name="estTier" value="factory" data-label="Full Digital Factory & Training" data-price="2990" data-min-days="10" data-max-days="14" />
+                  <strong>Full Digital Factory &amp; Training</strong>
+                  <span class="est-p">$2,990</span>
+                  <span class="est-d">10–14 business days</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="est-group-label"><span>2. Optional Engineering Add-Ons</span><span>Toggle Any</span></div>
+              <div class="est-addons-grid" id="estAddonsGroup">
+                <label class="est-check">
+                  <input type="checkbox" class="est-addon" value="fault-lab" data-label="Interactive Fault Lab" data-price="190" data-days="1" />
+                  <div class="est-check-text">
+                    <strong>Interactive Fault Lab</strong>
+                    <span>Jam, no-read, reject &amp; recovery triggers (+1d)</span>
+                  </div>
+                  <span class="est-check-price">+$190</span>
+                </label>
+                <label class="est-check">
+                  <input type="checkbox" class="est-addon" value="hmi-csv" data-label="HMI Live Telemetry + CSV" data-price="150" data-days="1" />
+                  <div class="est-check-text">
+                    <strong>HMI Live Telemetry + CSV</strong>
+                    <span>Live OEE dashboard, 3D HMI screen &amp; CSV log (+1d)</span>
+                  </div>
+                  <span class="est-check-price">+$150</span>
+                </label>
+                <label class="est-check">
+                  <input type="checkbox" class="est-addon" value="multi-lang" data-label="Multi-Language Switcher" data-price="250" data-days="1" />
+                  <div class="est-check-text">
+                    <strong>Multi-Language Switcher</strong>
+                    <span>EN / DE / ES / FR / JP instant UI toggle (+1d)</span>
+                  </div>
+                  <span class="est-check-price">+$250</span>
+                </label>
+                <label class="est-check">
+                  <input type="checkbox" class="est-addon" value="promo-video" data-label="60s Promo Video Capture" data-price="290" data-days="1" />
+                  <div class="est-check-text">
+                    <strong>60s Promo Video Capture</strong>
+                    <span>1080p/60fps edited sales reel for LinkedIn/booths (+1d)</span>
+                  </div>
+                  <span class="est-check-price">+$290</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="est-group-label"><span>3. Target Turnaround</span><span>Delivery Pace</span></div>
+              <div class="est-turnaround" id="estTurnGroup">
+                <label class="est-turn-opt selected">
+                  <input type="radio" name="estTurn" value="standard" data-label="Standard Schedule" data-price="0" data-factor="1" checked />
+                  <strong>Standard Schedule</strong>
+                  <span>Included (+$0)</span>
+                </label>
+                <label class="est-turn-opt">
+                  <input type="radio" name="estTurn" value="rush" data-label="Priority Rush (~30% faster)" data-price="250" data-factor="0.7" />
+                  <strong>Priority Rush</strong>
+                  <span>+$250 · ~30% faster</span>
+                </label>
+                <label class="est-turn-opt">
+                  <input type="radio" name="estTurn" value="flexible" data-label="Trade Show / Flexible Window" data-price="0" data-factor="1.2" />
+                  <strong>Flexible / Event Date</strong>
+                  <span>Standard rate (+$0)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="est-group-label" for="estNotes"><span>4. Machine / Line Reference (Optional)</span><span>Included in Spec</span></label>
+              <input class="est-note-input" id="estNotes" type="text" placeholder="e.g., 14-head weigher + rotary pouch line for Pack Expo booth..." />
+            </div>
+          </div>
+
+          <div class="est-summary">
+            <div class="est-total-box">
+              <div class="est-total-label">Estimated Fixed Project Investment</div>
+              <div class="est-total-price" id="estTotalPrice">$1,290 <span style="font-size:15px;font-weight:700;color:var(--muted);">USD</span></div>
+              <div class="est-total-meta">
+                <span>Est. Delivery: <strong id="estDeliveryDays" style="color:var(--ink);">5–7 business days</strong></span>
+                <span style="color:var(--green);">Free 48h POC Included</span>
+              </div>
+            </div>
+
+            <ul class="est-breakdown" id="estBreakdown"></ul>
+
+            <div class="est-actions">
+              <a class="btn primary" id="estMailBtn" href="mailto:wzw618618@gmail.com">Email This Exact Spec (Free 48h POC) →</a>
+              <button class="btn yellow" id="estCopyBtn" type="button">Copy Brief to Clipboard</button>
+            </div>
+            <div class="copy-msg" id="estCopyStatus"></div>
+            <p class="est-trust-note">
+              Pay $0 upfront. We deliver a free 48-hour 1-station interactive 3D POC first. Once approved, pay via <strong>Fiverr/Upwork Escrow</strong> or <strong>PayPal / Wise / Wire invoice</strong>.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ALL 7 READY DIGITAL PRODUCTS -->
     <section class="block" id="digital-packs">
-      <span class="sec-eyebrow">Ready-to-Download Digital Products · Launch Pricing</span>
+      <span class="sec-eyebrow">Ready-to-Download Digital Products · All 7 Launch Packs</span>
       <h2 class="sec-title">Industrial 3D Asset Packs &amp; Three.js Simulator Source Code</h2>
       <p class="sec-sub">
         Save months of Blender modeling and Three.js engineering. 100% brand-neutral, Meshopt + WebP compressed, Three.js Y-up, dual-LOD, with commercial royalty-free licensing.
       </p>
 
       <div class="thumb-strip">
-        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-TOY-CELL-250T-v1.jpg" alt="250T Injection Molding Cell" loading="lazy" /><div>250T Molding Workcell</div></a>
-        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-FOOD-PKG-MULTI-v1.jpg" alt="14-Head Multihead Weigher Packer" loading="lazy" /><div>14-Head Rotary Packer</div></a>
-        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-FOOD-FREEZE-SPIRAL-v1.jpg" alt="Spiral IQF Freezer" loading="lazy" /><div>Spiral IQF Blast Freezer</div></a>
-        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-GEN-AGV-LATENT-v1.jpg" alt="Autonomous Mobile Robot AGV" loading="lazy" /><div>Lifting AGV / AMR</div></a>
-        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-TOY-FACTORY-CH01-v1.jpg" alt="Complete L3 Smart Factory" loading="lazy" /><div>Full L3 Smart Factory</div></a>
+        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-TOY-CELL-250T-v1.jpg" alt="250T Injection Molding Cell" /><div>250T Molding Workcell</div></a>
+        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-FOOD-PKG-MULTI-v1.jpg" alt="14-Head Multihead Weigher Packer" /><div>14-Head Rotary Packer</div></a>
+        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-FOOD-FREEZE-SPIRAL-v1.jpg" alt="Spiral IQF Freezer" /><div>Spiral IQF Blast Freezer</div></a>
+        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-GEN-AGV-LATENT-v1.jpg" alt="Autonomous Mobile Robot AGV" /><div>Lifting AGV / AMR</div></a>
+        <a class="thumb-card" href="demos/asset-gallery.html"><img src="previews/SWT-TOY-FACTORY-CH01-v1.jpg" alt="Complete L3 Smart Factory" /><div>Full L3 Smart Factory</div></a>
       </div>
 
-      <div class="grid-4">
-        <div class="card highlight">
-          <span class="pill hot">Best Value · 53 Models</span>
-          <h3>Complete Industrial Factory 3D Suite</h3>
-          <p>All 53 GLB + LOD2 models (Food + Molding/Robotics + Factory Infra) + semantic JSON + EUROMAP 77 spec.</p>
+      <!-- PACK 01: FLAGSHIP FULL-WIDTH BANNER -->
+      <div class="flagship-pack">
+        <div>
+          <span class="pill hot">Pack 01 · Best Value · All 53 Models</span>
+          <h3>Complete 53-Model Industrial 3D Suite</h3>
+          <p>
+            Every production-validated industrial machine across all 3 verticals (15 Food Processing + 26 Injection Molding &amp; Robotics + 12 Factory Infrastructure L0) in one lightweight bundle—dual LODs, runtime OEM paint slots, semantic JSON, and EUROMAP 77 / OPC UA telemetry spec.
+          </p>
+          <div class="flagship-specs">
+            <span class="flagship-spec">53 GLB + 53 LOD2</span>
+            <span class="flagship-spec">47.9 MB Total (Meshopt + WebP)</span>
+            <span class="flagship-spec">100% glTF Validated</span>
+            <span class="flagship-spec">OPC UA / EUROMAP 77 JSON</span>
+            <span class="flagship-spec">Royalty-Free Commercial License</span>
+          </div>
+        </div>
+        <div class="flagship-cta">
+          <div class="price">$49 <small>GLB · $99 + Blend</small></div>
+          <div class="delivery" style="margin:0 0 6px;">Instant ZIP delivery · Commercial &amp; Studio tiers</div>
+          <a class="btn primary" href="mailto:wzw618618@gmail.com?subject=Order%20Complete%2053-Model%20Industrial%203D%20Suite%20(%2449%20%2F%20%2499)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%20Complete%2053-Model%20Industrial%203D%20Suite%20(%2449%20GLB%20or%20%2499%20with%20.blend).">Get 53-Model Suite ($49 / $99)</a>
+          <a class="btn sm" href="demos/asset-gallery.html">Inspect Live 3D GLBs First ↗</a>
+        </div>
+      </div>
+
+      <!-- PACKS 02-07 IN BALANCED 3x2 GRID -->
+      <div class="pack-grid-6">
+        <div class="card">
+          <span class="pill hot">Pack 07 · Full Plant Source</span>
+          <h3>3D Smart Factory WMS/MES/ERP Training Template</h3>
+          <p>Complete modular Three.js source &amp; build script for the ApexFoods Smart Plant sandbox: Adventure + Free 8-Act mode, Fault Lab, 3D ERP Data Tower, 5 workbenches &amp; 28-Q quiz.</p>
           <div class="price-row">
-            <div class="price">$49 <small>GLB · $99 + Blend</small></div>
-            <div class="delivery">47.9 MB LOD1 · 100% glTF Validated</div>
-            <a class="btn primary" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Order%20Complete%2053-Model%203D%20Suite%20(%2449)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20me%20the%20checkout%20link%20for%20the%20Complete%2053-Model%20Industrial%203D%20Asset%20Suite%20(%2449%20GLB%20or%20%2499%20with%20.blend).">Get 53-Model Suite</a>
+            <div class="price">$59 <small>USD</small></div>
+            <div class="delivery">Modular src/ + build.cjs + Offline HTML</div>
+            <div class="pack-actions">
+              <a class="btn primary sm" href="mailto:wzw618618@gmail.com?subject=Order%203D%20Smart%20Factory%20ERP%20Training%20Template%20(%2459)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%203D%20Smart%20Factory%20WMS%2FMES%2FERP%20Training%20Template%20(%2459).">Get ERP Template</a>
+              <a class="btn sm" href="demos/smart-factory-erp-3d.html">Live Demo ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <span class="pill gold">Source Code</span>
-          <h3>Three.js 30-Chute Sortation Pro Template</h3>
-          <p>Complete modular JS source for the live 3D sortation simulator above, single-HTML build script &amp; commercial license.</p>
+          <span class="pill gold">Pack 04 · Source Code</span>
+          <h3>Three.js 30-Chute Automated Sortation Pro Template</h3>
+          <p>Modular JS source for the live 30-chute bilateral cross-belt sortation simulator: parcel injection, 4 fault interlocks, PiP cam, procedural audio &amp; CSV export.</p>
           <div class="price-row">
             <div class="price">$39 <small>USD</small></div>
             <div class="delivery">Zero external deps · Builds in 1s</div>
-            <a class="btn" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Order%20Three.js%20Sortation%20Template%20Pro%20(%2439)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%20Three.js%2030-Chute%20Sortation%20Template%20(%2439).">Get Source Template</a>
+            <div class="pack-actions">
+              <a class="btn primary sm" href="mailto:wzw618618@gmail.com?subject=Order%20Three.js%2030-Chute%20Sortation%20Pro%20Template%20(%2439)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%20Three.js%2030-Chute%20Automated%20Sortation%20Pro%20Template%20(%2439).">Get Sortation Code</a>
+              <a class="btn sm" href="demos/sorting-line-3d.html">Live Demo ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <span class="pill">26 Models</span>
-          <h3>Injection Molding &amp; Robotics 3D Kit</h3>
-          <p>90T/160T/250T presses, 3-axis servo robots, L2 turnkey cells, dryers, MTC, overhead crane, VFFS &amp; full L3 plant.</p>
+          <span class="pill gold">Pack 06 · Source Code</span>
+          <h3>Three.js AI Vision Sequential Packing Pro Template</h3>
+          <p>Ready-to-customize Three.js source for the AI Vision Sequential Packing &amp; Manual QC Review simulator: overhead vision portal, reject chute &amp; operator audit log.</p>
+          <div class="price-row">
+            <div class="price">$39 <small>USD</small></div>
+            <div class="delivery">Self-contained HTML + build helper</div>
+            <div class="pack-actions">
+              <a class="btn primary sm" href="mailto:wzw618618@gmail.com?subject=Order%20Three.js%20AI%20Vision%20Packing%20Pro%20Template%20(%2439)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%20Three.js%20AI%20Vision%20Sequential%20Packing%20Pro%20Template%20(%2439).">Get Vision Code</a>
+              <a class="btn sm" href="demos/ai-vision-packing-3d.html">Live Demo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Pack 03 · 26 Models</span>
+          <h3>Injection Molding &amp; Robotics 3D Kit — 26 Models</h3>
+          <p>90T/160T/250T presses, 3-axis servo robots, turnkey L2 cells, dryers, MTC, overhead crane, VFFS bagger, carton sealer &amp; full L3 smart plant.</p>
           <div class="price-row">
             <div class="price">$29 <small>USD</small></div>
-            <div class="delivery">GLB + LOD2 + OPC UA JSON</div>
-            <a class="btn" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Order%20Injection%20Molding%203D%20Kit%20(%2429)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%2026-Model%20Injection%20Molding%20%26%20Robotics%20Kit%20(%2429).">Get Molding Kit</a>
+            <div class="delivery">GLB + LOD2 + OPC UA JSON + Previews</div>
+            <div class="pack-actions">
+              <a class="btn sm" href="mailto:wzw618618@gmail.com?subject=Order%20Injection%20Molding%20%26%20Robotics%203D%20Kit%20(%2429)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%2026-Model%20Injection%20Molding%20%26%20Robotics%203D%20Kit%20(%2429).">Get Molding Kit</a>
+              <a class="btn sm" href="demos/asset-gallery.html">Browse ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <span class="pill">15 Models</span>
-          <h3>Food Processing &amp; Packaging 3D Kit</h3>
-          <p>Spiral &amp; tunnel IQF freezers, 14-head weigher, 16-chamber vacuum sealer, pillow wrapper, metal detector &amp; washers.</p>
+          <span class="pill">Pack 02 · 15 Models</span>
+          <h3>Food Processing &amp; Packaging 3D Kit — 15 Models</h3>
+          <p>Spiral &amp; tunnel IQF freezers, 14-head multihead weigher, 16-chamber vacuum sealer, 3-servo pillow wrapper, metal detector, blancher &amp; SCADA MCC.</p>
           <div class="price-row">
             <div class="price">$19 <small>USD</small></div>
-            <div class="delivery">GLB + LOD2 + Previews + JSON</div>
-            <a class="btn" style="width:100%;" href="mailto:wzw618618@gmail.com?subject=Order%20Food%20Processing%203D%20Kit%20(%2419)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%2015-Model%20Food%20Processing%20%26%20Packaging%20Kit%20(%2419).">Get Food Kit</a>
+            <div class="delivery">GLB + LOD2 + Previews + Semantic JSON</div>
+            <div class="pack-actions">
+              <a class="btn sm" href="mailto:wzw618618@gmail.com?subject=Order%20Food%20Processing%20%26%20Packaging%203D%20Kit%20(%2419)&body=Hi%20ForgeTwin%20Studio%2C%0A%0APlease%20send%20the%20checkout%20link%20for%20the%2015-Model%20Food%20Processing%20%26%20Packaging%203D%20Kit%20(%2419).">Get Food Kit</a>
+              <a class="btn sm" href="demos/asset-gallery.html">Browse ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);border-color:var(--yellow-border);">
+          <span class="pill green">Pack 05 · Free Lead Magnet</span>
+          <h3>Free 3-Model Industrial GLB Starter Sample</h3>
+          <p>Test our Meshopt + WebP geometry, Three.js Y-up pivots, paint slots &amp; semantic JSON risk-free in your own engine—includes Lifting AGV, 160T Press &amp; 14-Head Weigher.</p>
+          <div class="price-row">
+            <div class="price" style="color:var(--green);">$0 <small>Free Download</small></div>
+            <div class="delivery">Direct GitHub Release ZIP · Instant Test</div>
+            <div class="pack-actions">
+              <a class="btn yellow sm" href="https://github.com/wznb618-glitch/forgetwin-3d/releases/tag/v1.0.0" target="_blank" rel="noopener">Download Free ZIP ↓</a>
+              <a class="btn sm" href="demos/asset-gallery.html">Inspect 3D ↗</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FREE 48H POC CTA -->
     <section class="block" id="free-poc">
       <div class="poc-box">
         <div>
@@ -476,21 +1095,203 @@
   </main>
 
   <footer>
-    <strong>ForgeTwin Studio</strong> · Interactive WebGL 3D Industrial Simulators &amp; Digital Twin Asset Libraries · Worldwide Delivery ·
-    <a href="demos/asset-gallery.html">Browse 53 Assets</a> ·
-    <a href="demos/sorting-line-3d.html">Live 3D Demo</a> ·
-    <a href="https://github.com/wznb618-glitch/forgetwin-3d/releases/tag/v1.0.0" target="_blank" rel="noopener">Free 3-Model Sample</a>
+    <div><strong>ForgeTwin Studio</strong> · Interactive WebGL 3D Industrial Simulators &amp; Digital Twin Asset Libraries · Worldwide Delivery · <a href="mailto:wzw618618@gmail.com">wzw618618@gmail.com</a></div>
+    <div class="footer-links">
+      <a href="demos/sorting-line-3d.html">30-Chute Sortation Demo</a>
+      <a href="demos/ai-vision-packing-3d.html">AI Vision Packing Demo</a>
+      <a href="demos/smart-factory-erp-3d.html">Smart Plant ERP Demo</a>
+      <a href="demos/asset-gallery.html">53-Model 3D Inspector</a>
+      <a href="https://github.com/wznb618-glitch/forgetwin-3d/releases/tag/v1.0.0" target="_blank" rel="noopener">Free 3-Model GLB Sample</a>
+    </div>
   </footer>
 
   <script>
-    document.getElementById('copyBtn').onclick = async () => {
-      try {
-        await navigator.clipboard.writeText('wzw618618@gmail.com');
-        document.getElementById('copyMsg').textContent = 'Copied wzw618618@gmail.com to clipboard.';
-      } catch {
-        document.getElementById('copyMsg').textContent = 'Email: wzw618618@gmail.com';
+    (function () {
+      // 1. HERO 3-DEMO INTERACTIVE LIVE SWITCHER
+      const DEMOS = {
+        sorting: {
+          embed: 'demos/sorting-line-3d.html?embed=1',
+          full: 'demos/sorting-line-3d.html',
+          barTitle: 'LIVE INTERACTIVE WEBGL · 30-Chute Automated Sortation Line',
+          caption: 'Drag to orbit in 3D, or open fullscreen for <strong>Parcel Injection</strong> &amp; <strong>4 Fault Interlocks</strong>.',
+          heroCta: 'Launch 30-Chute Sortation Fullscreen →'
+        },
+        vision: {
+          embed: 'demos/ai-vision-packing-3d.html?embed=1',
+          full: 'demos/ai-vision-packing-3d.html',
+          barTitle: 'LIVE INTERACTIVE WEBGL · AI Vision Sequential Packing & Manual QC Line',
+          caption: 'Orbit the vision gantry live, or open fullscreen for <strong>Anomaly Reject</strong> &amp; <strong>Manual QC Review</strong>.',
+          heroCta: 'Launch AI Vision Packing Fullscreen →'
+        },
+        erp: {
+          embed: 'demos/smart-factory-erp-3d.html?embed=1',
+          full: 'demos/smart-factory-erp-3d.html',
+          barTitle: 'LIVE INTERACTIVE WEBGL · Smart Plant WMS / MES / Cloud ERP Sandbox',
+          caption: 'Explore the 3D plant live, or open fullscreen for <strong>Adventure + 8-Act Mode</strong> &amp; <strong>Fault Lab</strong>.',
+          heroCta: 'Launch Smart Plant ERP Fullscreen →'
+        }
+      };
+
+      const frame = document.getElementById('heroDemoFrame');
+      const barTitle = document.getElementById('demoBarTitle');
+      const barFull = document.getElementById('demoBarFull');
+      const footerCaption = document.getElementById('demoFooterCaption');
+      const footerFull = document.getElementById('demoFooterFull');
+      const heroLaunchBtn = document.getElementById('heroLaunchBtn');
+      const tabs = Array.from(document.querySelectorAll('.demo-tab'));
+      let activeKey = 'sorting';
+
+      function switchHeroDemo(key, scrollToHero) {
+        const cfg = DEMOS[key];
+        if (!cfg) return;
+        if (key !== activeKey) {
+          activeKey = key;
+          frame.classList.add('swapping');
+          frame.src = cfg.embed;
+          frame.addEventListener('load', () => frame.classList.remove('swapping'), { once: true });
+          setTimeout(() => frame.classList.remove('swapping'), 450);
+        }
+        tabs.forEach((btn) => {
+          const isMatch = btn.dataset.demo === key;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        barTitle.textContent = cfg.barTitle;
+        barFull.href = cfg.full;
+        footerCaption.innerHTML = cfg.caption;
+        footerFull.href = cfg.full;
+        heroLaunchBtn.href = cfg.full;
+        heroLaunchBtn.textContent = cfg.heroCta;
+        if (scrollToHero) {
+          document.getElementById('live-demos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
-    };
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => switchHeroDemo(btn.dataset.demo, false));
+      });
+      document.querySelectorAll('.js-preview-demo').forEach((btn) => {
+        btn.addEventListener('click', () => switchHeroDemo(btn.dataset.demo, true));
+      });
+
+      // 2. INTERACTIVE INSTANT PROJECT SCOPE & QUOTE ESTIMATOR
+      const tierInputs = Array.from(document.querySelectorAll('input[name="estTier"]'));
+      const addonInputs = Array.from(document.querySelectorAll('.est-addon'));
+      const turnInputs = Array.from(document.querySelectorAll('input[name="estTurn"]'));
+      const notesInput = document.getElementById('estNotes');
+
+      const totalPriceEl = document.getElementById('estTotalPrice');
+      const deliveryDaysEl = document.getElementById('estDeliveryDays');
+      const breakdownEl = document.getElementById('estBreakdown');
+      const mailBtn = document.getElementById('estMailBtn');
+      const estCopyBtn = document.getElementById('estCopyBtn');
+      const estCopyStatus = document.getElementById('estCopyStatus');
+
+      let latestBriefText = '';
+
+      function formatUSD(n) {
+        return '$' + n.toLocaleString('en-US');
+      }
+
+      function updateEstimator() {
+        const tier = tierInputs.find((i) => i.checked) || tierInputs[1];
+        const turn = turnInputs.find((i) => i.checked) || turnInputs[0];
+
+        tierInputs.forEach((i) => i.closest('.est-radio').classList.toggle('selected', i.checked));
+        addonInputs.forEach((i) => i.closest('.est-check').classList.toggle('selected', i.checked));
+        turnInputs.forEach((i) => i.closest('.est-turn-opt').classList.toggle('selected', i.checked));
+
+        const basePrice = Number(tier.dataset.price);
+        let minDays = Number(tier.dataset.minDays);
+        let maxDays = Number(tier.dataset.maxDays);
+        let total = basePrice;
+
+        const items = [{ name: 'Base: ' + tier.dataset.label, price: formatUSD(basePrice) }];
+        const selectedAddons = [];
+
+        addonInputs.forEach((a) => {
+          if (a.checked) {
+            const p = Number(a.dataset.price);
+            const d = Number(a.dataset.days);
+            total += p;
+            minDays += d;
+            maxDays += d;
+            items.push({ name: 'Add-on: ' + a.dataset.label, price: '+' + formatUSD(p) });
+            selectedAddons.push(a.dataset.label + ' (+' + formatUSD(p) + ')');
+          }
+        });
+
+        const turnPrice = Number(turn.dataset.price);
+        const turnFactor = Number(turn.dataset.factor);
+        total += turnPrice;
+        minDays = Math.max(2, Math.round(minDays * turnFactor));
+        maxDays = Math.max(minDays + 1, Math.round(maxDays * turnFactor));
+        items.push({
+          name: 'Turnaround: ' + turn.dataset.label,
+          price: turnPrice > 0 ? '+' + formatUSD(turnPrice) : 'Included'
+        });
+
+        const deliveryText = minDays + '–' + maxDays + ' business days';
+        totalPriceEl.innerHTML = formatUSD(total) + ' <span style="font-size:15px;font-weight:700;color:var(--muted);">USD</span>';
+        deliveryDaysEl.textContent = deliveryText;
+        breakdownEl.innerHTML = items.map((it) => '<li><span>' + it.name + '</span><b>' + it.price + '</b></li>').join('');
+
+        const note = notesInput.value.trim();
+        const briefLines = [
+          'Hi ForgeTwin Studio,',
+          '',
+          'Please prepare our Free 48h 1-Station Interactive 3D POC based on this estimated scope:',
+          '- Project Type: ' + tier.dataset.label + ' (' + formatUSD(basePrice) + ')',
+          '- Add-ons: ' + (selectedAddons.length ? selectedAddons.join(', ') : 'None'),
+          '- Target Turnaround: ' + turn.dataset.label + (turnPrice > 0 ? ' (+' + formatUSD(turnPrice) + ')' : ' (Included)'),
+          '- Estimated Total: ' + formatUSD(total) + ' USD (' + deliveryText + ')',
+          '- Payment Preference: Free 48h POC first, then Escrow (Fiverr/Upwork) or Commercial Invoice (PayPal/Wise/Wire)'
+        ];
+        if (note) {
+          briefLines.push('- Machine / Line Reference: ' + note);
+        }
+        briefLines.push('', 'Company / Website:', 'Attached CAD / brochure / target trade show date:');
+        latestBriefText = briefLines.join('\n');
+
+        const subject = 'ForgeTwin Quote Request (' + formatUSD(total) + ' USD · ' + tier.dataset.label + ') + Free 48h POC';
+        mailBtn.href = 'mailto:wzw618618@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(latestBriefText);
+      }
+
+      [...tierInputs, ...addonInputs, ...turnInputs].forEach((el) => el.addEventListener('change', updateEstimator));
+      notesInput.addEventListener('input', updateEstimator);
+
+      document.querySelectorAll('.js-select-tier').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = tierInputs.find((i) => i.value === btn.dataset.tier);
+          if (target) {
+            target.checked = true;
+            updateEstimator();
+            document.getElementById('quote-estimator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      estCopyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(latestBriefText);
+          estCopyStatus.textContent = 'Project brief copied to clipboard — ready to paste into email, Fiverr, or Upwork.';
+        } catch {
+          estCopyStatus.textContent = 'Brief ready — use "Email This Exact Spec" or email wzw618618@gmail.com.';
+        }
+      });
+
+      updateEstimator();
+
+      // 3. POC EMAIL COPY BUTTON
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('wzw618618@gmail.com');
+          document.getElementById('copyMsg').textContent = 'Copied wzw618618@gmail.com to clipboard.';
+        } catch {
+          document.getElementById('copyMsg').textContent = 'Email: wzw618618@gmail.com';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
