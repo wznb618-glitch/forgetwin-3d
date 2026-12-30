@@ -1,0 +1,3933 @@
+{
+  "brand": "ForgeTwin Studio",
+  "generatedAt": "2026-12-30",
+  "calibrationNotice": "All 3D industrial equipment assets use brand-neutral geometry based on public industry reference envelopes (±10% nominal tolerance). Zero third-party trademarks or proprietary factory data.",
+  "standards": {
+    "coordinateSystem": "Three.js Y-up (+X length, +Y up, +Z operator front), origin at floor center (y=0)",
+    "compression": "EXT_meshopt_compression + EXT_texture_webp (2K PBR materials)",
+    "lods": "Dual LOD included (.glb LOD1 hero + .lod2.glb distance LOD)",
+    "paintThemes": [
+      "paint_body",
+      "paint_accent",
+      "paint_guard"
+    ],
+    "semanticNodes": [
+      "ANIM_*",
+      "BIND_*",
+      "SOCKET_*",
+      "COL_*"
+    ],
+    "opcUaReady": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083) state & event mapping"
+  },
+  "summary": {
+    "totalAssets": 53,
+    "foodProcessing": 15,
+    "injectionMoldingAndRobotics": 26,
+    "factoryInfrastructure": 12,
+    "totalLod1SizeMB": 47.875,
+    "avgUvCoveragePct": 85.6
+  },
+  "assets": [
+    {
+      "assetId": "SWT-FOOD-COOK-BOIL-v1",
+      "name": "Continuous Mesh-Belt Blancher & Pasteurizer Line",
+      "group": "Food Processing",
+      "subCategory": "Thermal Processing",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "COOK",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 5.2,
+        "width": 1.55,
+        "height": 2.35,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -2.57,
+          0,
+          -0.65
+        ],
+        "max": [
+          2.6182,
+          2.35,
+          0.788
+        ],
+        "size": [
+          5.1882,
+          2.35,
+          1.438
+        ]
+      },
+      "lod1Triangles": 25574,
+      "lod2Triangles": 16000,
+      "lod1GlbKB": 851,
+      "lod2GlbKB": 653,
+      "uvCoveragePct": 97.6,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_paddle_rotor"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "PASTEURIZER_BOIL_LINE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-COOK-BOIL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-DRY-AIR-v1",
+      "name": "Multi-Blower Continuous Turnover Air-Drying Line",
+      "group": "Food Processing",
+      "subCategory": "Drying & Cooling",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "DRY",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 4,
+        "width": 1.15,
+        "height": 1.55,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.8551,
+          0,
+          -0.47
+        ],
+        "max": [
+          2.0166,
+          1.5243,
+          0.587
+        ],
+        "size": [
+          3.8717,
+          1.5243,
+          1.057
+        ]
+      },
+      "lod1Triangles": 7688,
+      "lod2Triangles": 6324,
+      "lod1GlbKB": 345,
+      "lod2GlbKB": 283,
+      "uvCoveragePct": 94,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_belt_drive"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "AIR_KNIFE_DRYER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-DRY-AIR-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FM-COOKER-v1",
+      "name": "Horizontal Steam Rotary Cooker (300 TPD Class)",
+      "group": "Food Processing",
+      "subCategory": "Thermal Processing",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 6.8,
+        "width": 1.4,
+        "height": 2.6,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.4,
+          -0.002,
+          -0.6732
+        ],
+        "max": [
+          3.27,
+          2.6,
+          0.691
+        ],
+        "size": [
+          6.67,
+          2.602,
+          1.3642
+        ]
+      },
+      "lod1Triangles": 4202,
+      "lod2Triangles": 3170,
+      "lod1GlbKB": 372,
+      "lod2GlbKB": 308,
+      "uvCoveragePct": 94.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_cooker_shaft"
+        ],
+        "bindable": [
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_infeed_top",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "FISHMEAL_COOKER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FM-COOKER-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FM-COOLER-v1",
+      "name": "Horizontal Tubular Cooling Cylinder (Ø1300×8700 mm)",
+      "group": "Food Processing",
+      "subCategory": "Drying & Cooling",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 9,
+        "width": 1.85,
+        "height": 2.65,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -4.57,
+          0,
+          -0.9395
+        ],
+        "max": [
+          4.57,
+          2.5973,
+          0.9
+        ],
+        "size": [
+          9.14,
+          2.5973,
+          1.8395
+        ]
+      },
+      "lod1Triangles": 2752,
+      "lod2Triangles": 2304,
+      "lod1GlbKB": 292,
+      "lod2GlbKB": 238,
+      "uvCoveragePct": 97.6,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_cooler_shaft"
+        ],
+        "bindable": [
+          "BIND_status_lamp_red",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "FISHMEAL_COOLER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FM-COOLER-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FM-DRYER-v1",
+      "name": "Steam Disc Industrial Dryer (Ø1600×8700 mm)",
+      "group": "Food Processing",
+      "subCategory": "Drying & Cooling",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 9.1,
+        "width": 2.35,
+        "height": 3.15,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -4.56,
+          0,
+          -1.115
+        ],
+        "max": [
+          4.55,
+          3.2018,
+          1.28
+        ],
+        "size": [
+          9.11,
+          3.2018,
+          2.395
+        ]
+      },
+      "lod1Triangles": 22658,
+      "lod2Triangles": 17240,
+      "lod1GlbKB": 816,
+      "lod2GlbKB": 686,
+      "uvCoveragePct": 99,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_dryer_shaft"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed_top",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "FISHMEAL_DISC_DRYER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FM-DRYER-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FM-SCREENER-v1",
+      "name": "Rotary Drum Powder Screener (Ø1000×7000 mm)",
+      "group": "Food Processing",
+      "subCategory": "Screening",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 7,
+        "width": 1.55,
+        "height": 2.3,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.6137,
+          0,
+          -0.6325
+        ],
+        "max": [
+          3.38,
+          2.2977,
+          0.79
+        ],
+        "size": [
+          6.9937,
+          2.2977,
+          1.4225
+        ]
+      },
+      "lod1Triangles": 1688,
+      "lod2Triangles": 588,
+      "lod1GlbKB": 240,
+      "lod2GlbKB": 176,
+      "uvCoveragePct": 97.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_screen_shaft"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green"
+        ],
+        "sockets": [
+          "SOCKET_infeed_top",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "FISHMEAL_SCREENER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FM-SCREENER-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FREEZE-SPIRAL-v1",
+      "name": "Twin-Drum Spiral IQF Blast Freezer with Control Panel",
+      "group": "Food Processing",
+      "subCategory": "Freezing & Cold Chain",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FREEZE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 7.2,
+        "width": 3.8,
+        "height": 3.1,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.59,
+          0,
+          -1.89
+        ],
+        "max": [
+          3.51,
+          3.12,
+          1.892
+        ],
+        "size": [
+          7.1,
+          3.12,
+          3.782
+        ]
+      },
+      "lod1Triangles": 2936,
+      "lod2Triangles": 2460,
+      "lod1GlbKB": 355,
+      "lod2GlbKB": 284,
+      "uvCoveragePct": 81.6,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_belt_drive"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "SPIRAL_FREEZER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FREEZE-SPIRAL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-FREEZE-TUNNEL-v1",
+      "name": "Multi-Door Tunnel Contact Freezer Line",
+      "group": "Food Processing",
+      "subCategory": "Freezing & Cold Chain",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "FREEZE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 8,
+        "width": 2.2,
+        "height": 2.35,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -4.07,
+          0,
+          -1.03
+        ],
+        "max": [
+          4.07,
+          2.35,
+          1.0675
+        ],
+        "size": [
+          8.14,
+          2.35,
+          2.0975
+        ]
+      },
+      "lod1Triangles": 2368,
+      "lod2Triangles": 1570,
+      "lod1GlbKB": 269,
+      "lod2GlbKB": 216,
+      "uvCoveragePct": 98.3,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_freezer_door"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "TUNNEL_PLATE_FREEZER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-FREEZE-TUNNEL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-MEAT-FORM-v1",
+      "name": "Triple-Head High-Speed Food Forming Machine & Catch Tank",
+      "group": "Food Processing",
+      "subCategory": "Forming",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "MEAT",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.6,
+        "width": 1.1,
+        "height": 1.85,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.28,
+          0,
+          -0.52
+        ],
+        "max": [
+          1.28,
+          1.8975,
+          0.528
+        ],
+        "size": [
+          2.56,
+          1.8975,
+          1.048
+        ]
+      },
+      "lod1Triangles": 3556,
+      "lod2Triangles": 2786,
+      "lod1GlbKB": 296,
+      "lod2GlbKB": 239,
+      "uvCoveragePct": 96.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_former_plunger"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green"
+        ],
+        "sockets": [
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "MEATBALL_FORMER_LINE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-MEAT-FORM-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-PKG-MULTI-v1",
+      "name": "14-Head Multihead Weigher & Rotary Pouch Packing System",
+      "group": "Food Processing",
+      "subCategory": "Packaging",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "PKG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.3,
+        "width": 1.8,
+        "height": 3.05,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.1271,
+          0,
+          -0.86
+        ],
+        "max": [
+          1.12,
+          3.1962,
+          0.95
+        ],
+        "size": [
+          2.2471,
+          3.1962,
+          1.81
+        ]
+      },
+      "lod1Triangles": 6136,
+      "lod2Triangles": 4768,
+      "lod1GlbKB": 378,
+      "lod2GlbKB": 307,
+      "uvCoveragePct": 97.5,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_pouch_carousel",
+          "ANIM_weigher_heads"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_infeed_top",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "MULTIHEAD_POUCH_PACKER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-PKG-MULTI-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-PKG-PILLOW-v1",
+      "name": "3-Servo High-Speed Horizontal Flow Wrapper (Pillow Packer)",
+      "group": "Food Processing",
+      "subCategory": "Packaging",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "PKG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 3.2,
+        "width": 1.25,
+        "height": 1.6,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.6,
+          0,
+          -0.6094
+        ],
+        "max": [
+          1.5951,
+          1.6128,
+          0.631
+        ],
+        "size": [
+          3.1951,
+          1.6128,
+          1.2404
+        ]
+      },
+      "lod1Triangles": 4512,
+      "lod2Triangles": 3376,
+      "lod1GlbKB": 419,
+      "lod2GlbKB": 338,
+      "uvCoveragePct": 95.1,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_film_roll",
+          "ANIM_seal_jaw"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display",
+          "BIND_temp_display_1"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "PILLOW_WRAPPER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-PKG-PILLOW-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-PKG-VAC16-v1",
+      "name": "16-Chamber Rotary Premade Pouch Vacuum Packaging Machine",
+      "group": "Food Processing",
+      "subCategory": "Packaging",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "PKG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.8,
+        "width": 1.55,
+        "height": 1.75,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.37,
+          0,
+          -0.76
+        ],
+        "max": [
+          1.39,
+          1.75,
+          0.7547
+        ],
+        "size": [
+          2.76,
+          1.75,
+          1.5147
+        ]
+      },
+      "lod1Triangles": 7080,
+      "lod2Triangles": 5908,
+      "lod1GlbKB": 432,
+      "lod2GlbKB": 353,
+      "uvCoveragePct": 99.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_fill_turret",
+          "ANIM_vac_turret"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "VACUUM_POUCH_PACKER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-PKG-VAC16-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-QC-METAL-v1",
+      "name": "Conveyor Digital Metal Detector with Reject Gate",
+      "group": "Food Processing",
+      "subCategory": "Quality Control",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "QC",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.55,
+        "width": 0.85,
+        "height": 1.05,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.772,
+          0,
+          -0.403
+        ],
+        "max": [
+          0.772,
+          1.0848,
+          0.408
+        ],
+        "size": [
+          1.544,
+          1.0848,
+          0.811
+        ]
+      },
+      "lod1Triangles": 1852,
+      "lod2Triangles": 1504,
+      "lod1GlbKB": 288,
+      "lod2GlbKB": 232,
+      "uvCoveragePct": 95.1,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_belt_roller"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "METAL_DETECTOR",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-QC-METAL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-SCADA-CAB-v1",
+      "name": "Industrial MCC Power Cabinet Bank & SCADA Control Desk",
+      "group": "Food Processing",
+      "subCategory": "Controls & SCADA",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "SCADA",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 3.6,
+        "width": 0.9,
+        "height": 2.2,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.79,
+          0,
+          -0.4336
+        ],
+        "max": [
+          1.78,
+          2.16,
+          0.47
+        ],
+        "size": [
+          3.57,
+          2.16,
+          0.9036
+        ]
+      },
+      "lod1Triangles": 3540,
+      "lod2Triangles": 2878,
+      "lod1GlbKB": 335,
+      "lod2GlbKB": 245,
+      "uvCoveragePct": 79,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_power_bus"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "MCC_SCADA_CONSOLE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-SCADA-CAB-v1.jpg"
+    },
+    {
+      "assetId": "SWT-FOOD-WASH-BUB-v1",
+      "name": "Continuous Air-Bubble & Spray Food Washing Line",
+      "group": "Food Processing",
+      "subCategory": "Washing & Prep",
+      "level": "L1",
+      "industryCode": "FOOD",
+      "category": "WASH",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 3.4,
+        "width": 1.15,
+        "height": 1.48,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.6825,
+          0,
+          -0.456
+        ],
+        "max": [
+          1.7,
+          1.4472,
+          0.61
+        ],
+        "size": [
+          3.3825,
+          1.4472,
+          1.066
+        ]
+      },
+      "lod1Triangles": 2880,
+      "lod2Triangles": 2400,
+      "lod1GlbKB": 321,
+      "lod2GlbKB": 263,
+      "uvCoveragePct": 96.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_mesh_drive"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "BUBBLE_WASHER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-FOOD-WASH-BUB-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-AGV-LATENT-v1",
+      "name": "Under-Ride Lifting Autonomous Mobile Robot (AGV / AMR)",
+      "group": "Factory Infrastructure",
+      "subCategory": "Intralogistics",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "AGV",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1,
+        "width": 0.7,
+        "height": 0.3,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.5,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.5,
+          0.3,
+          0.35
+        ],
+        "size": [
+          1,
+          0.3,
+          0.7
+        ]
+      },
+      "lod1Triangles": 4812,
+      "lod2Triangles": 1800,
+      "lod1GlbKB": 365,
+      "lod2GlbKB": 227,
+      "uvCoveragePct": 81.8,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_agv_lift"
+        ],
+        "bindable": [
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_cargo_top"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "AGV",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-AGV-LATENT-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-ANDON-v1",
+      "name": "3-Color Andon Signal Tower & Shop-Floor LED Display",
+      "group": "Factory Infrastructure",
+      "subCategory": "Lean / Andon",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "ANDON",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.6,
+        "width": 0.3,
+        "height": 2.4,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.8,
+          0,
+          -0.15
+        ],
+        "max": [
+          0.8,
+          2.4043,
+          0.15
+        ],
+        "size": [
+          1.6,
+          2.4043,
+          0.3
+        ]
+      },
+      "lod1Triangles": 1056,
+      "lod2Triangles": 592,
+      "lod1GlbKB": 232,
+      "lod2GlbKB": 153,
+      "uvCoveragePct": 82.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_board_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "ANDON_BOARD",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-ANDON-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-BLDG-STEEL-v1",
+      "name": "Single-Span Steel Industrial Factory Hall (48×30×8 m)",
+      "group": "Factory Infrastructure",
+      "subCategory": "Building Shell",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "BLDG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 48,
+        "width": 30,
+        "height": 8,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -24.05,
+          0,
+          -15.06
+        ],
+        "max": [
+          24.05,
+          8.38,
+          15.06
+        ],
+        "size": [
+          48.1,
+          8.38,
+          30.12
+        ]
+      },
+      "lod1Triangles": 14320,
+      "lod2Triangles": 3762,
+      "lod1GlbKB": 563,
+      "lod2GlbKB": 435,
+      "uvCoveragePct": 85.5,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_crane_rail",
+          "SOCKET_mezzanine_screen"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "BUILDING",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-BLDG-STEEL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-FLOOR-v1",
+      "name": "Epoxy Shop Floor with 7-Zone Safety Lane Markings",
+      "group": "Factory Infrastructure",
+      "subCategory": "Building Shell",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "FLOOR",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 48,
+        "width": 30,
+        "height": 0.05,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -24,
+          0,
+          -15
+        ],
+        "max": [
+          24,
+          0.046,
+          15
+        ],
+        "size": [
+          48,
+          0.046,
+          30
+        ]
+      },
+      "lod1Triangles": 1784,
+      "lod2Triangles": 1216,
+      "lod1GlbKB": 247,
+      "lod2GlbKB": 191,
+      "uvCoveragePct": 82.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "FLOOR",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-FLOOR-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-FORKLIFT-E-v1",
+      "name": "Electric Counterbalance Forklift",
+      "group": "Factory Infrastructure",
+      "subCategory": "Intralogistics",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "FORKLIFT",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.2,
+        "width": 1.1,
+        "height": 2.1,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.09,
+          0.001,
+          -0.552
+        ],
+        "max": [
+          1.12,
+          2.1,
+          0.552
+        ],
+        "size": [
+          2.21,
+          2.099,
+          1.104
+        ]
+      },
+      "lod1Triangles": 8648,
+      "lod2Triangles": 2462,
+      "lod1GlbKB": 450,
+      "lod2GlbKB": 272,
+      "uvCoveragePct": 98.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_fork_lift"
+        ],
+        "bindable": [
+          "BIND_status_lamp_amber"
+        ],
+        "sockets": [
+          "SOCKET_fork_load"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "FORKLIFT",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-FORKLIFT-E-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-PALLET-GRID-v1",
+      "name": "Heavy-Duty Grid Plastic Pallet with Stacked Industrial Totes",
+      "group": "Factory Infrastructure",
+      "subCategory": "Storage & Totes",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "PALLET",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.25,
+        "width": 1.05,
+        "height": 0.98,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.61,
+          0,
+          -0.51
+        ],
+        "max": [
+          0.61,
+          0.969,
+          0.51
+        ],
+        "size": [
+          1.22,
+          0.969,
+          1.02
+        ]
+      },
+      "lod1Triangles": 1596,
+      "lod2Triangles": 678,
+      "lod1GlbKB": 168,
+      "lod2GlbKB": 122,
+      "uvCoveragePct": 83.6,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_forklift_pickup"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "SHOPFLOOR_PALLET_STACK",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-PALLET-GRID-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-RACK-LIGHT-v1",
+      "name": "Light-Duty Industrial Shelving Rack Unit",
+      "group": "Factory Infrastructure",
+      "subCategory": "Storage & Totes",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "RACK",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2,
+        "width": 0.6,
+        "height": 2,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.015,
+          0,
+          -0.315
+        ],
+        "max": [
+          1.015,
+          2,
+          0.315
+        ],
+        "size": [
+          2.03,
+          2,
+          0.63
+        ]
+      },
+      "lod1Triangles": 2544,
+      "lod2Triangles": 620,
+      "lod1GlbKB": 203,
+      "lod2GlbKB": 142,
+      "uvCoveragePct": 94.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_shelf_0",
+          "SOCKET_shelf_1"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "STORAGE_RACK",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-RACK-LIGHT-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-RACK-PALLET-v1",
+      "name": "Heavy-Duty Selective Pallet Racking with Timber Pallets",
+      "group": "Factory Infrastructure",
+      "subCategory": "Storage & Totes",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "RACK",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.7,
+        "width": 1,
+        "height": 3.6,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.38,
+          0,
+          -0.53
+        ],
+        "max": [
+          1.38,
+          3.6,
+          0.53
+        ],
+        "size": [
+          2.76,
+          3.6,
+          1.06
+        ]
+      },
+      "lod1Triangles": 6728,
+      "lod2Triangles": 1772,
+      "lod1GlbKB": 287,
+      "lod2GlbKB": 219,
+      "uvCoveragePct": 52,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_pallet_0",
+          "SOCKET_pallet_1",
+          "SOCKET_pallet_2",
+          "SOCKET_pallet_3",
+          "SOCKET_pallet_4",
+          "SOCKET_pallet_5"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "PALLET_RACK",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-RACK-PALLET-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-SAFETY-v1",
+      "name": "Factory Safety Kit (Guardrails, Hydrant, Extinguishers & Signs)",
+      "group": "Factory Infrastructure",
+      "subCategory": "EHS Safety",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "SAFETY",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.2,
+        "width": 0.6,
+        "height": 1.4,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.1,
+          0,
+          -0.23
+        ],
+        "max": [
+          1.1,
+          1.4,
+          0.17
+        ],
+        "size": [
+          2.2,
+          1.4,
+          0.4
+        ]
+      },
+      "lod1Triangles": 5172,
+      "lod2Triangles": 2198,
+      "lod1GlbKB": 367,
+      "lod2GlbKB": 225,
+      "uvCoveragePct": 83.3,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "SAFETY_STATION",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-SAFETY-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-SCREEN-v1",
+      "name": "Control Room Video Wall & Workstation MES Tablet Terminal",
+      "group": "Factory Infrastructure",
+      "subCategory": "Controls & SCADA",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "SCREEN",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 3.2,
+        "width": 0.5,
+        "height": 2.2,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.57,
+          0,
+          -0.24
+        ],
+        "max": [
+          1.59,
+          2.204,
+          0.24
+        ],
+        "size": [
+          3.16,
+          2.204,
+          0.48
+        ]
+      },
+      "lod1Triangles": 1120,
+      "lod2Triangles": 314,
+      "lod1GlbKB": 327,
+      "lod2GlbKB": 196,
+      "uvCoveragePct": 100,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_hmi_screen_tablet"
+        ],
+        "sockets": [],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "HMI_SCREEN",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-SCREEN-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-TOTE-v1",
+      "name": "Stackable Industrial Euro Tote Container (600×400×280 mm)",
+      "group": "Factory Infrastructure",
+      "subCategory": "Storage & Totes",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "TOTE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.28,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.303,
+          0,
+          -0.203
+        ],
+        "max": [
+          0.303,
+          0.28,
+          0.203
+        ],
+        "size": [
+          0.606,
+          0.28,
+          0.406
+        ]
+      },
+      "lod1Triangles": 4296,
+      "lod2Triangles": 2150,
+      "lod1GlbKB": 221,
+      "lod2GlbKB": 162,
+      "uvCoveragePct": 31.9,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_hold_glow",
+          "BIND_tote_fill"
+        ],
+        "sockets": [
+          "SOCKET_stack_top"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "CARRIER_TOTE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-TOTE-v1.jpg"
+    },
+    {
+      "assetId": "SWT-GEN-WORKER-v1",
+      "name": "Modular Factory Operator Figure (Hard Hat, Swappable Uniform)",
+      "group": "Factory Infrastructure",
+      "subCategory": "Personnel",
+      "level": "L0",
+      "industryCode": "GEN",
+      "category": "WORKER",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.55,
+        "width": 0.35,
+        "height": 1.7,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.253,
+          0,
+          -0.1181
+        ],
+        "max": [
+          0.248,
+          1.698,
+          0.3545
+        ],
+        "size": [
+          0.501,
+          1.698,
+          0.4726
+        ]
+      },
+      "lod1Triangles": 6844,
+      "lod2Triangles": 2159,
+      "lod1GlbKB": 488,
+      "lod2GlbKB": 319,
+      "uvCoveragePct": 73.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_worker_arm_l",
+          "ANIM_worker_arm_r",
+          "ANIM_worker_head"
+        ],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_hand_r"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "OPERATOR",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-GEN-WORKER-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-BRICKS-v1",
+      "name": "Precision Molded Interlocking Plastic Parts Array (12 Colors)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Molded Goods",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "BRICKS",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.8,
+        "width": 0.5,
+        "height": 0.12,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.4,
+          0,
+          -0.25
+        ],
+        "max": [
+          0.4,
+          0.1133,
+          0.25
+        ],
+        "size": [
+          0.8,
+          0.1133,
+          0.5
+        ]
+      },
+      "lod1Triangles": 19096,
+      "lod2Triangles": 4582,
+      "lod1GlbKB": 575,
+      "lod2GlbKB": 276,
+      "uvCoveragePct": 7.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_tray_center"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "PRODUCT_FAMILY",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-BRICKS-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CELL-090T-v1",
+      "name": "90T Automated Injection Molding Workcell (Complete L2 Cell)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Turnkey Workcells",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "CELL",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 4.99,
+        "width": 1.915,
+        "height": 3.0185,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -2.79,
+          0,
+          -0.53
+        ],
+        "max": [
+          2.2,
+          3.0185,
+          1.385
+        ],
+        "size": [
+          4.99,
+          3.0185,
+          1.915
+        ]
+      },
+      "lod1Triangles": 71470,
+      "lod2Triangles": 25883,
+      "lod1GlbKB": 2815,
+      "lod2GlbKB": 1721,
+      "uvCoveragePct": 84.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_drive_roller",
+          "ANIM_ejector",
+          "ANIM_gripper",
+          "ANIM_injection_carriage",
+          "ANIM_mold_ejector",
+          "ANIM_mold_moving",
+          "ANIM_moving_platen",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z",
+          "ANIM_safety_door",
+          "ANIM_tail_roller",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_hold_glow",
+          "BIND_mtc_status_lamp_green",
+          "BIND_rob_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display",
+          "BIND_tote_fill"
+        ],
+        "sockets": [
+          "SOCKET_agv_dock",
+          "SOCKET_base_mount",
+          "SOCKET_conveyor_drop",
+          "SOCKET_eoat_tip",
+          "SOCKET_fixed_mount",
+          "SOCKET_hoist_eye",
+          "SOCKET_hopper",
+          "SOCKET_infeed",
+          "SOCKET_material_in",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_moving_mount",
+          "SOCKET_outfeed",
+          "SOCKET_robot_mount",
+          "SOCKET_stack_top",
+          "SOCKET_water_in",
+          "SOCKET_water_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 14
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "INJECTION_CELL",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-CELL-090T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CELL-160T-v1",
+      "name": "160T Automated Injection Molding Workcell (Complete L2 Cell)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Turnkey Workcells",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "CELL",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 5.99,
+        "width": 2.125,
+        "height": 3.4481,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.29,
+          0,
+          -0.615
+        ],
+        "max": [
+          2.7,
+          3.4481,
+          1.51
+        ],
+        "size": [
+          5.99,
+          3.4481,
+          2.125
+        ]
+      },
+      "lod1Triangles": 71586,
+      "lod2Triangles": 25917,
+      "lod1GlbKB": 2816,
+      "lod2GlbKB": 1719,
+      "uvCoveragePct": 84.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_drive_roller",
+          "ANIM_ejector",
+          "ANIM_gripper",
+          "ANIM_injection_carriage",
+          "ANIM_mold_ejector",
+          "ANIM_mold_moving",
+          "ANIM_moving_platen",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z",
+          "ANIM_safety_door",
+          "ANIM_tail_roller",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_hold_glow",
+          "BIND_mtc_status_lamp_green",
+          "BIND_rob_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display",
+          "BIND_tote_fill"
+        ],
+        "sockets": [
+          "SOCKET_agv_dock",
+          "SOCKET_base_mount",
+          "SOCKET_conveyor_drop",
+          "SOCKET_eoat_tip",
+          "SOCKET_fixed_mount",
+          "SOCKET_hoist_eye",
+          "SOCKET_hopper",
+          "SOCKET_infeed",
+          "SOCKET_material_in",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_moving_mount",
+          "SOCKET_outfeed",
+          "SOCKET_robot_mount",
+          "SOCKET_stack_top",
+          "SOCKET_water_in",
+          "SOCKET_water_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 14
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "INJECTION_CELL",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-CELL-160T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CELL-250T-v1",
+      "name": "250T Heavy-Duty Injection Molding Workcell (Complete L2 Cell)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Turnkey Workcells",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "CELL",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 7.01,
+        "width": 2.4817,
+        "height": 3.8906,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.8,
+          0,
+          -0.705
+        ],
+        "max": [
+          3.21,
+          3.8906,
+          1.7767
+        ],
+        "size": [
+          7.01,
+          3.8906,
+          2.4817
+        ]
+      },
+      "lod1Triangles": 71458,
+      "lod2Triangles": 25879,
+      "lod1GlbKB": 2813,
+      "lod2GlbKB": 1719,
+      "uvCoveragePct": 84.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_drive_roller",
+          "ANIM_ejector",
+          "ANIM_gripper",
+          "ANIM_injection_carriage",
+          "ANIM_mold_ejector",
+          "ANIM_mold_moving",
+          "ANIM_moving_platen",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z",
+          "ANIM_safety_door",
+          "ANIM_tail_roller",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_hold_glow",
+          "BIND_mtc_status_lamp_green",
+          "BIND_rob_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red",
+          "BIND_temp_display",
+          "BIND_tote_fill"
+        ],
+        "sockets": [
+          "SOCKET_agv_dock",
+          "SOCKET_base_mount",
+          "SOCKET_conveyor_drop",
+          "SOCKET_eoat_tip",
+          "SOCKET_fixed_mount",
+          "SOCKET_hoist_eye",
+          "SOCKET_hopper",
+          "SOCKET_infeed",
+          "SOCKET_material_in",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_moving_mount",
+          "SOCKET_outfeed",
+          "SOCKET_robot_mount",
+          "SOCKET_stack_top",
+          "SOCKET_water_in",
+          "SOCKET_water_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 14
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "INJECTION_CELL",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-CELL-250T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CFS-v1",
+      "name": "Central Material Feeding System & Resin Distribution Manifold",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Auxiliaries",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "CFS",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.2,
+        "width": 1,
+        "height": 2.1,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.09,
+          0,
+          -0.48
+        ],
+        "max": [
+          1.1,
+          2.1,
+          0.48
+        ],
+        "size": [
+          2.19,
+          2.1,
+          0.96
+        ]
+      },
+      "lod1Triangles": 5216,
+      "lod2Triangles": 3606,
+      "lod1GlbKB": 406,
+      "lod2GlbKB": 294,
+      "uvCoveragePct": 89.5,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_pipe_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "CENTRAL_FEEDING",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-CFS-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CNV-OUT-v1",
+      "name": "Press-Side Outfeed Belt Conveyor",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Conveyors",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "CNV",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2,
+        "width": 0.4,
+        "height": 0.8,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.9995,
+          0,
+          -0.198
+        ],
+        "max": [
+          0.9995,
+          0.8,
+          0.204
+        ],
+        "size": [
+          1.999,
+          0.8,
+          0.402
+        ]
+      },
+      "lod1Triangles": 2448,
+      "lod2Triangles": 1216,
+      "lod1GlbKB": 322,
+      "lod2GlbKB": 230,
+      "uvCoveragePct": 98.1,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_drive_roller",
+          "ANIM_tail_roller"
+        ],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_infeed",
+          "SOCKET_outfeed"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "OUTFEED_CONVEYOR",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-CNV-OUT-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-CRANE-v1",
+      "name": "Single-Girder Overhead Bridge Crane (7.5 m Span)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Material Handling",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "CRANE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 7.5,
+        "width": 1.6,
+        "height": 1.5,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.75,
+          0.0056,
+          -0.84
+        ],
+        "max": [
+          3.75,
+          1.5025,
+          0.84
+        ],
+        "size": [
+          7.5,
+          1.4969,
+          1.68
+        ]
+      },
+      "lod1Triangles": 6632,
+      "lod2Triangles": 2446,
+      "lod1GlbKB": 390,
+      "lod2GlbKB": 235,
+      "uvCoveragePct": 98,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_crane_hook",
+          "ANIM_crane_trolley"
+        ],
+        "bindable": [
+          "BIND_status_lamp_amber"
+        ],
+        "sockets": [
+          "SOCKET_hook"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "OVERHEAD_CRANE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-CRANE-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-DRY-DH-v1",
+      "name": "3-in-1 Honeycomb Desiccant Resin Dryer & Hopper Loader",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Auxiliaries",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "DRY",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.26,
+        "width": 0.88,
+        "height": 2.08,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.62,
+          0,
+          -0.42
+        ],
+        "max": [
+          0.64,
+          2.07,
+          0.42
+        ],
+        "size": [
+          1.26,
+          2.07,
+          0.84
+        ]
+      },
+      "lod1Triangles": 3720,
+      "lod2Triangles": 1549,
+      "lod1GlbKB": 396,
+      "lod2GlbKB": 268,
+      "uvCoveragePct": 94,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_hopper_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "DEHUMIDIFYING_DRYER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-DRY-DH-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-FACTORY-CH01-v1",
+      "name": "Complete Smart Injection Molding Digital Factory (L3 Plant)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Full Plant Assembly",
+      "level": "L3",
+      "industryCode": "PLASTICS",
+      "category": "FACTORY",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 48,
+        "width": 30,
+        "height": 8,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.05,
+          0,
+          -0.06
+        ],
+        "max": [
+          48.05,
+          8.38,
+          30.06
+        ],
+        "size": [
+          48.1,
+          8.38,
+          30.12
+        ]
+      },
+      "lod1Triangles": 1110088,
+      "lod2Triangles": 857820,
+      "lod1GlbKB": 14712,
+      "lod2GlbKB": 11674,
+      "uvCoveragePct": 78.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [],
+        "sockets": [],
+        "colliders": []
+      },
+      "animations": {},
+      "mesResourceType": "DIGITAL_FACTORY",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-FACTORY-CH01-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-GRN-v1",
+      "name": "Low-Speed Beside-the-Press Silent Granulator",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Auxiliaries",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "GRN",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.6,
+        "width": 0.48,
+        "height": 1.28,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.316,
+          0,
+          -0.23
+        ],
+        "max": [
+          0.33,
+          1.2684,
+          0.258
+        ],
+        "size": [
+          0.646,
+          1.2684,
+          0.488
+        ]
+      },
+      "lod1Triangles": 1964,
+      "lod2Triangles": 962,
+      "lod1GlbKB": 314,
+      "lod2GlbKB": 224,
+      "uvCoveragePct": 91.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_grn_rotor"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green"
+        ],
+        "sockets": [
+          "SOCKET_regrind_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "GRANULATOR",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-GRN-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-IMM-090T-v1",
+      "name": "90-Ton Servo-Hydraulic Toggle Injection Molding Machine",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Injection Presses",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "IMM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 4.4,
+        "width": 1.13,
+        "height": 1.91,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -2.201,
+          0,
+          -0.53
+        ],
+        "max": [
+          2.2,
+          1.91,
+          0.6008
+        ],
+        "size": [
+          4.401,
+          1.91,
+          1.1308
+        ]
+      },
+      "lod1Triangles": 39128,
+      "lod2Triangles": 12045,
+      "lod1GlbKB": 1864,
+      "lod2GlbKB": 1035,
+      "uvCoveragePct": 94.7,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_ejector",
+          "ANIM_injection_carriage",
+          "ANIM_moving_platen",
+          "ANIM_safety_door",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_conveyor_drop",
+          "SOCKET_hopper",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_robot_mount"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 6
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "INJECTION_MACHINE",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-IMM-090T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-IMM-160T-v1",
+      "name": "160-Ton Servo-Hydraulic Toggle Injection Molding Machine",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Injection Presses",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "IMM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 5.4,
+        "width": 1.3,
+        "height": 2.08,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -2.701,
+          0,
+          -0.615
+        ],
+        "max": [
+          2.7,
+          2.08,
+          0.6858
+        ],
+        "size": [
+          5.401,
+          2.08,
+          1.3008
+        ]
+      },
+      "lod1Triangles": 39004,
+      "lod2Triangles": 25710,
+      "lod1GlbKB": 1885,
+      "lod2GlbKB": 1431,
+      "uvCoveragePct": 92.8,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_ejector",
+          "ANIM_injection_carriage",
+          "ANIM_moving_platen",
+          "ANIM_safety_door",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_conveyor_drop",
+          "SOCKET_hopper",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_robot_mount"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 6
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "INJECTION_MACHINE",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-IMM-160T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-IMM-250T-v1",
+      "name": "250-Ton Servo-Hydraulic Toggle Injection Molding Machine",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Injection Presses",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "IMM",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 6.42,
+        "width": 1.48,
+        "height": 2.18,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.211,
+          0,
+          -0.705
+        ],
+        "max": [
+          3.21,
+          2.18,
+          0.7758
+        ],
+        "size": [
+          6.421,
+          2.18,
+          1.4808
+        ]
+      },
+      "lod1Triangles": 39584,
+      "lod2Triangles": 12541,
+      "lod1GlbKB": 1887,
+      "lod2GlbKB": 1056,
+      "uvCoveragePct": 95.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_ejector",
+          "ANIM_injection_carriage",
+          "ANIM_moving_platen",
+          "ANIM_safety_door",
+          "ANIM_toggle"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_conveyor_drop",
+          "SOCKET_hopper",
+          "SOCKET_mold_fixed",
+          "SOCKET_mold_moving",
+          "SOCKET_robot_mount"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 6
+        },
+        "purge": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        },
+        "door_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "INJECTION_MACHINE",
+      "opcUaSpec": "EUROMAP 77 (OPC 40077) / EUROMAP 83 (OPC 40083)",
+      "previewUrl": "../previews/SWT-TOY-IMM-250T-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-MOLD-BRK-v1",
+      "name": "Multi-Cavity Precision Injection Mold Assembly (160T Class)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Tooling",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "MOLD",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.45,
+        "width": 0.45,
+        "height": 0.4,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.225,
+          0,
+          -0.225
+        ],
+        "max": [
+          0.225,
+          0.4,
+          0.225
+        ],
+        "size": [
+          0.45,
+          0.4,
+          0.45
+        ]
+      },
+      "lod1Triangles": 7644,
+      "lod2Triangles": 3024,
+      "lod1GlbKB": 432,
+      "lod2GlbKB": 300,
+      "uvCoveragePct": 96.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_mold_ejector",
+          "ANIM_mold_moving"
+        ],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_fixed_mount",
+          "SOCKET_hoist_eye",
+          "SOCKET_moving_mount"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        },
+        "mold_open": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "INJECTION_MOLD",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-MOLD-BRK-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-MOLD-RACK-v1",
+      "name": "Heavy-Duty Drawer Mold Storage Rack & Die-Change Trolley",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Tooling",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "MOLD_RACK",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.6,
+        "width": 1.2,
+        "height": 2.1,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.34,
+          0,
+          -0.4616
+        ],
+        "max": [
+          1.26,
+          2.1,
+          0.59
+        ],
+        "size": [
+          2.6,
+          2.1,
+          1.0516
+        ]
+      },
+      "lod1Triangles": 9532,
+      "lod2Triangles": 3232,
+      "lod1GlbKB": 428,
+      "lod2GlbKB": 302,
+      "uvCoveragePct": 93.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_mold_drawer"
+        ],
+        "bindable": [],
+        "sockets": [
+          "SOCKET_mold_slot"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 1
+        }
+      },
+      "mesResourceType": "MOLD_RACK",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-MOLD-RACK-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-MTC-v1",
+      "name": "Water-Type Mold Temperature Controller (MTC)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Auxiliaries",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "MTC",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.72,
+        "width": 0.28,
+        "height": 0.57,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.356,
+          0,
+          -0.141
+        ],
+        "max": [
+          0.37,
+          0.57,
+          0.158
+        ],
+        "size": [
+          0.726,
+          0.57,
+          0.299
+        ]
+      },
+      "lod1Triangles": 3432,
+      "lod2Triangles": 1870,
+      "lod1GlbKB": 397,
+      "lod2GlbKB": 278,
+      "uvCoveragePct": 89.4,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_status_lamp_green",
+          "BIND_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_water_in",
+          "SOCKET_water_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "MOLD_TEMP_CONTROLLER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-MTC-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-PKG-COUNT-v1",
+      "name": "Dual-Bowl Vibratory Counting & VFFS Vertical Bagger",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Packaging",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "PKG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.5,
+        "width": 1.2,
+        "height": 2.2,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.72,
+          0,
+          -0.6145
+        ],
+        "max": [
+          0.7572,
+          2.2029,
+          0.552
+        ],
+        "size": [
+          1.4772,
+          2.2029,
+          1.1665
+        ]
+      },
+      "lod1Triangles": 7288,
+      "lod2Triangles": 2782,
+      "lod1GlbKB": 475,
+      "lod2GlbKB": 320,
+      "uvCoveragePct": 66.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_bowl_vib",
+          "ANIM_seal_jaw"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [
+          "SOCKET_bag_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "COUNTING_BAGGER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-PKG-COUNT-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-PKG-SEAL-v1",
+      "name": "Automatic Carton Sealer & Roller Conveyor Line",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Packaging",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "PKG",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 2.4,
+        "width": 0.9,
+        "height": 1.35,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -1.2,
+          0,
+          -0.4175
+        ],
+        "max": [
+          1.2,
+          1.36,
+          0.482
+        ],
+        "size": [
+          2.4,
+          1.36,
+          0.8995
+        ]
+      },
+      "lod1Triangles": 3564,
+      "lod2Triangles": 2020,
+      "lod1GlbKB": 273,
+      "lod2GlbKB": 195,
+      "uvCoveragePct": 92.5,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_carton_flow",
+          "ANIM_seal_head"
+        ],
+        "bindable": [
+          "BIND_status_lamp_green"
+        ],
+        "sockets": [
+          "SOCKET_carton_in",
+          "SOCKET_carton_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "CARTON_SEALER",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-PKG-SEAL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-QC-v1",
+      "name": "Metrology & Quality Inspection Bench (Vision Gauge / Colorimeter)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Quality Control",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "QC",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 1.8,
+        "width": 0.9,
+        "height": 1.55,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.9,
+          0,
+          -0.44
+        ],
+        "max": [
+          0.9,
+          1.8336,
+          0.44
+        ],
+        "size": [
+          1.8,
+          1.8336,
+          0.88
+        ]
+      },
+      "lod1Triangles": 4356,
+      "lod2Triangles": 1768,
+      "lod1GlbKB": 402,
+      "lod2GlbKB": 299,
+      "uvCoveragePct": 67.5,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_qc_force_head",
+          "ANIM_qc_probe"
+        ],
+        "bindable": [
+          "BIND_hmi_screen",
+          "BIND_status_lamp_amber",
+          "BIND_status_lamp_green",
+          "BIND_status_lamp_red"
+        ],
+        "sockets": [],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "cycle": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 2
+        }
+      },
+      "mesResourceType": "QC_STATION",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-QC-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ROB-0700-v1",
+      "name": "3-Axis Traverse Servo Take-Out Robot (700 mm Stroke)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Robotics",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "ROB",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.65,
+        "width": 1.45,
+        "height": 1.55,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.3264,
+          -0.0034,
+          -0.7255
+        ],
+        "max": [
+          0.3255,
+          1.5505,
+          0.725
+        ],
+        "size": [
+          0.652,
+          1.5539,
+          1.4505
+        ]
+      },
+      "lod1Triangles": 14158,
+      "lod2Triangles": 3809,
+      "lod1GlbKB": 743,
+      "lod2GlbKB": 423,
+      "uvCoveragePct": 100,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_gripper",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z"
+        ],
+        "bindable": [
+          "BIND_hmi_screen"
+        ],
+        "sockets": [
+          "SOCKET_base_mount",
+          "SOCKET_eoat_tip"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "TAKEOUT_ROBOT",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ROB-0700-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ROB-0900-v1",
+      "name": "3-Axis Traverse Servo Take-Out Robot (900 mm Stroke)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Robotics",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "ROB",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.75,
+        "width": 1.75,
+        "height": 1.8,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.3786,
+          -0.004,
+          -0.8756
+        ],
+        "max": [
+          0.3756,
+          1.8005,
+          0.875
+        ],
+        "size": [
+          0.7542,
+          1.8045,
+          1.7506
+        ]
+      },
+      "lod1Triangles": 14158,
+      "lod2Triangles": 3809,
+      "lod1GlbKB": 742,
+      "lod2GlbKB": 423,
+      "uvCoveragePct": 100,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_gripper",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z"
+        ],
+        "bindable": [
+          "BIND_hmi_screen"
+        ],
+        "sockets": [
+          "SOCKET_base_mount",
+          "SOCKET_eoat_tip"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "TAKEOUT_ROBOT",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ROB-0900-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ROB-1100-v1",
+      "name": "3-Axis Traverse Servo Take-Out Robot (1100 mm Stroke)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Robotics",
+      "level": "L1",
+      "industryCode": "PLASTICS",
+      "category": "ROB",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 0.85,
+        "width": 2.05,
+        "height": 2.05,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -0.4308,
+          -0.0046,
+          -1.0258
+        ],
+        "max": [
+          0.4257,
+          2.0506,
+          1.025
+        ],
+        "size": [
+          0.8565,
+          2.0552,
+          2.0508
+        ]
+      },
+      "lod1Triangles": 14158,
+      "lod2Triangles": 3809,
+      "lod1GlbKB": 743,
+      "lod2GlbKB": 423,
+      "uvCoveragePct": 100,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [
+          "ANIM_gripper",
+          "ANIM_robot_x",
+          "ANIM_robot_y",
+          "ANIM_robot_z"
+        ],
+        "bindable": [
+          "BIND_hmi_screen"
+        ],
+        "sockets": [
+          "SOCKET_base_mount",
+          "SOCKET_eoat_tip"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {
+        "pick_place": {
+          "duration": 1,
+          "normalized": true,
+          "channels": 4
+        }
+      },
+      "mesResourceType": "TAKEOUT_ROBOT",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ROB-1100-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ZONE-MATERIAL-v1",
+      "name": "Resin Warehouse & Central Drying Zone (L2 Plant Module)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Plant Zones",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "ZONE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 6.5,
+        "width": 22,
+        "height": 3.65,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -3.25,
+          0,
+          -11
+        ],
+        "max": [
+          3.315,
+          3.6287,
+          11
+        ],
+        "size": [
+          6.565,
+          3.6287,
+          22
+        ]
+      },
+      "lod1Triangles": 11762,
+      "lod2Triangles": 8938,
+      "lod1GlbKB": 881,
+      "lod2GlbKB": 768,
+      "uvCoveragePct": 65.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_CFS_01_hmi_screen",
+          "BIND_CFS_01_status_lamp_amber",
+          "BIND_CFS_01_status_lamp_green.001",
+          "BIND_CFS_01_status_lamp_red",
+          "BIND_DRY_01_status_lamp_green",
+          "BIND_DRY_01_temp_display",
+          "BIND_DRY_02_status_lamp_green",
+          "BIND_DRY_02_temp_display"
+        ],
+        "sockets": [
+          "SOCKET_agv_dock",
+          "SOCKET_feed_out_n",
+          "SOCKET_feed_out_s"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "ZONE_MATERIAL",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ZONE-MATERIAL-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ZONE-MOLD-v1",
+      "name": "Tool Room & Overhead Mold Maintenance Bay (L2 Plant Module)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Plant Zones",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "ZONE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 24,
+        "width": 7.6,
+        "height": 5.2,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -12,
+          0,
+          -3.8
+        ],
+        "max": [
+          12,
+          5.0775,
+          3.8
+        ],
+        "size": [
+          24,
+          5.0775,
+          7.6
+        ]
+      },
+      "lod1Triangles": 10796,
+      "lod2Triangles": 8165,
+      "lod1GlbKB": 866,
+      "lod2GlbKB": 739,
+      "uvCoveragePct": 94.1,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_Mold_Crane_01_status_lamp_amber",
+          "BIND_hmi_screen"
+        ],
+        "sockets": [
+          "SOCKET_mold_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "ZONE_MOLD_SHOP",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ZONE-MOLD-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ZONE-PACK-v1",
+      "name": "Automated Counting, Bagging & Case Sealing Zone (L2 Module)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Plant Zones",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "ZONE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 9.5,
+        "width": 17.5,
+        "height": 2.25,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -4.75,
+          0,
+          -8.75
+        ],
+        "max": [
+          4.75,
+          2.2329,
+          8.75
+        ],
+        "size": [
+          9.5,
+          2.2329,
+          17.5
+        ]
+      },
+      "lod1Triangles": 13522,
+      "lod2Triangles": 9662,
+      "lod1GlbKB": 721,
+      "lod2GlbKB": 626,
+      "uvCoveragePct": 51.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_PKG_Count_01_hmi_screen",
+          "BIND_PKG_Count_01_status_lamp_amber",
+          "BIND_PKG_Count_01_status_lamp_green",
+          "BIND_PKG_Count_01_status_lamp_red",
+          "BIND_PKG_Count_02_hmi_screen",
+          "BIND_PKG_Count_02_status_lamp_amber",
+          "BIND_PKG_Count_02_status_lamp_green",
+          "BIND_PKG_Count_02_status_lamp_red",
+          "BIND_PKG_Seal_01_status_lamp_green.001",
+          "BIND_PKG_Seal_02_status_lamp_green.001",
+          "BIND_PKG_Tote_N1_hold_glow",
+          "BIND_PKG_Tote_N1_tote_fill",
+          "BIND_PKG_Tote_N2_hold_glow",
+          "BIND_PKG_Tote_N2_tote_fill",
+          "BIND_PKG_Tote_S1_hold_glow",
+          "BIND_PKG_Tote_S1_tote_fill",
+          "BIND_PKG_Tote_S2_hold_glow",
+          "BIND_PKG_Tote_S2_tote_fill"
+        ],
+        "sockets": [
+          "SOCKET_pack_in",
+          "SOCKET_pack_out"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "ZONE_PACKING",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ZONE-PACK-v1.jpg"
+    },
+    {
+      "assetId": "SWT-TOY-ZONE-WH-v1",
+      "name": "Finished Goods Warehouse & Shipping Dock Zone (L2 Module)",
+      "group": "Injection Molding & Robotics",
+      "subCategory": "Plant Zones",
+      "level": "L2",
+      "industryCode": "PLASTICS",
+      "category": "ZONE",
+      "version": "1.0.0",
+      "calibrationStatus": "public-reference",
+      "brandNeutral": true,
+      "dimensionsMeters": {
+        "length": 8,
+        "width": 25,
+        "height": 3.65,
+        "unit": "m"
+      },
+      "boundsMeters": {
+        "min": [
+          -4,
+          0,
+          -12.5
+        ],
+        "max": [
+          4,
+          3.6284,
+          12.5
+        ],
+        "size": [
+          8,
+          3.6284,
+          25
+        ]
+      },
+      "lod1Triangles": 11660,
+      "lod2Triangles": 9236,
+      "lod1GlbKB": 802,
+      "lod2GlbKB": 624,
+      "uvCoveragePct": 60.2,
+      "meshoptCompressed": true,
+      "webpTextures": true,
+      "paintSlots": [
+        "paint_body",
+        "paint_accent",
+        "paint_guard"
+      ],
+      "nodes": {
+        "animated": [],
+        "bindable": [
+          "BIND_FG_Forklift_01_status_lamp_amber"
+        ],
+        "sockets": [
+          "SOCKET_dock_ship",
+          "SOCKET_wh_in"
+        ],
+        "colliders": [
+          "COL_body"
+        ]
+      },
+      "animations": {},
+      "mesResourceType": "ZONE_WAREHOUSE",
+      "opcUaSpec": null,
+      "previewUrl": "../previews/SWT-TOY-ZONE-WH-v1.jpg"
+    }
+  ]
+}
