@@ -288,7 +288,7 @@
       position: relative;
       min-width: 0;
       min-height: 360px;
-      background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f4f0e6 66%, #e7e0d2 100%);
+      background: radial-gradient(circle at 50% 38%, #fbf8f0 0%, #f7f3e9 68%, #efe9da 100%);
       overflow: hidden;
     }
     #insp-canvas {
@@ -333,21 +333,21 @@
     .insp-sidebar {
       background: var(--paper-warm);
       border-left: 1.5px solid var(--border);
-      padding: 11px 13px;
+      padding: 10px 12px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
     }
     .insp-section {
       background: var(--paper);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
+      border-radius: 11px;
+      padding: 8px 10px;
     }
     .sec-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .sec-title {
       font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
@@ -363,8 +363,8 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
     }
     .theme-btn {
-      display: flex; flex-direction: column; gap: 3px;
-      padding: 6px 8px; border-radius: 9px;
+      display: flex; flex-direction: column; gap: 2.5px;
+      padding: 5px 7px; border-radius: 8px;
       border: 1.5px solid var(--border); background: var(--paper-warm);
       cursor: pointer; text-align: left; font-family: inherit; transition: .14s;
     }
@@ -375,10 +375,10 @@
     }
     .swatches { display: flex; gap: 4px; align-items: center; }
     .swatch {
-      width: 13px; height: 13px; border-radius: 50%;
+      width: 12px; height: 12px; border-radius: 50%;
       border: 1.5px solid rgba(36, 31, 26, 0.22);
     }
-    .theme-name { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .theme-name { font-size: 10.5px; font-weight: 800; color: var(--ink); line-height: 1.15; }
     .paint-note {
       margin-top: 6px; font-size: 10.5px; color: var(--muted);
       display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
@@ -556,8 +556,8 @@
         <div class="stage-wrap" id="stage-wrap">
           <canvas id="insp-canvas"></canvas>
           <div class="stage-hud-top">
-            <span class="hud-chip"><span class="hud-dot-ok"></span> <span id="hud-status">Three.js WebGL Studio · Real GLB</span></span>
-            <span class="hud-chip" id="hud-theme-pill">Paint: Cream/Blue</span>
+            <span class="hud-chip"><span class="hud-dot-ok"></span> <span id="hud-status">Workshop Daylight Studio · Real GLB</span></span>
+            <span class="hud-chip" id="hud-theme-pill">Paint: Workshop Ivory &amp; Vermilion</span>
           </div>
           <div class="stage-hud-bottom">
             <span class="hud-chip">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
@@ -576,37 +576,37 @@
               <span class="sec-badge" id="paint-slot-badge">Live PBR</span>
             </div>
             <div class="theme-grid" id="theme-grid">
-              <button type="button" class="theme-btn active" data-theme="cream_blue">
+              <button type="button" class="theme-btn active" data-theme="workshop_ivory">
                 <span class="swatches">
-                  <span class="swatch" style="background:#e9e5dc"></span>
-                  <span class="swatch" style="background:#1d4ed8"></span>
-                  <span class="swatch" style="background:#334155"></span>
+                  <span class="swatch" style="background:#f7f5ea"></span>
+                  <span class="swatch" style="background:#f06735"></span>
+                  <span class="swatch" style="background:#635949"></span>
                 </span>
-                <span class="theme-name">Cream/Blue</span>
+                <span class="theme-name">Workshop Ivory &amp; Vermilion</span>
               </button>
-              <button type="button" class="theme-btn" data-theme="red_yellow">
+              <button type="button" class="theme-btn" data-theme="signal_red">
                 <span class="swatches">
+                  <span class="swatch" style="background:#fffdf8"></span>
                   <span class="swatch" style="background:#d63b24"></span>
                   <span class="swatch" style="background:#f4b71a"></span>
-                  <span class="swatch" style="background:#2f2a26"></span>
                 </span>
-                <span class="theme-name">Signal Red/Yellow</span>
+                <span class="theme-name">Signal Red &amp; Safety Yellow</span>
               </button>
-              <button type="button" class="theme-btn" data-theme="grey_orange">
+              <button type="button" class="theme-btn" data-theme="jade_ivory">
                 <span class="swatches">
-                  <span class="swatch" style="background:#cbd5e1"></span>
-                  <span class="swatch" style="background:#ea580c"></span>
-                  <span class="swatch" style="background:#3f3f46"></span>
+                  <span class="swatch" style="background:#f7f5ea"></span>
+                  <span class="swatch" style="background:#328367"></span>
+                  <span class="swatch" style="background:#635949"></span>
                 </span>
-                <span class="theme-name">Industrial Grey/Orange</span>
+                <span class="theme-name">Jade &amp; Warm Ivory</span>
               </button>
-              <button type="button" class="theme-btn" data-theme="white_green">
+              <button type="button" class="theme-btn" data-theme="cobalt_cream">
                 <span class="swatches">
-                  <span class="swatch" style="background:#f1f5f9"></span>
-                  <span class="swatch" style="background:#0f766e"></span>
-                  <span class="swatch" style="background:#1e293b"></span>
+                  <span class="swatch" style="background:#f7f5ea"></span>
+                  <span class="swatch" style="background:#2976b2"></span>
+                  <span class="swatch" style="background:#635949"></span>
                 </span>
-                <span class="theme-name">Clean White/Green</span>
+                <span class="theme-name">Cobalt Tote &amp; Cream</span>
               </button>
             </div>
             <div class="paint-note" id="paint-note">
@@ -670,7 +670,7 @@
     </div>
   </div>
 
-  <!-- 100% Self-Hosted Offline Three.js + GLTFLoader + OrbitControls + MeshoptDecoder + RoomEnvironment -->
+  <!-- 100% Self-Hosted Offline Three.js + GLTFLoader + OrbitControls + MeshoptDecoder -->
   <script src="../models/three-inspector-bundle.js"></script>
   <script>
     const LIVE_SAMPLE_IDS = new Set([
@@ -680,33 +680,33 @@
     ]);
 
     const PAINT_THEMES = {
-      cream_blue: {
-        id: 'cream_blue',
-        label: 'Cream/Blue',
-        body: '#e9e5dc',
-        accent: '#1d4ed8',
-        guard: '#334155'
+      workshop_ivory: {
+        id: 'workshop_ivory',
+        label: 'Workshop Ivory & Vermilion',
+        body: '#f7f5ea',
+        accent: '#f06735',
+        guard: '#635949'
       },
-      red_yellow: {
-        id: 'red_yellow',
-        label: 'Signal Red/Yellow',
-        body: '#c82817',
-        accent: '#f4b71a',
-        guard: '#272421'
+      signal_red: {
+        id: 'signal_red',
+        label: 'Signal Red & Safety Yellow',
+        body: '#fffdf8',
+        accent: '#d63b24',
+        guard: '#f4b71a'
       },
-      grey_orange: {
-        id: 'grey_orange',
-        label: 'Industrial Grey/Orange',
-        body: '#cbd5e1',
-        accent: '#ea580c',
-        guard: '#3f3f46'
+      jade_ivory: {
+        id: 'jade_ivory',
+        label: 'Jade & Warm Ivory',
+        body: '#f7f5ea',
+        accent: '#328367',
+        guard: '#635949'
       },
-      white_green: {
-        id: 'white_green',
-        label: 'Clean White/Green',
-        body: '#f1f5f9',
-        accent: '#0f766e',
-        guard: '#1e293b'
+      cobalt_cream: {
+        id: 'cobalt_cream',
+        label: 'Cobalt Tote & Cream',
+        body: '#f7f5ea',
+        accent: '#2976b2',
+        guard: '#635949'
       }
     };
 
@@ -763,7 +763,7 @@
     searchInput.addEventListener('input', render);
 
     // =========================================================================
-    // LIVE 3D GLB INSPECTOR ENGINE (Offline Three.js + Meshopt + WebP PBR)
+    // LIVE 3D GLB INSPECTOR ENGINE (Daylight Workshop sortStage + SilentFinish)
     // =========================================================================
     const modal = document.getElementById('glb-modal');
     const stageWrap = document.getElementById('stage-wrap');
@@ -772,9 +772,18 @@
     const loadingText = document.getElementById('insp-loading-text');
 
     const Inspector = (() => {
-      const { THREE, GLTFLoader, OrbitControls, MeshoptDecoder, RoomEnvironment } = window.ForgeTwinThree;
+      const { THREE, GLTFLoader, OrbitControls, MeshoptDecoder } = window.ForgeTwinThree;
       const SRGB_SLOTS = ['map', 'emissiveMap'];
       const LINEAR_SLOTS = ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'alphaMap', 'clearcoatMap', 'clearcoatNormalMap', 'clearcoatRoughnessMap'];
+      const LEGACY_PI = Math.PI; // Bridge Three.js r128 sortStage light units to r174 physical units
+
+      // Patch Three.js CustomToneMapping with exact workshop.js sunlit curve
+      if (!THREE.ShaderChunk.tonemapping_pars_fragment.includes('1.043')) {
+        THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+          'vec3 CustomToneMapping( vec3 color ) { return color; }',
+          'vec3 CustomToneMapping(vec3 color){ vec3 c=color*toneMappingExposure; vec3 x=max(vec3(.001),c*vec3(1.02,1.043,1.069)-vec3(.034));return saturate(x*(1.+.155*x)/(1.+.36*x)); }'
+        );
+      }
 
       let renderer = null;
       let scene = null;
@@ -783,7 +792,11 @@
       let loader = null;
       let keyLight = null;
       let rimLight = null;
-      let turntableGroup = null;
+      let workshopStageGroup = null;
+      let bayLinesGroup = null;
+      let contactAoMesh = null;
+      let silentFinish = null;
+      let currentFogDensity = 0.018;
       let clock = null;
       let rafId = 0;
       let resizeObserver = null;
@@ -796,15 +809,285 @@
       let clips = [];
       let activeClipIndex = 0;
 
-      let activeThemeId = 'cream_blue';
+      let activeThemeId = 'workshop_ivory';
       let isWireframe = false;
       let isAutoRotate = false;
       let isPlaying = false;
       let isLoaded = false;
       let loadToken = 0;
       let lastStats = null;
-      let defaultCamPos = new THREE.Vector3(4.5, 3.2, 5.2);
+      let defaultCamPos = new THREE.Vector3(4.5, 3.0, 5.2);
       let defaultCamTarget = new THREE.Vector3(0, 0.9, 0);
+
+      // Exact 10-softbox sortStage PMREM studio from workshop.js (lines 482-495)
+      function buildSortStageEnvironment(r) {
+        const studio = new THREE.Scene();
+        // Match r128 PMREMGenerator._sceneToCubeUV which converts studio.background sRGB -> linear
+        studio.background = new THREE.Color(0.198, 0.188, 0.177).convertSRGBToLinear();
+        function softbox(x, y, z, w, h, d, intensity, redGain = 1, blueGain = 1) {
+          const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, d),
+            new THREE.MeshBasicMaterial({
+              color: new THREE.Color(intensity * redGain, intensity, intensity * blueGain)
+            })
+          );
+          mesh.position.set(x, y, z);
+          studio.add(mesh);
+        }
+        for (const i of [-1, 1]) {
+          softbox(i * 6, 1, -1, 0.08, 6, 1.28, 2.1, 1.04, 0.92);
+          softbox(i * 2, 5, 0, 1.28, 0.04, 12, 3.3, 1.04, 0.96);
+          softbox(i * 3, 2, -6, 2.4, 3, 0.14, 3.6, 0.995, 1);
+          softbox(i * 3, 1, 7, 1.22, 5, 0.1, i === 1 ? 1.8 : 3.1, 1.1, 0.84);
+          softbox(i * 1.38, -3.8, 0, 2, 0.06, 10, 0.18);
+        }
+        const pmrem = new THREE.PMREMGenerator(r);
+        const envTex = pmrem.fromScene(studio, 0.035).texture;
+        pmrem.dispose();
+        studio.children.forEach(o => {
+          o.geometry.dispose();
+          o.material.dispose();
+        });
+        return envTex;
+      }
+
+      // Procedural 2.7m concrete-epoxy tile floor texture (#e1dbc9 slab + #b8ae9b crisp seams)
+      function createEpoxyFloorTexture(maxAniso) {
+        const size = 1024;
+        const cv = document.createElement('canvas');
+        cv.width = size;
+        cv.height = size;
+        const ctx = cv.getContext('2d');
+
+        // Base warm beige epoxy floor (#e1dbc9)
+        ctx.fillStyle = '#e1dbc9';
+        ctx.fillRect(0, 0, size, size);
+
+        // Very subtle satin epoxy surface mottling (kept ultra-clean like workshop.js)
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, 'rgba(255,252,244,0.03)');
+        grad.addColorStop(0.5, 'rgba(184,174,155,0.025)');
+        grad.addColorStop(1, 'rgba(255,252,244,0.025)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Crisp concrete expansion joint seams (#b8ae9b) along slab perimeter
+        ctx.strokeStyle = '#b0a591';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, size - 6, size - 6);
+
+        // Subtle secondary bevel highlight next to expansion joint
+        ctx.strokeStyle = 'rgba(247,243,233,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(7.5, 7.5, size - 15, size - 15);
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      // Exact warm radial contact AO shadow texture from workshop.js (lines 83-90)
+      function createContactAoTexture() {
+        const size = 256;
+        const cv = document.createElement('canvas');
+        cv.width = size;
+        cv.height = size;
+        const ctx = cv.getContext('2d');
+        const grad = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+        grad.addColorStop(0, 'rgba(65,50,35,0.48)');
+        grad.addColorStop(0.46, 'rgba(65,50,35,0.34)');
+        grad.addColorStop(0.77, 'rgba(65,50,35,0.11)');
+        grad.addColorStop(1, 'rgba(65,50,35,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // Build/update safety-yellow (#ffb327) bay perimeter lines & subtle ivory aisle ticks
+      function updateSafetyBayLines(sizeX, sizeZ, maxDim) {
+        if (!bayLinesGroup) return;
+        while (bayLinesGroup.children.length) {
+          const ch = bayLinesGroup.children.pop();
+          ch.geometry?.dispose();
+          ch.material?.dispose();
+        }
+
+        const margin = Math.max(0.28, Math.min(0.95, maxDim * 0.20));
+        const halfW = Math.max(sizeX * 0.5 + margin, sizeX * 0.72, 0.72);
+        const halfD = Math.max(sizeZ * 0.5 + margin, sizeZ * 0.72, 0.72);
+        const stroke = Math.max(0.022, Math.min(0.056, maxDim * 0.013));
+
+        const yellowMat = new THREE.MeshStandardMaterial({
+          color: 0xffb327,
+          metalness: 0.22,
+          roughness: 0.32,
+          envMapIntensity: 0.274
+        });
+        const ivoryMarkMat = new THREE.MeshStandardMaterial({
+          color: 0xf7f5ea,
+          metalness: 0.17,
+          roughness: 0.34,
+          envMapIntensity: 0.274
+        });
+
+        function addStrip(x, z, w, d, mat, rotY = 0) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.0024, d), mat);
+          m.position.set(x, 0.0014, z);
+          m.rotation.y = rotY;
+          m.castShadow = false;
+          m.receiveShadow = true;
+          bayLinesGroup.add(m);
+        }
+
+        // Crisp rectangular safety-yellow bay outline around the machine
+        addStrip(0, halfD, halfW * 2 + stroke, stroke, yellowMat);
+        addStrip(0, -halfD, halfW * 2 + stroke, stroke, yellowMat);
+        addStrip(-halfW, 0, stroke, halfD * 2 - stroke, yellowMat);
+        addStrip(halfW, 0, stroke, halfD * 2 - stroke, yellowMat);
+
+        // Subtle dashed outer lane ticks along left & right aisles (matches sorting-line-3d.html)
+        const chevronLen = Math.max(0.14, Math.min(0.24, maxDim * 0.055));
+        const chevronW = stroke * 0.78;
+        const aisleX = halfW + Math.max(0.55, margin * 0.85);
+        for (const side of [-1, 1]) {
+          for (const zOff of [-halfD * 0.52, halfD * 0.52]) {
+            for (const dir of [-1, 1]) {
+              addStrip(
+                side * aisleX + dir * chevronLen * 0.30,
+                zOff,
+                chevronW,
+                chevronLen,
+                ivoryMarkMat,
+                dir * 0.71
+              );
+            }
+          }
+        }
+      }
+
+      // SilentFinish post-pass ported faithfully from workshop.js (lines 445-472) for Three.js r174 WebGL2
+      function createSilentFinish(r) {
+        const ctx = r.getContext();
+        const dbg = ctx.getExtension('WEBGL_debug_renderer_info');
+        const gpuName = dbg ? String(ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+        const isSoft = /SwiftShader|llvmpipe|Microsoft Basic/i.test(gpuName);
+        const canHdrMsaa = r.capabilities.isWebGL2 && !isSoft && r.extensions.has('EXT_color_buffer_float');
+        if (!canHdrMsaa) {
+          return {
+            enabled: false,
+            resize() {},
+            paint(sc, cam) { r.render(sc, cam); }
+          };
+        }
+
+        const samples = Math.min(4, ctx.getParameter(ctx.MAX_SAMPLES) || 0);
+        const depthTex = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
+        const target = new THREE.WebGLRenderTarget(1, 1, {
+          type: THREE.HalfFloatType,
+          samples,
+          depthBuffer: true,
+          stencilBuffer: false,
+          depthTexture: depthTex
+        });
+
+        const quad = new THREE.Scene();
+        const lens = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const mat = new THREE.ShaderMaterial({
+          toneMapped: false,
+          depthTest: false,
+          depthWrite: false,
+          uniforms: {
+            rgb: { value: target.texture },
+            dep: { value: depthTex },
+            pixel: { value: new THREE.Vector2(1 / 800, 1 / 600) },
+            camNear: { value: 0.05 },
+            camFar: { value: 120.0 },
+            fogDensity: { value: 0.018 },
+            exposure: { value: 1.0 }
+          },
+          vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+          fragmentShader: `varying vec2 v;
+            uniform sampler2D rgb, dep;
+            uniform vec2 pixel;
+            uniform float camNear, camFar, fogDensity, exposure;
+            float zAt(vec2 p){
+              float d = texture2D(dep, p).x;
+              return (camFar * camNear) / max(0.0001, camFar - d * (camFar - camNear));
+            }
+            float range(float z){ return 1. - smoothstep(.042, .14, abs(z)); }
+            vec3 customTone(vec3 c){
+              vec3 x = max(vec3(.001), c * exposure * vec3(1.02, 1.043, 1.069) - vec3(.034));
+              return clamp(x * (1. + .155 * x) / (1. + .36 * x), 0., 1.);
+            }
+            vec3 linToSrgb(vec3 c){
+              vec3 lo = c * 12.92;
+              vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+              return mix(lo, hi, step(vec3(0.0031308), c));
+            }
+            void main(){
+              float rawD = texture2D(dep, v).x;
+              vec3 color;
+              if (rawD >= 0.99999) {
+                color = vec3(0.9686, 0.9529, 0.9137);
+              } else {
+                float d = zAt(v);
+                float ao = 0.;
+                float theta = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+                for (int j = 0; j < 10; j++) {
+                  float k = float(j) + theta;
+                  float a = k * 2.4 + theta * 3.14159;
+                  float radius = 2. + k * k * .238;
+                  vec2 off = vec2(cos(a), sin(a)) * pixel * radius;
+                  float u = 1. - zAt(v + off) / d;
+                  float w = 1. - zAt(v - off) / d;
+                  float slope = radius * .00049;
+                  ao += max(0., clamp((u - .19 * slope) / (1.65 * slope), -1., 1.) * range(u)
+                              + clamp((w - .19 * slope) / (1.65 * slope), -1., 1.) * range(w));
+                }
+                vec3 hdr = texture2D(rgb, v).rgb;
+                color = linToSrgb(customTone(hdr));
+                float fogFactor = 1. - exp(-fogDensity * fogDensity * d * d);
+                color = mix(color, vec3(0.9922, 0.9686, 0.9255), fogFactor);
+                color *= max(.62, 1. - .028 * ao * (1. - fogFactor));
+              }
+              color *= 1.014 - .095 * dot(v - .5, v - .5);
+              gl_FragColor = vec4(color, 1.);
+            }`
+        });
+        quad.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+        return {
+          enabled: true,
+          resize(w, h) {
+            target.setSize(Math.max(1, w), Math.max(1, h));
+            mat.uniforms.pixel.value.set(1 / Math.max(1, w), 1 / Math.max(1, h)).multiplyScalar(Math.max(1, h) / 1080);
+          },
+          paint(sc, cam) {
+            mat.uniforms.camNear.value = cam.near;
+            mat.uniforms.camFar.value = cam.far;
+            mat.uniforms.fogDensity.value = currentFogDensity;
+            mat.uniforms.exposure.value = r.toneMappingExposure;
+            const prevFog = sc.fog;
+            sc.fog = null;
+            r.setRenderTarget(target);
+            r.render(sc, cam);
+            sc.fog = prevFog;
+            r.setRenderTarget(null);
+            r.render(quad, lens);
+          }
+        };
+      }
+
+      function renderFrame() {
+        if (!renderer || !scene || !camera) return;
+        if (silentFinish) silentFinish.paint(scene, camera);
+        else renderer.render(scene, camera);
+      }
 
       function initThree() {
         if (renderer) return;
@@ -818,87 +1101,98 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.04;
+        renderer.toneMapping = THREE.CustomToneMapping;
+        renderer.toneMappingExposure = 1.0;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
 
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xefeae0);
+        scene.background = new THREE.Color(0xf7f3e9);
+        scene.fog = new THREE.FogExp2(0xfdf7ec, currentFogDensity);
 
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.environment = envTex;
-        scene.environmentIntensity = 0.85;
-        pmrem.dispose();
+        // Exact 10-softbox sortStage PMREM studio environment
+        // Calibrate r174 unclamped HalfFloat PMREM energy (0.40x) to match r128 RGBE sortStage exactly
+        scene.environment = buildSortStageEnvironment(renderer);
+        scene.environmentIntensity = 0.40;
 
-        camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.05, 250);
+        camera = new THREE.PerspectiveCamera(33, 16 / 10, 0.05, 160);
         camera.position.copy(defaultCamPos);
 
         controls = new OrbitControls(camera, canvas);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
-        controls.maxPolarAngle = Math.PI * 0.495;
+        controls.maxPolarAngle = Math.PI * 0.492;
         controls.autoRotate = false;
-        controls.autoRotateSpeed = 1.6;
+        controls.autoRotateSpeed = 1.5;
         controls.target.copy(defaultCamTarget);
         controls.update();
 
-        // Warm daylight studio 3-point lighting
-        const hemi = new THREE.HemisphereLight(0xfffdf8, 0x8a7f70, 0.68);
+        // Exact sortStage 3-light daylight diorama rig (calibrated for r174 physical light units)
+        const hemi = new THREE.HemisphereLight(0xfffdf9, 0xf0e8d7, 0.51 * LEGACY_PI);
         scene.add(hemi);
 
-        keyLight = new THREE.DirectionalLight(0xfffaf0, 1.55);
-        keyLight.position.set(7, 10, 8);
+        keyLight = new THREE.DirectionalLight(0xfff9f1, 1.045 * LEGACY_PI);
+        keyLight.position.set(-5.2, 11.34, 4.1);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(2048, 2048);
-        keyLight.shadow.bias = -0.00025;
-        keyLight.shadow.normalBias = 0.02;
+        keyLight.shadow.bias = -0.00018;
+        keyLight.shadow.normalBias = 0.004;
         scene.add(keyLight);
         scene.add(keyLight.target);
 
-        rimLight = new THREE.DirectionalLight(0xd6e8ff, 0.72);
-        rimLight.position.set(-7, 5.5, -8);
+        rimLight = new THREE.DirectionalLight(0xf3fff7, 0.402 * LEGACY_PI);
+        rimLight.position.set(2.5, 3, -4.3);
         scene.add(rimLight);
         scene.add(rimLight.target);
 
-        const fillLight = new THREE.DirectionalLight(0xfff3de, 0.36);
-        fillLight.position.set(-5, 4, 6);
-        scene.add(fillLight);
-
-        // Daylight industrial studio turntable floor + contact grid
-        turntableGroup = new THREE.Group();
-        const disk = new THREE.Mesh(
-          new THREE.CylinderGeometry(8.5, 8.75, 0.06, 64),
-          new THREE.MeshPhysicalMaterial({
-            color: 0xf8f4eb,
-            roughness: 0.34,
-            metalness: 0.05,
-            clearcoat: 0.32,
-            clearcoatRoughness: 0.28
+        // Warm beige epoxy workshop floor (#e1dbc9) with 2.7m #b8ae9b expansion grid seams
+        workshopStageGroup = new THREE.Group();
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+        const floorSpan = 162; // exact multiple of 2.7m (60 slabs)
+        const floorTex = createEpoxyFloorTexture(maxAniso);
+        floorTex.repeat.set(floorSpan / 2.7, floorSpan / 2.7);
+        const floorMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(floorSpan, floorSpan),
+          new THREE.MeshStandardMaterial({
+            map: floorTex,
+            metalness: 0.21,
+            roughness: 0.49,
+            envMapIntensity: 0.274
           })
         );
-        disk.position.y = -0.031;
-        disk.receiveShadow = true;
-        turntableGroup.add(disk);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.y = 0;
+        floorMesh.receiveShadow = true;
+        floorMesh.castShadow = false;
+        workshopStageGroup.add(floorMesh);
 
-        const rim = new THREE.Mesh(
-          new THREE.RingGeometry(8.22, 8.46, 64).rotateX(-Math.PI / 2),
-          new THREE.MeshStandardMaterial({ color: 0xc9bfb0, roughness: 0.4, metalness: 0.35 })
+        // Safety-yellow bay perimeter lines (auto-fitted per model)
+        bayLinesGroup = new THREE.Group();
+        workshopStageGroup.add(bayLinesGroup);
+
+        // Soft warm radial contact AO shadow plane under the machine
+        const aoTex = createContactAoTexture();
+        contactAoMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(1, 1),
+          new THREE.MeshBasicMaterial({
+            map: aoTex,
+            transparent: true,
+            depthWrite: false,
+            toneMapped: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -1,
+            polygonOffsetUnits: -2
+          })
         );
-        rim.position.y = 0.001;
-        rim.receiveShadow = true;
-        turntableGroup.add(rim);
+        contactAoMesh.rotation.x = -Math.PI / 2;
+        contactAoMesh.position.y = 0.004;
+        contactAoMesh.renderOrder = 1;
+        contactAoMesh.castShadow = false;
+        contactAoMesh.receiveShadow = false;
+        workshopStageGroup.add(contactAoMesh);
 
-        const gridHelper = new THREE.GridHelper(13, 26, 0xc3b7a6, 0xddd4c5);
-        gridHelper.position.y = 0.002;
-        const gmats = Array.isArray(gridHelper.material) ? gridHelper.material : [gridHelper.material];
-        for (const gm of gmats) {
-          gm.transparent = true;
-          gm.opacity = 0.55;
-          gm.depthWrite = false;
-        }
-        turntableGroup.add(gridHelper);
-        scene.add(turntableGroup);
+        scene.add(workshopStageGroup);
+
+        silentFinish = createSilentFinish(renderer);
 
         loader = new GLTFLoader();
         loader.setMeshoptDecoder(MeshoptDecoder);
@@ -916,6 +1210,9 @@
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        if (silentFinish) {
+          silentFinish.resize(canvas.width, canvas.height);
+        }
       }
 
       function startLoop() {
@@ -929,7 +1226,7 @@
           }
           controls.autoRotate = isAutoRotate;
           controls.update();
-          renderer.render(scene, camera);
+          renderFrame();
         };
         tick();
       }
@@ -1000,12 +1297,16 @@
                 t.anisotropy = Math.max(t.anisotropy || 1, maxAniso);
               }
             }
+            // Match exact world.js tactile satin envMapIntensity response
+            if (mat.isMeshStandardMaterial) {
+              mat.envMapIntensity = mat.metalness > 0.58 ? 0.79 : 0.274;
+            }
             // Gently illuminate green Andon run lamp so machine reads active
             const mn = (mat.name || '').toLowerCase();
             if (mn.includes('lamp_green') && mat.emissive) {
-              mat.color.setHex(0x22c55e);
-              mat.emissive.setHex(0x22c55e);
-              mat.emissiveIntensity = 1.65;
+              mat.color.setHex(0x3dea83);
+              mat.emissive.setHex(0x3dea83);
+              mat.emissiveIntensity = 1.45;
             }
           }
         });
@@ -1227,19 +1528,56 @@
           root.position.set(-center.x, -box.min.y, -center.z);
           scene.add(root);
 
-          // Frame studio camera, shadows, and turntable to model dimensions
+          // Frame studio camera (3/4 isometric diorama hero view, FOV 33°), shadows, and floor bay
           const maxDim = Math.max(size.x, size.y, size.z, 0.8);
-          const dist = maxDim * 1.52;
-          defaultCamPos.set(dist * 0.72, Math.max(size.y * 0.74, dist * 0.44), dist * 0.88);
-          defaultCamTarget.set(0, size.y * 0.42, 0);
+          defaultCamTarget.set(0, size.y * 0.43, 0);
+          const viewDir = new THREE.Vector3(0.64, 0.43, 0.78).normalize();
+          const worldUp = new THREE.Vector3(0, 1, 0);
+          const camRight = new THREE.Vector3().crossVectors(worldUp, viewDir).normalize();
+          const camUp = new THREE.Vector3().crossVectors(viewDir, camRight).normalize();
+
+          let maxProjX = 0;
+          let maxProjY = 0;
+          let maxProjZ = 0;
+          const halfX = size.x * 0.5;
+          const halfZ = size.z * 0.5;
+          const corner = new THREE.Vector3();
+          for (const sx of [-1, 1]) {
+            for (const sy of [0, 1]) {
+              for (const sz of [-1, 1]) {
+                corner.set(sx * halfX, sy * size.y - defaultCamTarget.y, sz * halfZ);
+                maxProjX = Math.max(maxProjX, Math.abs(corner.dot(camRight)));
+                maxProjY = Math.max(maxProjY, Math.abs(corner.dot(camUp)));
+                maxProjZ = Math.max(maxProjZ, corner.dot(viewDir));
+              }
+            }
+          }
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          const tanHalfV = Math.tan(fovRad * 0.5);
+          const tanHalfH = tanHalfV * Math.max(0.8, camera.aspect);
+          const fitDist = Math.max(
+            maxProjY / (tanHalfV * 0.64),
+            maxProjX / (tanHalfH * 0.72)
+          ) + maxProjZ * 0.85;
+          const dist = Math.max(fitDist, maxDim * 1.45);
+
+          defaultCamPos.copy(defaultCamTarget).addScaledVector(viewDir, dist);
+          camera.near = Math.max(0.035, dist * 0.015);
+          camera.far = Math.max(82, dist * 14);
+          camera.updateProjectionMatrix();
           camera.position.copy(defaultCamPos);
           controls.target.copy(defaultCamTarget);
           controls.minDistance = Math.max(0.35, maxDim * 0.35);
-          controls.maxDistance = Math.max(10, maxDim * 5.5);
+          controls.maxDistance = Math.max(12, dist * 3.4);
           controls.update();
 
-          const shadowHalf = Math.max(1.2, maxDim * 0.95);
-          keyLight.position.set(maxDim * 1.2, Math.max(2.6, maxDim * 1.8), maxDim * 1.3);
+          // Calibrate warm atmospheric horizon fog density to model framing distance
+          currentFogDensity = THREE.MathUtils.clamp(0.115 / Math.max(6.5, dist), 0.006, 0.017);
+          if (scene.fog) scene.fog.density = currentFogDensity;
+
+          // Auto-fit directional sunlight shadow frustum to loaded model bounding box
+          const shadowHalf = Math.max(1.2, maxDim * 0.96);
+          keyLight.position.set(-maxDim * 1.15, Math.max(3.2, maxDim * 2.35), maxDim * 0.92);
           keyLight.target.position.set(0, size.y * 0.3, 0);
           keyLight.target.updateMatrixWorld();
           keyLight.shadow.camera.left = -shadowHalf;
@@ -1247,15 +1585,22 @@
           keyLight.shadow.camera.top = shadowHalf;
           keyLight.shadow.camera.bottom = -shadowHalf;
           keyLight.shadow.camera.near = Math.max(0.2, maxDim * 0.2);
-          keyLight.shadow.camera.far = Math.max(18, maxDim * 5.8);
+          keyLight.shadow.camera.far = Math.max(20, maxDim * 6.4);
+          keyLight.shadow.normalBias = Math.max(0.0018, maxDim * 0.0016);
           keyLight.shadow.camera.updateProjectionMatrix();
 
-          rimLight.position.set(-maxDim * 1.3, Math.max(1.8, maxDim * 1.1), -maxDim * 1.4);
-          rimLight.target.position.set(0, size.y * 0.45, 0);
+          // Exact sortStage cool mint rim fill direction (2.5, 3, -4.3)
+          rimLight.position.set(2.5, 3, -4.3);
+          rimLight.target.position.set(0, 0, 0);
           rimLight.target.updateMatrixWorld();
 
-          const floorScale = Math.max(0.45, (maxDim * 1.05) / 8.5);
-          turntableGroup.scale.set(floorScale, 1, floorScale);
+          // Fit safety-yellow bay lines & soft radial contact AO shadow to model footprint
+          updateSafetyBayLines(size.x, size.z, maxDim);
+          contactAoMesh.scale.set(
+            Math.max(size.x * 1.38, size.x + 0.42),
+            Math.max(size.z * 1.46, size.z + 0.42),
+            1
+          );
 
           // Apply active paint theme & wireframe state
           applyTheme(activeThemeId);
@@ -1306,7 +1651,7 @@
 
           isLoaded = true;
           loadingEl.classList.add('hidden');
-          renderer.render(scene, camera);
+          renderFrame();
         } catch (err) {
           console.error('GLB Inspector load error:', err);
           loadingText.textContent = `Error loading ${assetId}.glb: ${err.message}`;
