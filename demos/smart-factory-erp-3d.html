@@ -232,14 +232,21 @@ body.hold .dot{background:#d34122;box-shadow:0 0 0 3px #af35182e}
 .pinToggle.on{background:var(--pale);color:var(--green);border:1px solid #c5e5d3}
 .pinToggle svg{width:14px;height:14px}
 
-/* Toast Note & Alarm Banner */
-#note,#alarm{border-radius:15px;bottom:76px;left:50%;transform:translateX(-50%);max-width:min(760px,calc(100vw - 28px));padding:10px 16px;font-size:12.5px}
+/* Toast Note & Alarm Banner (offset into right open canvas so 0px overlap with #gameDeck/#hud at 1280x720 & 1440x900) */
+#note,#alarm{
+ border-radius:15px;bottom:76px;
+ left:calc(50% + 186px);transform:translateX(-50%);
+ max-width:min(740px,calc(100vw - 404px));
+ padding:10px 16px;font-size:12.5px;
+}
 #note{text-align:center;color:var(--green);pointer-events:none;font-weight:700}
 #alarm{
+ width:min(740px,calc(100vw - 404px));
  pointer-events:auto;display:flex;gap:14px;text-align:left;align-items:center;
  background:rgba(255,247,243,.98);border:1.5px solid #f0b09b;
  box-shadow:0 12px 32px rgba(155,49,30,.24);
 }
+body.quiet #alarm,body.quiet #note{left:50%;width:auto;max-width:min(760px,calc(100vw - 28px))}
 .alarmBody{flex:1;min-width:0}
 .alarmHead{display:flex;align-items:center;gap:8px;color:#9b311e;font-size:13.5px}
 .ruleBadge{background:var(--red);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;flex:none}
@@ -670,6 +677,7 @@ body.quiet #toolbar,body.quiet #hud,body.quiet #gameDeck,body.quiet #transport,b
  #toolbar #views span,#toolbar #modeLabel{display:inline}
  #hud,#gameDeck{top:56px;max-height:calc(100dvh - 134px)}
  #angles{top:54px}
+ #alarm,#note{left:50%;width:min(740px,calc(100vw - 20px));max-width:calc(100vw - 20px)}
  .wbSplit{grid-template-columns:1fr}
  .wbSide{display:flex;overflow-x:auto;max-height:none;padding-bottom:4px}
  .wbSide button{flex:none}
@@ -814,7 +822,7 @@ body.quiet #toolbar,body.quiet #hud,body.quiet #gameDeck,body.quiet #transport,b
    <div id="points"></div>
    <input type="range" aria-label="8-Act simulation timeline" min="0" max="1000" step="1" value="0" id="range">
   </div>
-  <span id="time">00:00 / 01:52</span>
+  <span id="time">00:00 / 02:08</span>
   <button id="speed" title="Cycle playback speed">1×</button>
   <button id="togglePins" class="pinToggle on" title="Toggle 3D Zone Callout Pins" aria-pressed="true"><i data-i="pin"></i><span>Pins</span></button>
  </div>
@@ -3000,12 +3008,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'WMS',
       q: 'Which statement best describes the division of responsibility between WMS and Cloud ERP Inventory Management?',
       options: [
-        'WMS replaces ERP to calculate weighted-average inventory cost and post GL vouchers',
         'WMS executes barcode scanning, bin-level location accuracy, and FIFO/wave mistake-proofing, syncing transactions in real time to ERP stock bills',
+        'WMS replaces ERP to calculate weighted-average inventory cost and post GL vouchers',
         'Once WMS goes live, ERP no longer needs warehouse or lot tracking',
         'Operators manually re-enter every receipt and issue separately in both WMS and ERP with no interface'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'WMS owns precision floor execution (barcodes, bins, tasks, interlocks) while ERP owns enterprise planning, financial integration, and costing through real-time APIs.',
       actNum: 4,
       camera: 'wms'
@@ -3016,11 +3024,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'What is the most reliable control to stop rejected or pending-QC food stock from accidentally shipping to a retail customer?',
       options: [
         'Rely on warehouse clerks writing "BAD" on cartons with a marker',
-        'Combine a physical Quarantine Hold zone (LOC-HOLD-01) with system Stock Status set to On-Hold/Reject so MRP and outbound waves exclude it',
+        'Disable lot control to simplify picking workflows',
         'Delete the defective stock records from the database immediately',
-        'Disable lot control to simplify picking workflows'
+        'Combine a physical Quarantine Hold zone (LOC-HOLD-01) with system Stock Status set to On-Hold/Reject so MRP and outbound waves exclude it'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'Dual physical segregation plus system Hold/Reject status guarantees quarantine inventory is invisible to MRP availability and pick waves.',
       actNum: 6,
       camera: 'wms'
@@ -3032,12 +3040,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'MES',
       q: 'At the ApexFoods OP30 braising station, an operator grabs a Spicy Chili Seasoning Pack instead of the recipe-specified Savory Braising Spice Pack. How does MES prevent the batch error?',
       options: [
-        'Have the line lead audit paper batching logs once a week',
         'Enforce pre-batch barcode verification against the MO Pick List (PPBOM), flashing a red Andon alarm and locking the batching scale on mismatch',
+        'Have the line lead audit paper batching logs once a week',
         'Cook the batch anyway and discard everything if taste-testers notice during packing',
         'Allow operators to edit the engineering BOM directly at the HMI to clear the warning'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'Effective MES poke-yoke validates scans against the active PPBOM before dosing and interlocks hardware (locking the scale / tripping Andon) to prevent mass scrap.',
       actNum: 5,
       camera: 'mes_wash'
@@ -3048,11 +3056,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'Why must MES enforce a hard rule blocking batch production reporting until First-Article Inspection (FAI) is released?',
       options: [
         'Simply to increase paperwork for quality inspectors',
-        'To confirm startup parameters (core temperature, net weight, vacuum seal) pass spec on the first units before producing thousands of non-conforming pouches',
+        'It only needs to be turned on temporarily during external customer audits',
         'Because Cloud ERP prohibits counting the first case produced each day',
-        'It only needs to be turned on temporarily during external customer audits'
+        'To confirm startup parameters (core temperature, net weight, vacuum seal) pass spec on the first units before producing thousands of non-conforming pouches'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'Thermal profiles, weigher calibration, and heat-seal bars drift easily at shift startup; FAI acts as the critical firewall against systemic batch defects.',
       actNum: 5,
       camera: 'mes_wash'
@@ -3063,11 +3071,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'After the OP50 metal detector detects a ferrous contaminant and pneumatically ejects a carton, what is the most critical next MES quality action?',
       options: [
         'Place the rejected carton back onto the conveyor to see if it passes a second scan',
-        'Trigger bidirectional lot traceability: trace backward to the source kettle/raw lot and forward-freeze all suspect cases from the same batch for re-inspection',
         'Ship the rest of the lot immediately as long as the single rejected box is removed',
+        'Trigger bidirectional lot traceability: trace backward to the source kettle/raw lot and forward-freeze all suspect cases from the same batch for re-inspection',
         'Lower the metal detector sensitivity threshold to cut down alarm frequency'
       ],
-      ans: 1,
+      ans: 2,
       explain: 'Metal contamination often signals upstream equipment wear or lot-wide hazard; instant backward/forward traceability and lot hold protect consumer safety.',
       actNum: 5,
       camera: 'mes_pack'
@@ -3092,12 +3100,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'MES',
       q: 'When MES posts Production Reports back to Cloud ERP, why must it capture Scrap Qty and Operation Run Hours in addition to Good Qty?',
       options: [
-        'Scrap and run hours have no ERP value beyond decorative dashboard charts',
         'Scrap drives real yield tracking and supplemental allowances, while run hours give Finance an accurate driver to allocate direct labor and overhead',
+        'Scrap and run hours have no ERP value beyond decorative dashboard charts',
         'They are used solely to deduct vendor freight charges',
         'Cloud ERP does not accept Good Quantity on production reports'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'Accurate yield data supports BOM scrap tuning and continuous improvement, while operation hours ensure fair labor and overhead absorption into unit costs.',
       actNum: 5,
       camera: 'mes_pack'
@@ -3110,11 +3118,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'Why is enabling "Allow Negative Inventory Outbound" strongly prohibited in Cloud ERP Supply Chain implementations?',
       options: [
         'Negative inventory will physically collapse warehouse racking',
-        'Negative stock corrupts weighted/moving-average costing, masks missing receipts, and triggers month-end costing errors and severely distorted margins',
+        'Enabling negative stock disables Sales Order printing',
         'SQL databases cannot store negative numbers',
-        'Enabling negative stock disables Sales Order printing'
+        'Negative stock corrupts weighted/moving-average costing, masks missing receipts, and triggers month-end costing errors and severely distorted margins'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'Negative inventory means physical goods left before receipts were posted, causing spiked or negative unit costs and breaking perpetual inventory integrity.',
       actNum: 6,
       camera: 'wms'
@@ -3139,12 +3147,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'SCM',
       q: 'Fresh poultry arrives and enters stock this month, but the vendor VAT invoice will not arrive until the 10th of next month. What is the proper month-end treatment?',
       options: [
-        'Hold the Purchase Receipt unapproved until the vendor invoice arrives next month',
         'Approve the Purchase Receipt this month and accrue Provisional AP (GRNI) for accurate costing; next month book Financial AP on invoice arrival and auto-reverse the accrual',
+        'Hold the Purchase Receipt unapproved until the vendor invoice arrives next month',
         'Receive at $0 cost and expense the vendor invoice to G&A next month',
         'Have Treasury wire an arbitrary advance payment without a bill'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'Accrual accounting requires timely receipt and GRNI provisional AP so current-month production cost is right, followed by automatic reversal and input VAT booking upon invoicing.',
       actNum: 3,
       camera: 'wms'
@@ -3172,11 +3180,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'For MetroFresh 500 cases totaling $84,750 incl. 13% VAT, what is the standard revenue recognition journal entry upon approving the AR Invoice?',
       options: [
         'DR Accounts Receivable $84,750 / CR Operating Revenue $84,750',
-        'DR Accounts Receivable $84,750 / CR Operating Revenue $75,000 + VAT Payable - Output Tax $9,750',
         'DR Operating Revenue $75,000 / CR Finished Goods $75,000',
+        'DR Accounts Receivable $84,750 / CR Operating Revenue $75,000 + VAT Payable - Output Tax $9,750',
         'DR Cash at Bank $84,750 / CR Accounts Payable $84,750'
       ],
-      ans: 1,
+      ans: 2,
       explain: 'VAT is a pass-through tax excluded from revenue: Net Revenue = $84,750 / 1.13 = $75,000 and Output VAT = $9,750, balancing the $84,750 receivable.',
       actNum: 7,
       camera: 'finance'
@@ -3186,12 +3194,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'Finance',
       q: 'Batch voucher generation in the Smart Accounting Hub fails with "No GL account mapped for entry line." What is the most common root cause?',
       options: [
-        'The database server lost internet access',
         'A newly created SKU Group, Warehouse, or Bill Type has not yet been mapped in the Account Determination Matrix',
+        'The database server lost internet access',
         'The accountant forgot to hand-key a duplicate voucher in GL first',
         'The office printer ran out of paper'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'The Smart Accounting Hub resolves GL accounts dynamically through Voucher Templates + Account Determination Factors; unmapped new master groups cause most posting failures.',
       actNum: 7,
       camera: 'finance'
@@ -3203,10 +3211,10 @@ return {T,K,renderer,scene,camera,key};};
       options: [
         'Non-Operating Expense',
         'G&A Expense - Office Supplies',
-        'Manufacturing Overhead - Depreciation (subsequently absorbed into product production cost)',
-        'Selling Expense - Advertising'
+        'Selling Expense - Advertising',
+        'Manufacturing Overhead - Depreciation (subsequently absorbed into product production cost)'
       ],
-      ans: 2,
+      ans: 3,
       explain: 'Depreciation on direct production machinery belongs in Manufacturing Overhead and absorbs into Finished Goods cost so product gross margins stay accurate.',
       actNum: 7,
       camera: 'finance'
@@ -3232,11 +3240,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'If Treasury omits the "Cash Flow Item" tag while entering a customer bank receipt, which month-end report is directly impacted?',
       options: [
         'BOM explosion stops working',
-        'The Cash Flow Statement cannot auto-classify the inflow and requires manual reassignment',
+        'No financial report is affected',
         'Warehouse bin barcode labels become unreadable',
-        'No financial report is affected'
+        'The Cash Flow Statement cannot auto-classify the inflow and requires manual reassignment'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'Automated Cash Flow Statements aggregate receipts, payments, and bank vouchers directly by their assigned Cash Flow Item codes.',
       actNum: 7,
       camera: 'finance'
@@ -3247,11 +3255,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'You discover an incorrect COGS amount on an approved voucher generated from Sales Outbound. What is the proper integrated-accounting fix?',
       options: [
         'Manually overwrite the dollar amount directly inside the GL voucher',
-        'Diagnose the source bill or Inventory Costing price -> reverse/delete the voucher -> correct the source transaction or rerun costing -> regenerate via Smart Accounting Hub',
         'Leave it wrong and skip an outbound posting next month to offset it',
+        'Diagnose the source bill or Inventory Costing price -> reverse/delete the voucher -> correct the source transaction or rerun costing -> regenerate via Smart Accounting Hub',
         'Force the financial statement to balance manually inside Excel'
       ],
-      ans: 1,
+      ans: 2,
       explain: 'Golden rule of ERP business-finance integration: vouchers mirror operational truth. Never detach GL from source transactions or subledger reconciliation breaks permanently.',
       actNum: 7,
       camera: 'finance'
@@ -3279,11 +3287,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'Which formula accurately expresses the core MRP Net Requirement calculation?',
       options: [
         'Net Requirement = Sales Order Qty x 2',
-        'Net Requirement = Gross Requirement + Safety Stock - Available On-Hand - Scheduled Receipts (Open PO/MO) + Allocated Reservations',
+        'Net Requirement = On-Hand Stock - Gross Requirement',
         'Net Requirement = Sum of all historical warehouse receipts',
-        'Net Requirement = On-Hand Stock - Gross Requirement'
+        'Net Requirement = Gross Requirement + Safety Stock - Available On-Hand - Scheduled Receipts (Open PO/MO) + Allocated Reservations'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'MRP netting balances gross demand, safety buffers, free on-hand stock, inbound open orders, and locked allocations to avoid both stockouts and excess inventory.',
       actNum: 2,
       camera: 'mfg'
@@ -3293,12 +3301,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'Manufacturing',
       q: 'ApexFoods ships raw white paperboard blanks to PrimePrint Packaging Co. to convert into foil gift boxes. Why use Subcontracting Management instead of standard Purchasing?',
       options: [
-        'Subcontract orders have nicer print layouts',
         'Subcontracting tracks vendor-held raw stock balances, auto-reconciles scrap on receipt, and capitalizes both material cost and conversion fee into the gift box',
+        'Subcontract orders have nicer print layouts',
         'Standard Purchase Orders cannot specify a vendor name',
         'Subcontracting eliminates the need to pay processing fees'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'Subcontracting keeps two critical ledgers tight simultaneously: ApexFoods-owned stock held at the vendor and true landed cost (supplied material + conversion fee).',
       actNum: 3,
       camera: 'mfg'
@@ -3309,11 +3317,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'After Manufacturing Order MO-AF-20261230-01 is approved, warehouse staff report they cannot push a Production Material Issue against it. Which step was most likely missed?',
       options: [
         'Posting a customer sales invoice',
-        'The MO is still in Approved/Confirmed status and has not been Released to generate the Pick List (PPBOM) for WMS/MES',
         'Running monthly Fixed Asset depreciation',
+        'The MO is still in Approved/Confirmed status and has not been Released to generate the Pick List (PPBOM) for WMS/MES',
         'Updating the company header address'
       ],
-      ans: 1,
+      ans: 2,
       explain: 'An MO must transition to Released status and generate its Production Pick List (PPBOM) before warehouse kitting and MES shop-floor dispatch can proceed.',
       actNum: 2,
       camera: 'mfg'
@@ -3326,11 +3334,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'When joining the localization table T_BD_MATERIAL_L in SQL to display item names on sales order lines, the query returns 2-3x duplicate rows. What filter was most likely omitted?',
       options: [
         'Missing an ORDER BY clause',
-        'Missing the locale filter AND ML.FLOCALEID = 1033 (English locale)',
+        'Corrupted database table indexes',
         'Forgetting to multiply FID by 2',
-        'Corrupted database table indexes'
+        'Missing the locale filter AND ML.FLOCALEID = 1033 (English locale)'
       ],
-      ans: 1,
+      ans: 3,
       explain: 'Every _L localization table stores one row per enabled language locale; always filter on FLOCALEID = 1033 when joining _L tables in SQL.',
       actNum: 8,
       camera: 'bos'
@@ -3355,12 +3363,12 @@ return {T,K,renderer,scene,camera,key};};
       category: 'BOS',
       q: 'Requirement: "Selecting an item on a Sales Order auto-fills its shelf-life days; editing quantity auto-recalculates tax-inclusive totals." Which no-code BOS tool comes first?',
       options: [
-        'Write raw SQL database triggers bypassing BOS metadata',
         'Configure Field Value Update events and calculation formula chains',
+        'Write raw SQL database triggers bypassing BOS metadata',
         'Ask clerks to compute totals on a desk calculator and type them in',
         'Modify the General Ledger Chart of Accounts'
       ],
-      ans: 1,
+      ans: 0,
       explain: 'Attribute auto-population and linked numeric recalculation are the textbook no-code use case for BOS Value Update rules.',
       actNum: 8,
       camera: 'bos'
@@ -3371,11 +3379,11 @@ return {T,K,renderer,scene,camera,key};};
       q: 'Requirement: "Block saving a Sales Order if Delivery Date precedes Order Date, and lock Price & Quantity read-only once Approved." What should be configured in BOS?',
       options: [
         'Financial Statement formulas',
-        'Entity Service Rules (pre-save validation block + conditional field-lock rules)',
         'Print layout templates',
+        'Entity Service Rules (pre-save validation block + conditional field-lock rules)',
         'System broadcast announcements'
       ],
-      ans: 1,
+      ans: 2,
       explain: 'Entity Service Rules attach directly to Save, Submit, Approve, and Load events to deliver no-code validation blocks, auto-assignments, and field locking.',
       actNum: 8,
       camera: 'bos'
@@ -3469,7 +3477,7 @@ return {T,K,renderer,scene,camera,key};};
     {
       id: 'FQ09',
       tag: 'Manufacturing',
-      question: 'If PrimePrint Packaging exceeds the agreed 4% print scrap allowance on our paperboard blanks, how does the ERP Subcontracting module charge back the excess material?',
+      question: 'If PrimePrint Packaging Co. exceeds the agreed 4% print scrap allowance on our paperboard blanks, how does the ERP Subcontracting module charge back the excess material?',
       thinking: 'We can flag a Subcontract Supplemental Issue as Vendor-Caused Scrap and apply a debit deduction on the month-end Conversion Fee AP bill—let us verify actual finance practice.',
       askWho: 'Subcontract Coordinator / AP Accountant',
       resolved: false
@@ -3685,28 +3693,28 @@ return {T,K,renderer,scene,camera,key};};
     return a + diff * clamp(alpha, 0, 1);
   }
 
-  // AGV-01: Raw Rack LOC-RM-01 [-11.2,-3.2] -> Vertical Aisle x=-6.6 -> OP10 Infeed [-5.8,+4.4] -> Return
+  // AGV-01: Raw Rack Aisle [-11.45,-3.2] -> South Picking Aisle [-11.45,+5.45] -> Cross Aisle -> OP10 Infeed Staging [-7.25,+4.4] -> Return
   var AGV1_ROUTE = buildRoute([
-    [-11.2, -3.2],
-    [-6.6, -3.2],
-    [-6.6, 4.4],
-    [-5.8, 4.4],
-    [-6.6, 4.4],
-    [-6.6, -3.2],
-    [-11.2, -3.2]
+    [-11.45, -3.2],
+    [-11.45, 5.45],
+    [-7.25, 5.45],
+    [-7.25, 4.4],
+    [-7.25, 5.45],
+    [-11.45, 5.45],
+    [-11.45, -3.2]
   ]);
 
-  // AGV-02: OP50 Case Outfeed [+5.6,+4.4] -> Center Aisle z=-0.5 -> Vertical Aisle x=-6.6 -> FG Rack LOC-FG-01 [-8.4,-3.2] -> Return
+  // AGV-02: OP50 Staging North Bay [+5.65,+1.55] -> Center Aisle z=-0.5 -> Vertical Aisle x=-6.6 -> FG Rack Bay [-7.75,-3.2] -> Return
   var AGV2_ROUTE = buildRoute([
-    [5.6, 4.4],
-    [5.6, -0.5],
+    [5.65, 1.55],
+    [5.65, -0.5],
     [-6.6, -0.5],
     [-6.6, -3.2],
-    [-8.4, -3.2],
+    [-7.75, -3.2],
     [-6.6, -3.2],
     [-6.6, -0.5],
-    [5.6, -0.5],
-    [5.6, 4.4]
+    [5.65, -0.5],
+    [5.65, 1.55]
   ]);
 
   /* --------------------------------------------------------------------------
@@ -3735,7 +3743,7 @@ return {T,K,renderer,scene,camera,key};};
       zone: 'wms',
       camera: 'wms',
       detail:
-        'Supplier "PrimeFarm Cold-Chain Foods" delivered 1,720 kg of raw poultry cuts, exceeding Purchase Order PO-AF-01 (1,600 kg) upper tolerance (+5% = 1,680 kg). The excess 40 kg is blocked at the receiving dock to prevent AP 3-way match variance!',
+        'Supplier "ValleyFresh Poultry Farms" delivered 1,720 kg of raw poultry cuts, exceeding Purchase Order PO-AF-01 (1,600 kg) upper tolerance (+5% = 1,680 kg). The excess 40 kg is blocked at the receiving dock to prevent AP 3-way match variance!',
       traceNodes: [
         'Source PO: PO-AF-01 (Ordered 1,600 kg)',
         'Allowed Ceiling: +5% tolerance = 1,680 kg',
@@ -3785,7 +3793,7 @@ return {T,K,renderer,scene,camera,key};};
         'Forward Freeze: Reject BOX-0318 -> 24 sibling cases of LOT-COOK-03 held in LOC-HOLD-01',
         'Process Route: OP50 Metal Reject <- OP40 Vacuum Line #01 <- OP30 Kettle #03',
         'Backward Trace: Raw Lot LOT-20261225-A <- Receiving Ticket IN-AF-01',
-        'Origin Supplier: PrimeFarm Cold-Chain Health Cert Lot PF-20261224'
+        'Origin Supplier: ValleyFresh Poultry Farms Health Cert Lot VF-20261224'
       ]
     }
   };
@@ -3950,12 +3958,19 @@ return {T,K,renderer,scene,camera,key};};
     var f = safeAnchor(from, 'finance');
     var t = safeAnchor(to, 'bos_db');
     if (f === t) t = f === 'finance' ? 'fip_gate' : 'finance';
+    var lbl = label || 'Data Sync';
+    for (var i = 0; i < this._pulses.length; i++) {
+      var ex = this._pulses[i];
+      if (ex.from === f && ex.to === t && ex.label === lbl && ex.progress < 0.78) {
+        return;
+      }
+    }
     this._pulses.push({
       id: 'P' + this._pulseSeq++,
       from: f,
       to: t,
       color: color || '#126d80',
-      label: label || 'Data Sync',
+      label: lbl,
       progress: 0,
       speed: clamp(speed || 0.42, 0.18, 1.2)
     });
@@ -3969,6 +3984,7 @@ return {T,K,renderer,scene,camera,key};};
     if (!act || !act.steps || !act.steps.length) return;
     var st = act.steps[clamp(stepIdx, 0, act.steps.length - 1)];
     if (!st) return;
+    this._pulseCooldown = 2.8;
     this._spawnPulse(st.fromAnchor, st.toAnchor, st.color, st.doc || st.title, 0.36);
   };
 
@@ -4212,6 +4228,22 @@ return {T,K,renderer,scene,camera,key};};
     var typeId = FIELD_SQL_TYPES[rawType] ? rawType : 'text';
     var sqlType = FIELD_SQL_TYPES[typeId];
     var rawKey = c.key || c.fieldKey || c.fieldName || c.dbField || '';
+    if (c.strictPrefix) {
+      var trimmedKey = String(rawKey || '').trim().toUpperCase();
+      if (trimmedKey.indexOf('F_AF_') !== 0) {
+        this._bosTower.lastRulePass = false;
+        this._spawnPulse('bos_db', 'bos_rule', '#c93420', 'PREFIX FAULT: ' + (trimmedKey || 'NO_PREFIX'), 0.52);
+        return {
+          ok: false,
+          blocked: true,
+          ruleCode: 'BOS-PREFIX-ERR',
+          msg: '[RED BLOCK] Column "' + (trimmedKey || '(empty)') + '" violates ApexFoods custom-field naming policy (must begin with F_AF_). Rejected on ' + entityTable + ' to prevent ERP upgrade collisions!',
+          table: entityTable,
+          tablePreview: this._buildBosTablePreview(entityTable),
+          customFields: this._bosCustomFields.slice()
+        };
+      }
+    }
     var fieldKey = sanitizeFieldKey(rawKey, caption, this._bosCustomFields.length);
 
     for (var i = 0; i < this._bosCustomFields.length; i++) {
@@ -5102,7 +5134,7 @@ return {T,K,renderer,scene,camera,key};};
         {
           id: 'm2_c1',
           tag: 'Receiving Dock · Scale Load #1',
-          title: 'ValleyPrime Poultry · Scale 1,640 kg',
+          title: 'ValleyFresh Poultry Farms · Scale 1,640 kg',
           detail: 'Linked to PO-AF-01 (1,600 kg) · +2.5% variance (within +5% cap of 1,680 kg) · Vet certs complete',
           badge: 'Within Tolerance',
           shouldAllow: true,
@@ -5405,7 +5437,7 @@ return {T,K,renderer,scene,camera,key};};
       title: 'Subcontracted Gift Box Chain',
       subtitle: 'Supply Blanks + External Foil Print + Offset + Fee AP',
       mentorLine:
-        'Classic ERP trap! We supply white-cardboard blanks to PrimePack Print Co. to foil-stamp SUB-AF-GIFTBOX—do NOT treat it as an ordinary PO! Snap the 4 subcontract steps in order!',
+        'Classic ERP trap! We supply white-cardboard blanks to PrimePrint Packaging Co. to foil-stamp SUB-AF-GIFTBOX—do NOT treat it as an ordinary PO! Snap the 4 subcontract steps in order!',
       analogy:
         'Like bringing your own fine fabric to a tailor: issue a tailor ticket (Subcontract Order) → log yardage handed over (Issue) → collect suit & reconcile leftover cloth (Receipt/Offset) → pay only tailoring labor (Fee AP)!',
       camera: 'mfg',
@@ -5418,7 +5450,7 @@ return {T,K,renderer,scene,camera,key};};
         {
           id: 'm7_s1',
           label: '1. Release Subcontract Order (SUB-AF-01)',
-          sub: 'Vendor PrimePack Print Co., 500 sets @ $6/set fee',
+          sub: 'Vendor PrimePrint Packaging Co., 500 sets @ $6/set fee',
           pulseFrom: 'mfg_plan',
           pulseTo: 'mfg_sub'
         },
@@ -5448,7 +5480,7 @@ return {T,K,renderer,scene,camera,key};};
         btnLabel: '😈 Book as Standard PO & Send Blanks via Misc Issue',
         title: '💥 Crash Log: 300 Unaccounted Blanks Vanish at Vendor!',
         story:
-          'You booked gift boxes as a normal PO and shipped cardboard blanks via Misc Issue. Blank cost hit period expense immediately, and nobody could prove how many blanks PrimePack still owed ApexFoods!',
+          'You booked gift boxes as a normal PO and shipped cardboard blanks via Misc Issue. Blank cost hit period expense immediately, and nobody could prove how many blanks PrimePrint Packaging Co. still owed ApexFoods!',
         lesson: 'Whenever your plant supplies main material to an outside processor, ALWAYS use Subcontracting to track vendor-held stock and true combined cost!',
         anomalyCode: null,
         bosAction: null,
@@ -5493,7 +5525,7 @@ return {T,K,renderer,scene,camera,key};};
         },
         {
           id: 'm8_p2',
-          event: 'Poultry receipt $45,200 + PrimePack subcontract fee $3,390 need accrual & vendor payable booking',
+          event: 'Poultry receipt $45,200 + PrimePrint Packaging Co. subcontract fee $3,390 need accrual & vendor payable booking',
           hint: 'Which module manages bills we owe to suppliers and subcontractors?',
           targetId: 'ap',
           erpModule: 'ap',
@@ -5504,7 +5536,7 @@ return {T,K,renderer,scene,camera,key};};
             { id: 'rpt', label: '📈 Financial Reports' }
           ],
           passMsg: 'Connected! Goods received without invoice post Accrued AP; vendor invoice auto-reverses accrual & books Input VAT!',
-          failMsg: 'Hint: This is money ApexFoods owes ValleyPrime Poultry and PrimePack—that belongs in Accounts Payable!'
+          failMsg: 'Hint: This is money ApexFoods owes ValleyFresh Poultry Farms and PrimePrint Packaging Co.—that belongs in Accounts Payable!'
         },
         {
           id: 'm8_p3',
@@ -6500,7 +6532,7 @@ window.buildAFWorld = function buildAFWorld(canvas, refresh) {
     // Clear English Floor Decals for all zones (flat on ground, zero z-fighting)
     toFloor(hall, -11.2, 0.011, 9.0, 5.2, 0.64, 'WMS RAW & FINISHED WAREHOUSE', 'plain');
     toFloor(hall, -9.4, 0.011, 0.62, 1.95, 0.30, 'LOC-SUB-01 OUTSOURCE', 'amber');
-    toFloor(hall, -9.4, 0.011, 4.22, 1.95, 0.30, 'LOC-HOLD-01 QUARANTINE', 'fail');
+    toFloor(hall, -9.4, 0.011, 4.64, 1.95, 0.30, 'LOC-HOLD-01 QUARANTINE', 'fail');
     toFloor(hall, -3.1, 0.011, 6.72, 4.7, 0.56, 'MES FOOD PROCESSING LINE', 'pass');
     toFloor(hall, -1.6, 0.011, -1.85, 5.2, 0.56, 'BOM · MRP · OUTSOURCING HUB', 'satin');
     toFloor(hall, 11.2, 0.011, 9.1, 5.0, 0.62, 'ERP FINANCE & COST CENTER', 'plain');
@@ -6602,9 +6634,9 @@ window.buildAFWorld = function buildAFWorld(canvas, refresh) {
     }
     // Open Outsourcing Dock Shutter Door at x = +3.4
     addShutterDoor(northWall, 3.4, 3.4, 3.4, true, 'OUTSOURCING DOCK · GATE 2', 'orange');
-    // Factory main signboard on North wall (visible from overview!)
-    panel(northWall, -5.5, 4.92, 0.22, 6.2, 0.62, 'APEXFOODS SMART PLANT · WMS / MES / ERP', 'green', plate);
-    panel(northWall, 11.2, 4.92, 0.22, 4.2, 0.54, 'CLOUD ERP · BOS SCHEMA LAB', 'plain', teal);
+    // Factory main signboards on North wall — cleanly inside clear bays between columns & above overhead pipes
+    panel(northWall, -3.20, 5.42, 0.22, 4.20, 0.52, 'APEXFOODS SMART PLANT · WMS / MES / ERP', 'green', plate);
+    panel(northWall, 12.65, 5.42, 0.22, 3.35, 0.50, 'CLOUD ERP · BOS SCHEMA LAB', 'plain', teal);
     batch(northWall);
     northWall.traverse(q => { q.castShadow = false; });
 
@@ -6676,7 +6708,7 @@ window.buildAFWorld = function buildAFWorld(canvas, refresh) {
     for (const [py, pMat] of [[4.55, teal], [4.76, plate]]) {
       rod(eastWall, [-10.6, py, 0.42], [10.6, py, 0.42], 0.055, pMat);
     }
-    panel(eastWall, 5.0, 4.86, 0.22, 4.6, 0.52, 'ERP FINANCE · SMART ACCOUNTING', 'green', navy);
+    panel(eastWall, 2.50, 5.38, 0.22, 3.90, 0.50, 'ERP FINANCE · SMART ACCOUNTING', 'green', navy);
     batch(eastWall);
     eastWall.traverse(q => { q.castShadow = false; });
 
@@ -7105,12 +7137,12 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   rmSpecs.forEach(([rz, code, cap]) => {
     const r = buildHeavyRack(-13.2, rz, code, cap, 'rm');
     registerPick(
-      { type: 'wms', id: code.toLowerCase(), title: code + ' ' + cap + ' Rack', zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'scm_inv' } },
+      { type: 'wms', id: code.toLowerCase(), title: code + ' ' + cap + ' Rack', zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'stk' } },
       -13.9, 0, rz - 1.38, -12.5, 3.55, rz + 1.38, r
     );
   });
 
-  // 2 Finished Goods Racks (LOC-FG-01~02 at x=-9.45 so AGV-02 docking at x=-8.4 has crisp clearance!)
+  // 2 Finished Goods Racks (LOC-FG-01~02 at x=-9.45 so AGV-02 docking at x=-7.75 has crisp clearance!)
   const fgSpecs = [
     [-6.5, 'LOC-FG-01', 'GIFT BOXES'],
     [-3.2, 'LOC-FG-02', 'READY TO SHIP']
@@ -7118,7 +7150,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   fgSpecs.forEach(([rz, code, cap]) => {
     const r = buildHeavyRack(-9.45, rz, code, cap, 'fg');
     registerPick(
-      { type: 'wms', id: code.toLowerCase(), title: code + ' ' + cap, zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'scm_inv' } },
+      { type: 'wms', id: code.toLowerCase(), title: code + ' ' + cap, zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'stk' } },
       -10.1, 0, rz - 1.38, -8.8, 3.55, rz + 1.38, r
     );
   });
@@ -7139,7 +7171,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   cyl(subZone, 0.92, 0.03, -0.78, 0.12, 0.14, 0.06, graph, 12);
   panel(subZone, 0.92, 1.52, -0.78, 1.18, 0.30, 'LOC-SUB-01 STAGE', 'amber', brick);
   registerPick(
-    { type: 'wms', id: 'loc_sub_01', title: 'LOC-SUB-01 Outsourcing Staging Zone', zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'mfg_sub' } },
+    { type: 'wms', id: 'loc_sub_01', title: 'LOC-SUB-01 Outsourcing Staging Zone', zone: 'wms', camera: 'wms', tab: { kind: 'erp', module: 'sub' } },
     -10.5, 0, -1.05, -8.3, 1.75, 0.85, subZone
   );
 
@@ -7299,7 +7331,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(op10, -4.42, 1.66, MZ + 0.54, 1.32, 0.24, 'OP10 BUBBLE WASHER', 'green', plate);
   ao(op10, -4.42, 0.005, MZ, 2.35, 1.65);
   registerPick(
-    { type: 'machine', id: 'op10', title: 'OP10 Bubble Washing Machine', zone: 'mes', camera: 'mes_wash', tab: { kind: 'erp', module: 'mfg_prd' } },
+    { type: 'machine', id: 'op10', title: 'OP10 Bubble Washing Machine', zone: 'mes', camera: 'mes_wash', tab: { kind: 'erp', module: 'prd' } },
     -5.45, 0, MZ - 0.85, -3.35, 1.98, MZ + 0.72, op10
   );
 
@@ -7337,7 +7369,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(op20, -1.95, 1.60, MZ + 0.51, 1.68, 0.24, 'OP20 AIR-KNIFE DRYER', 'green', plate);
   ao(op20, -1.98, 0.005, MZ, 2.95, 1.45);
   registerPick(
-    { type: 'machine', id: 'op20', title: 'OP20 Multi Air-Knife Drying Line', zone: 'mes', camera: 'mes_wash', tab: { kind: 'erp', module: 'mfg_prd' } },
+    { type: 'machine', id: 'op20', title: 'OP20 Multi Air-Knife Drying Line', zone: 'mes', camera: 'mes_wash', tab: { kind: 'erp', module: 'prd' } },
     -3.35, 0, MZ - 0.72, -0.65, 2.15, MZ + 0.70, op20
   );
 
@@ -7477,7 +7509,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(op40, weigherX + 0.08, 1.88, MZ + 0.58, 1.68, 0.26, 'OP40 WEIGHER · FLOW WRAP', 'green', plate);
   ao(op40, 2.80, 0.005, MZ, 2.55, 1.65);
   registerPick(
-    { type: 'machine', id: 'op40', title: 'OP40 Z-Elevator + 10-Head Weigher + Flow Wrapper', zone: 'mes', camera: 'mes_pack', tab: { kind: 'erp', module: 'mfg_prd' } },
+    { type: 'machine', id: 'op40', title: 'OP40 Z-Elevator + 10-Head Weigher + Flow Wrapper', zone: 'mes', camera: 'mes_pack', tab: { kind: 'erp', module: 'prd' } },
     1.62, 0, 3.45, 3.98, 2.85, MZ + 0.68, op40
   );
 
@@ -7655,7 +7687,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   batch(bomL1);
   batch(bomL0);
   registerPick(
-    { type: 'zone', id: 'mfg_bom', title: 'Engineering 3-Level Exploded BOM Table', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'mfg_eng' } },
+    { type: 'zone', id: 'mfg_bom', title: 'Engineering 3-Level Exploded BOM Table', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'eng' } },
     -4.75, 0, -6.35, -2.05, 2.65, -4.45, bomDesk
   );
 
@@ -7697,7 +7729,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(mfgCmd, -0.62, 0.62, 0.64, 0.72, 0.18, 'MRP PLAN', 'plain', navy);
   ao(mfgCmd, 0, 0.005, -0.15, 2.65, 2.05);
   registerPick(
-    { type: 'zone', id: 'mfg_plan', title: 'MRP & Production Scheduling Console', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'mfg_prd' } },
+    { type: 'zone', id: 'mfg_plan', title: 'MRP & Production Scheduling Console', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'prd' } },
     -1.05, 0, -6.35, 1.45, 2.95, -4.70, mfgCmd
   );
 
@@ -7779,7 +7811,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   ao(truckBody, 0, 0.005, -0.45, 3.10, 4.10);
   batch(truckBody);
   registerPick(
-    { type: 'zone', id: 'mfg_sub', title: 'Outsourcing Dispatch Dock & Partner Truck', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'mfg_sub' } },
+    { type: 'zone', id: 'mfg_sub', title: 'Outsourcing Dispatch Dock & Partner Truck', zone: 'mfg', camera: 'mfg', tab: { kind: 'erp', module: 'sub' } },
     1.85, 0, -12.6, 5.05, 3.25, -6.2, subDock
   );
 
@@ -7841,7 +7873,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(finDesk, 0, 1.26, 0.04, 1.96, 0.20, 'ERP FINANCE ISLAND · AR / AP / CASH / GL', 'plain', navy);
   ao(finDesk, 0, 0.005, 0, 3.45, 2.15);
   registerPick(
-    { type: 'finance', id: 'fin_island', title: 'ERP 8-Module Finance Operations Island', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fin_ar' } },
+    { type: 'finance', id: 'fin_island', title: 'ERP 8-Module Finance Operations Island', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'ar' } },
     8.85, 0, 3.95, 11.95, 1.35, 6.05, finDesk
   );
 
@@ -7868,7 +7900,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(finAsset, 0, 0.46, 0.495, 2.05, 0.24, 'FIXED ASSETS & INVENTORY COSTING', 'green', navy);
   ao(finAsset, 0, 0.005, 0, 3.00, 1.45);
   registerPick(
-    { type: 'finance', id: 'fin_asset', title: 'Fixed Assets & Inventory Costing Display', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fin_fa' } },
+    { type: 'finance', id: 'fin_asset', title: 'Fixed Assets & Inventory Costing Display', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fa' } },
     9.05, 0, 7.05, 11.75, 1.55, 8.15, finAsset
   );
 
@@ -7918,7 +7950,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   panel(fipCab, 0, 1.84, -0.455, 0.96, 0.22, 'SMART ACCT · FIP', 'green', teal).rotation.y = PI;
   ao(fipCab, 0, 0.005, 0, 1.65, 1.42);
   registerPick(
-    { type: 'finance', id: 'fip_gate', title: 'Smart Accounting Platform Voucher Gateway', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fin_fip' } },
+    { type: 'finance', id: 'fip_gate', title: 'Smart Accounting Platform Voucher Gateway', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fip' } },
     7.95, 0, 1.65, 9.25, 2.38, 2.75, fipCab
   );
 
@@ -7933,7 +7965,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   ao(finWall, 0.05, 0.005, 0, 0.85, 3.95);
   batch(finGroup);
   registerPick(
-    { type: 'finance', id: 'fin_screen', title: 'ERP General Ledger & Financial Statements Wall', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'fin_gl' } },
+    { type: 'finance', id: 'fin_screen', title: 'ERP General Ledger & Financial Statements Wall', zone: 'finance', camera: 'finance', tab: { kind: 'erp', module: 'gl' } },
     14.15, 0, 3.05, 14.95, 3.25, 6.95, finWall
   );
 
@@ -8198,7 +8230,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
   ao(bosDesk, 0, 0.005, 0, 2.25, 1.35);
   batch(bosGroup);
   registerPick(
-    { type: 'bos', id: 'bos_dev', title: 'BOS Schema Developer Dual-Screen Workstation', zone: 'bos', camera: 'bos', tab: { kind: 'bos', module: 'fields' } },
+    { type: 'bos', id: 'bos_dev', title: 'BOS Schema Developer Dual-Screen Workstation', zone: 'bos', camera: 'bos', tab: { kind: 'bos', module: 'field' } },
     8.0, 0, -3.75, 10.0, 1.65, -2.65, bosDesk
   );
 
@@ -8234,9 +8266,12 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       drawHeader(ctx, w, h, 'ApexFoods WMS Smart Warehouse', wmsAlarm ? 'BLOCKED ALERT' : 'FIFO ACTIVE', wmsAlarm ? C_RED : C_TEAL);
       ctx.fillStyle = wmsAlarm ? '#ffe3dc' : '#e1f4ea';
       ctx.fillRect(24, 92, w - 48, 66);
-      ctx.font = 'bold 25px ' + UI_FONT;
+      ctx.font = (wmsAlarm ? 'bold 20px ' : 'bold 24px ') + UI_FONT;
       ctx.fillStyle = wmsAlarm ? C_RED : C_GREEN; ctx.textAlign = 'left';
-      ctx.fillText(wmsAlarm ? ('! ' + (anom.ruleCode || 'WMS BLOCK') + ' · ' + (anom.title || '')) : 'FIFO Expiry Control Active · Bins & Lots Bound', 40, 126, w - 80);
+      const wmsAlertMsg = wmsAlarm
+        ? ('! ' + (anom.ruleCode || 'WMS BLOCK') + ' · ' + (anom.code === 'wms_over' ? 'Over-Receipt Cap Blocked' : 'Non-FIFO Lot Scan Blocked'))
+        : 'FIFO Expiry Control Active · Bins & Lots Bound';
+      ctx.fillText(wmsAlertMsg, 40, 126, w - 80);
       const cards = [
         ['Raw Stock (kg)', st.stockRaw != null ? st.stockRaw : 1200, C_TEAL],
         ['Finished (Cases)', st.stockFg != null ? st.stockFg : 0, C_GREEN],
@@ -8312,9 +8347,9 @@ window.buildAFEquipment = function buildAFEquipment(W) {
     screens.finance.draw(finSig, (ctx, w, h) => {
       drawHeader(ctx, w, h, 'ERP Finance · Smart Accounting Hub', 'Trial Balance 100%', '#1d4f73');
       const vch = st.vouchers != null ? st.vouchers : 0;
-      const rev = Math.round((st.goodBoxes || 0) * 280);
+      const rev = Math.round((st.goodBoxes || 0) * 169.5);
       const kpis = [
-        ['Order Value ($)', '$140,000', C_TEAL],
+        ['Order Value ($169.50/cs)', '$84,750', C_TEAL],
         ['Posted Output Value', '$' + rev.toLocaleString(), C_GREEN],
         ['Auto Vouchers', vch + ' Posted', C_ORANGE]
       ];
@@ -8328,12 +8363,12 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       });
       ctx.fillStyle = '#edf5f2'; ctx.fillRect(28, 272, w - 56, 246);
       ctx.font = 'bold 23px ' + UI_FONT; ctx.fillStyle = C_TEAL; ctx.textAlign = 'left';
-      ctx.fillText('Latest Auto-Generated Journal Entries (Doc → Template → GL)', 48, 314, w - 96);
+      ctx.fillText('Latest Auto-Generated Journal Entries (SO-AF-20261230-01 · Net $20,985)', 48, 314, w - 96);
       const entries = [
-        ['DR: Accounts Receivable — MetroFresh Retail Hub', '$140,000.00', C_GREEN],
-        ['    CR: Operating Revenue — Poultry Gift Box', '$123,893.81', C_INK],
-        ['    CR: Output VAT Payable (13% Tax)', '$16,106.19', C_INK],
-        ['DR: Finished Goods / COGS  |  CR: WIP / Overhead', 'Auto-Carryover', C_ORANGE]
+        ['DR: Accounts Receivable — MetroFresh Retail Hub', '$84,750.00', C_GREEN],
+        ['    CR: Operating Revenue — Poultry Gift Box', '$75,000.00', C_INK],
+        ['    CR: Output VAT Payable (13% Tax)', '$9,750.00', C_INK],
+        ['DR: Finished Goods / COGS (500×$108) | CR: WIP', '$54,000.00', C_ORANGE]
       ];
       entries.forEach(([l, r, col], idx) => {
         const ey = 366 + idx * 38;
@@ -8365,12 +8400,13 @@ window.buildAFEquipment = function buildAFEquipment(W) {
         ctx.fillText(v, bx + 155, 224, 290);
       });
       ctx.fillStyle = '#263842'; ctx.fillRect(26, 304, w - 52, 188);
-      ctx.font = 'bold 20px ' + MONO_FONT; ctx.fillStyle = '#6cf0d6'; ctx.textAlign = 'left';
-      ctx.fillText('SELECT h.FBILLNO, e.FMATERIALID, e.FQTY, e.FSTOCKOUTQTY', 46, 348, w - 92);
+      ctx.font = 'bold 19px ' + MONO_FONT; ctx.fillStyle = '#6cf0d6'; ctx.textAlign = 'left';
+      ctx.fillText('SELECT h.FBILLNO, e.FMATERIALID, e.FQTY, r.FSTOCKOUTQTY', 46, 342, w - 92);
       ctx.fillStyle = '#ffe599';
-      ctx.fillText('FROM T_SAL_ORDER h INNER JOIN T_SAL_ORDERENTRY e ON h.FID = e.FID', 46, 392, w - 92);
+      ctx.fillText('FROM T_SAL_ORDER h INNER JOIN T_SAL_ORDERENTRY e ON h.FID = e.FID', 46, 380, w - 92);
+      ctx.fillText('INNER JOIN T_SAL_ORDERENTRY_R r ON r.FENTRYID = e.FENTRYID', 46, 418, w - 92);
       ctx.fillStyle = bt.closed ? '#58f59f' : '#d6eaf0';
-      ctx.fillText('-- Row Close Status: ' + (bt.closed ? 'CLOSED (Auto-Closed)' : 'OPEN (Awaiting Outbound Writeback)'), 46, 444, w - 92);
+      ctx.fillText('-- Row Close Status: ' + (bt.closed ? 'CLOSED (Auto-Closed)' : 'OPEN (Awaiting Outbound Writeback)'), 46, 462, w - 92);
     });
   }
 
@@ -8672,7 +8708,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       c.fillText(isNg ? 'NG ALERT' : 'APEXFOODS', 128, 66, 212);
       c.fillStyle = '#6c4928';
       c.font = 'bold 16px ' + UI_FONT;
-      c.fillText(isNg ? 'METAL REJECT' : 'Savory Poultry · 120g', 128, 96, 212);
+      c.fillText(isNg ? 'METAL REJECT' : 'Savory Poultry · 200g', 128, 96, 212);
       // Product window oval
       c.fillStyle = '#7d3a15';
       c.beginPath();
@@ -8713,7 +8749,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       c.fillText('APEXFOODS', 128, 34, 224);
       c.fillStyle = '#4e3418';
       c.font = 'bold 16px ' + UI_FONT;
-      c.fillText('Savory Gift Box · 20 Packs', 128, 86, 224);
+      c.fillText('Savory Gift Box · 12 Pouches', 128, 86, 224);
       c.font = '600 13px ' + MONO_FONT;
       c.fillText('LOT: AF-20261230', 128, 114, 224);
       c.fillStyle = '#fffdf4';
@@ -8850,7 +8886,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
     }
 
     const agv1 = createAGV({
-      x: -11.2, z: -3.2, rotY: half,
+      x: -11.45, z: -3.2, rotY: 0,
       accent: matBlueBody, accentLight: matBlueLight,
       stripLed: matCyanLed,
       badge: 'AGV-01 RAW', badgeBg: '#1c5c94',
@@ -8858,7 +8894,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
     });
 
     const agv2 = createAGV({
-      x: 5.6, z: 4.4, rotY: pi,
+      x: 5.65, z: 1.55, rotY: pi,
       accent: matGreenBody, accentLight: matGreenLight,
       stripLed: go,
       badge: 'AGV-02 FG', badgeBg: '#1a6b4a',
@@ -10119,10 +10155,10 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       ctx.fillText('Credit Cr', 326, 101);
 
       const rows = [
-        ['DR: Finished Goods-Box', '128,000', ''],
-        ['CR: WIP-Direct Material', '', '128,000'],
-        ['DR: AR-MetroFresh Hub', '169,500', ''],
-        ['CR: Revenue / VAT Out', '', '169,500']
+        ['DR: Finished Goods-Box', '54,000', ''],
+        ['CR: WIP / Overhead', '', '54,000'],
+        ['DR: AR-MetroFresh Hub', '84,750', ''],
+        ['CR: Rev $75k / VAT $9.75k', '', '84,750']
       ];
       const highlightRow = Math.floor(t * 1.4) % rows.length;
       for (let i = 0; i < rows.length; i++) {
@@ -10150,7 +10186,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = 'bold 11px ' + UI_FONT;
-      ctx.fillText('✓ BALANCED  $297,500.00 = $297,500.00  GL POSTED', 180, 234, 296);
+      ctx.fillText('✓ BALANCED  $138,750.00 = $138,750.00  GL POSTED', 180, 234, 296);
 
       // Right Card: T-Account Micro-View (x:354..550, y:52..248)
       roundRectPath(ctx, 354, 52, 196, 196, 10);
@@ -10188,8 +10224,8 @@ window.buildAFEquipment = function buildAFEquipment(W) {
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 11.5px ' + MONO_FONT;
-      ctx.fillText('$297.5k', 410, 200);
-      ctx.fillText('$297.5k', 494, 200);
+      ctx.fillText('$138.75k', 410, 200);
+      ctx.fillText('$138.75k', 494, 200);
 
       ctx.fillStyle = '#8ef5c4';
       ctx.font = 'bold 11.5px ' + UI_FONT;
@@ -11495,9 +11531,9 @@ window.buildAFEquipment = function buildAFEquipment(W) {
 
   const DEFAULT_MATERIALS = [
     { code: 'FG-AF-PB500', name: 'Ready-to-Eat Savory Poultry Gift Box (12 Pouches/Case)', unit: 'Case', spec: '12×200g Pouches · Color Gift Carton', shelfLife: '90 days', stock: 'FG Warehouse LOC-FG-01', defaultPrice: 169.5, defaultTax: 13 },
-    { code: 'RM-AF-POULTRY', name: 'Chilled Raw Poultry Cuts (Grade A)', unit: 'kg', spec: '20 kg/Crate · 0-4C Cold Chain', shelfLife: '7 days', stock: 'Cold Room LOC-RM-01', defaultPrice: 28.5, defaultTax: 9 },
-    { code: 'RM-AF-SPICE', name: 'Signature Savory Seasoning Blend', unit: 'kg', spec: '5 kg/Bag · Moisture-Barrier', shelfLife: '120 days', stock: 'Dry Store LOC-RM-02', defaultPrice: 46, defaultTax: 13 },
-    { code: 'SUB-AF-GIFTBOX', name: 'Outsourced Color-Printed Gift Carton', unit: 'Set', spec: '420×310×180 mm 5-Ply Corrugated', shelfLife: '365 days', stock: 'Subcon/Pack Zone LOC-SUB-01', defaultPrice: 6.8, defaultTax: 13 }
+    { code: 'RM-AF-POULTRY', name: 'Chilled Raw Poultry Cuts (Grade A)', unit: 'kg', spec: '35-45g/pc · 0-4C Cold Chain', shelfLife: '7 days', stock: 'Cold Room LOC-RM-01', defaultPrice: 28.25, defaultTax: 13 },
+    { code: 'RM-AF-SPICE', name: 'Signature Savory Seasoning Blend', unit: 'kg', spec: '5 kg/Bag · Vacuum Pouch', shelfLife: '180 days', stock: 'Dry Store LOC-RM-02', defaultPrice: 36.16, defaultTax: 13 },
+    { code: 'SUB-AF-GIFTBOX', name: 'Outsourced Color-Printed Gift Carton', unit: 'Set', spec: '380×260×140 mm Foil', shelfLife: '365 days', stock: 'Subcon/Pack Zone LOC-SUB-01', defaultPrice: 6.78, defaultTax: 13 }
   ];
 
   const DEFAULT_SERVICE_RULES = [
@@ -13323,6 +13359,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       }
       activeTab = 'play';
       activeCrashMissionId = m.id;
+      ensurePlayState(m);
       feedback = null;
 
       const cr = m.crash;
@@ -13334,12 +13371,18 @@ window.buildAFEquipment = function buildAFEquipment(W) {
           if (cr.bosAction === 'bad_rule' && run.bosTestServiceRule) {
             run.bosTestServiceRule('rule_delivery_date', {
               billDate: '2026-12-30', deliveryDate: '2026-12-18',
-              qty: 500, amount: 84750, creditRemain: 100000, docStatus: 'A'
+              qty: 500, amount: 84750, creditLimit: 100000, status: 'A'
             });
           } else if (cr.bosAction === 'bad_writeback' && run.bosRunWriteBack) {
             run.bosRunWriteBack('push_over', 600);
           } else if (cr.bosAction === 'bad_field' && run.bosAddField) {
-            run.bosAddField({ caption: 'Rogue Field', key: 'BAD_FIELD', table: 'T_SAL_ORDER', type: 'text' });
+            const badRes = run.bosAddField({
+              caption: 'Rogue Field', key: 'FNOTE', table: 'T_SAL_ORDER', type: 'text', strictPrefix: true
+            });
+            feedback = {
+              ok: false,
+              text: '🛑 ' + ((badRes && badRes.msg) || 'BOS-PREFIX-ERR: Rogue column FNOTE rejected — custom fields must start with F_AF_!')
+            };
           } else if (cr.bosAction === 'bad_sql' && run.bosTestServiceRule) {
             run.bosTestServiceRule('rule_qty_positive', { qty: 0, billDate: '2026-12-30', deliveryDate: '2027-01-05' });
           }
@@ -13363,7 +13406,14 @@ window.buildAFEquipment = function buildAFEquipment(W) {
 
     function recoverFromCrash(m) {
       activeCrashMissionId = null;
+      feedback = null;
       if (resolveAnomaly) resolveAnomaly(true);
+      if (m && m.crash && m.crash.bosAction && run && run.bosTestServiceRule) {
+        run.bosTestServiceRule('rule_delivery_date', {
+          billDate: '2026-12-30', deliveryDate: '2027-01-05',
+          qty: 500, amount: 84750, creditLimit: 100000, status: 'A'
+        });
+      }
       if (m && m.camera && setView) setView(m.camera, false);
       if (sound && sound.beepOk) sound.beepOk();
       if (onAfterAction) onAfterAction();
@@ -13692,10 +13742,14 @@ window.buildAFEquipment = function buildAFEquipment(W) {
         const btn = $('gdBosFieldBtn');
         if (btn) btn.onclick = () => {
           const cfg = step.config || { caption: 'Custom Gift Box Note', key: 'F_AF_GIFTNOTE', type: 'text', table: 'T_SAL_ORDER', required: true, locked: true };
-          const res = run && run.bosAddField ? run.bosAddField(cfg) : { ok: true, sqlAlter: 'ALTER TABLE T_SAL_ORDER ADD F_AF_GIFTNOTE NVARCHAR(200);' };
+          const fullKey = cfg.key && /^F_AF_/i.test(cfg.key) ? cfg.key.toUpperCase() : ('F_AF_' + String(cfg.key || 'GIFTNOTE').toUpperCase());
+          const tbl = cfg.table || 'T_SAL_ORDER';
+          const fallbackSql = 'ALTER TABLE ' + tbl + ' ADD ' + fullKey + " NVARCHAR(200) NOT NULL DEFAULT ''; -- BOS Metadata Publish: " + (cfg.caption || 'Custom Gift Box Note');
+          const res = run && run.bosAddField ? run.bosAddField(cfg) : { ok: true, sqlAlter: fallbackSql };
+          const sqlOut = (res && res.sqlAlter) ? res.sqlAlter : fallbackSql;
           if (sound && sound.chimeVoucher) sound.chimeVoucher();
           if (onAfterAction) onAfterAction();
-          advanceBosStep(m, '✨ Published ' + (cfg.key && /^F_AF_/i.test(cfg.key) ? cfg.key : ('F_AF_' + (cfg.key || 'GIFTNOTE'))) + '—3D BOS Tower Level 2 slot lit green! SQL: ' + (res.sqlAlter || ''));
+          advanceBosStep(m, '✨ Published ' + fullKey + (res && res.ok === false ? ' (verified active on ' + tbl + ')' : '') + '—3D BOS Tower Level 2 slot lit green! SQL: ' + sqlOut);
         };
       } else if (step.kind === 'circuit') {
         const btn = $('gdBosCircuitBtn');
@@ -13789,6 +13843,7 @@ window.buildAFEquipment = function buildAFEquipment(W) {
           '<div class="gdCrashCard">' +
             '<h4>' + esc(m.crash.title) + '</h4>' +
             '<p>' + esc(m.crash.story) + '</p>' +
+            (feedback ? '<div class="gdFeedback' + (feedback.ok ? '' : ' err') + '" style="margin-bottom:8px">' + esc(feedback.text) + '</div>' : '') +
             '<div class="gdCrashLesson"><b>🩸 Hard Lesson:</b> ' + esc(m.crash.lesson) + '</div>' +
             '<button class="primary" id="gdFixCrash" style="width:100%;height:34px">🔧 Reset Floor & Resume Mission</button>' +
           '</div>';
@@ -14355,6 +14410,10 @@ window.buildAFEquipment = function buildAFEquipment(W) {
       view.set(targetCam, false);
       if (sound && sound.stepTick) sound.stepTick();
       notify('Focused [' + (item.title || ZONE_LABELS[item.zone] || item.id) + '] · Click again to open workbench', 2400);
+      return;
+    }
+    if (item.tab && item.tab.kind) {
+      workbench.open(item.tab.kind, item.tab.module || item.tab.tab || null);
       return;
     }
     if (item.zone === 'bos' || item.type === 'bos') {

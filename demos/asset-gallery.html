@@ -473,8 +473,8 @@
     </div>
 
     <div class="specs-strip">
-      <div class="spec-pill"><strong>53 Models</strong><span>15 Food · 26 Molding/Robotics · 12 Infra</span></div>
-      <div class="spec-pill"><strong>47.9 MB Total</strong><span>All 53 LOD1 GLBs Meshopt + WebP</span></div>
+      <div class="spec-pill"><strong id="spec-total-models">53 Models</strong><span id="spec-group-breakdown">15 Food · 26 Molding/Robotics · 12 Infra</span></div>
+      <div class="spec-pill"><strong id="spec-total-mb">— MB Total</strong><span id="spec-lod-sub">All 53 LOD1 GLBs Meshopt + WebP</span></div>
       <div class="spec-pill"><strong>$49 Launch Pack</strong><span>All 53 GLBs ($99 with Blender .blend)</span></div>
       <div class="spec-pill"><strong>OPC UA Ready</strong><span>EUROMAP 77 &amp; 6-state machine schema</span></div>
     </div>
@@ -488,15 +488,15 @@
       <div class="live-bar-actions">
         <button type="button" class="sample-launch-btn hero-sample" data-inspect-id="SWT-TOY-IMM-160T-v1">
           <strong>◆ 160T Injection Press</strong>
-          <span>39.0k tris · 3 anim clips · 1,885 KB</span>
+          <span data-sample-meta="SWT-TOY-IMM-160T-v1">Loading live specs...</span>
         </button>
         <button type="button" class="sample-launch-btn" data-inspect-id="SWT-GEN-AGV-LATENT-v1">
           <strong>◆ Lifting AGV / AMR</strong>
-          <span>4.8k tris · lift cycle · 365 KB</span>
+          <span data-sample-meta="SWT-GEN-AGV-LATENT-v1">Loading live specs...</span>
         </button>
         <button type="button" class="sample-launch-btn" data-inspect-id="SWT-FOOD-PKG-MULTI-v1">
           <strong>◆ 14-Head Pouch Packer</strong>
-          <span>6.1k tris · rotary cycle · 378 KB</span>
+          <span data-sample-meta="SWT-FOOD-PKG-MULTI-v1">Loading live specs...</span>
         </button>
       </div>
     </section>
@@ -647,7 +647,7 @@
               <span class="sec-badge" id="node-total-badge">0 nodes</span>
             </div>
             <div class="node-group">
-              <div class="node-group-label"><span>ANIM_* Kinematic Channels</span><span id="cnt-anim">0</span></div>
+              <div class="node-group-label"><span>ANIM_* &amp; Animated Channels</span><span id="cnt-anim">0</span></div>
               <div class="node-chips" id="list-anim"></div>
             </div>
             <div class="node-group">
@@ -738,7 +738,7 @@
             <div class="body">
               <div class="meta-row">
                 <span class="asset-id">${a.assetId}</span>
-                <span>${a.lod1GlbKB} KB GLB</span>
+                <span>${a.lod1GlbKB.toLocaleString()} KB GLB</span>
               </div>
               <h3>${a.name}</h3>
               <div class="metrics">
@@ -1409,7 +1409,7 @@
         controls.update();
       }
 
-      function inspectGraph(root) {
+      function inspectGraph(root, animClips = []) {
         const anims = new Set();
         const binds = new Set();
         const sockets = new Set();
@@ -1437,6 +1437,15 @@
             }
           }
         });
+
+        for (const clip of (animClips || [])) {
+          for (const track of (clip.tracks || [])) {
+            const targetName = String(track.name || '').split('.')[0];
+            if (!targetName) continue;
+            const canonical = targetName.replace(/_\d+$/, '');
+            if (!anims.has(canonical)) anims.add(targetName);
+          }
+        }
 
         const box = new THREE.Box3().setFromObject(root);
         const size = new THREE.Vector3();
@@ -1622,8 +1631,8 @@
             setPlaying(false);
           }
 
-          // Inspect live scene graph
-          const stats = inspectGraph(root);
+          // Inspect live scene graph (including all animated clip target nodes)
+          const stats = inspectGraph(root, clips);
           lastStats = { ...stats, fileBytes: currentFileBytes, clipNames: clips.map(c => c.name) };
 
           document.getElementById('stat-tris').textContent = stats.triangleCount.toLocaleString();
@@ -1758,9 +1767,67 @@
       if (e.key === 'Escape' && modal.classList.contains('open')) Inspector.close();
     });
 
+    const SAMPLE_ANIM_HINTS = {
+      'SWT-GEN-AGV-LATENT-v1': 'lift cycle',
+      'SWT-FOOD-PKG-MULTI-v1': 'rotary cycle'
+    };
+
+    function hydrateCatalogStats(data) {
+      const summary = data.summary || {};
+      const assets = data.assets || [];
+
+      const totalModelsEl = document.getElementById('spec-total-models');
+      if (totalModelsEl && summary.totalAssets) {
+        totalModelsEl.textContent = `${summary.totalAssets} Models`;
+      }
+      const groupBreakEl = document.getElementById('spec-group-breakdown');
+      if (groupBreakEl && summary.totalAssets) {
+        groupBreakEl.textContent = `${summary.foodProcessing} Food · ${summary.injectionMoldingAndRobotics} Molding/Robotics · ${summary.factoryInfrastructure} Infra`;
+      }
+      const totalMbEl = document.getElementById('spec-total-mb');
+      if (totalMbEl && typeof summary.totalLod1SizeMB === 'number') {
+        totalMbEl.textContent = `${summary.totalLod1SizeMB.toFixed(2)} MB Total`;
+      }
+      const lodSubEl = document.getElementById('spec-lod-sub');
+      if (lodSubEl && summary.totalAssets) {
+        lodSubEl.textContent = `All ${summary.totalAssets} LOD1 GLBs Meshopt + WebP`;
+      }
+
+      // Sync filter chip counts dynamically from catalog-en.json
+      const chipMap = {
+        ALL: `All Assets (${summary.totalAssets || assets.length})`,
+        LIVE3D: `Live 3D Samples (${LIVE_SAMPLE_IDS.size})`,
+        'Food Processing': `Food Processing (${summary.foodProcessing || 0})`,
+        'Injection Molding & Robotics': `Injection Molding & Robotics (${summary.injectionMoldingAndRobotics || 0})`,
+        'Factory Infrastructure': `Factory Infrastructure L0 (${summary.factoryInfrastructure || 0})`
+      };
+      document.querySelectorAll('#filters .chip[data-group]').forEach(chip => {
+        const label = chipMap[chip.dataset.group];
+        if (label) chip.textContent = label;
+      });
+
+      // Sync quick-launch sample badges (tris · anim · exact KB) directly from catalog-en.json
+      document.querySelectorAll('[data-sample-meta]').forEach(el => {
+        const id = el.dataset.sampleMeta;
+        const a = assets.find(x => x.assetId === id);
+        if (!a) return;
+        const trisLabel = `${(a.lod1Triangles / 1000).toFixed(1)}k tris`;
+        const clipNames = Object.keys(a.animations || {});
+        const animLabel = clipNames.length > 1
+          ? `${clipNames.length} anim clips`
+          : (clipNames.length === 1 ? (SAMPLE_ANIM_HINTS[id] || `${clipNames[0]} clip`) : 'static');
+        const kbLabel = `${a.lod1GlbKB.toLocaleString()} KB`;
+        el.textContent = `${trisLabel} · ${animLabel} · ${kbLabel}`;
+      });
+    }
+
     fetch('../data/catalog-en.json')
       .then(r => r.json())
-      .then(data => { allAssets = data.assets; render(); })
+      .then(data => {
+        allAssets = data.assets || [];
+        hydrateCatalogStats(data);
+        render();
+      })
       .catch(() => { grid.innerHTML = '<p style="color:#d63b24;">Failed to load catalog-en.json</p>'; });
   </script>
 </body>

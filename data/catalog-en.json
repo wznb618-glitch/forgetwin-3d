@@ -24,8 +24,9 @@
     "foodProcessing": 15,
     "injectionMoldingAndRobotics": 26,
     "factoryInfrastructure": 12,
-    "totalLod1SizeMB": 47.68,
-    "avgUvCoveragePct": 85.6
+    "totalLod1SizeMB": 43.32,
+    "totalLod2SizeMB": 31.1,
+    "avgUvCoveragePct": 83.2
   },
   "assets": [
     {
@@ -40,8 +41,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 5.2,
-        "width": 1.55,
+        "length": 5.19,
+        "width": 1.44,
         "height": 2.35,
         "unit": "m"
       },
@@ -64,8 +65,8 @@
       },
       "lod1Triangles": 25574,
       "lod2Triangles": 16000,
-      "lod1GlbKB": 849,
-      "lod2GlbKB": 651,
+      "lod1GlbKB": 859,
+      "lod2GlbKB": 662,
       "uvCoveragePct": 97.6,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -75,7 +76,11 @@
       ],
       "nodes": {
         "animated": [
-          "ANIM_paddle_rotor"
+          "ANIM_paddle_rotor",
+          "ANIM_paddle_rotor_0",
+          "ANIM_paddle_rotor_1",
+          "ANIM_paddle_rotor_2",
+          "ANIM_paddle_rotor_3"
         ],
         "bindable": [
           "BIND_status_lamp_green",
@@ -93,7 +98,13 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_paddle_rotor_0",
+            "ANIM_paddle_rotor_1",
+            "ANIM_paddle_rotor_2",
+            "ANIM_paddle_rotor_3"
+          ]
         }
       },
       "mesResourceType": "PASTEURIZER_BOIL_LINE",
@@ -112,9 +123,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 4,
-        "width": 1.15,
-        "height": 1.55,
+        "length": 3.87,
+        "width": 1.06,
+        "height": 1.52,
         "unit": "m"
       },
       "boundsMeters": {
@@ -136,8 +147,8 @@
       },
       "lod1Triangles": 7688,
       "lod2Triangles": 6324,
-      "lod1GlbKB": 343,
-      "lod2GlbKB": 281,
+      "lod1GlbKB": 346,
+      "lod2GlbKB": 285,
       "uvCoveragePct": 94,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -164,7 +175,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_belt_drive"
+          ]
         }
       },
       "mesResourceType": "AIR_KNIFE_DRYER",
@@ -183,8 +197,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 6.8,
-        "width": 1.4,
+        "length": 6.67,
+        "width": 1.36,
         "height": 2.6,
         "unit": "m"
       },
@@ -207,8 +221,8 @@
       },
       "lod1Triangles": 4202,
       "lod2Triangles": 3170,
-      "lod1GlbKB": 370,
-      "lod2GlbKB": 305,
+      "lod1GlbKB": 373,
+      "lod2GlbKB": 311,
       "uvCoveragePct": 94.2,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -237,7 +251,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_cooker_shaft"
+          ]
         }
       },
       "mesResourceType": "FISHMEAL_COOKER",
@@ -256,33 +273,33 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 9,
-        "width": 1.85,
-        "height": 2.65,
+        "length": 8.87,
+        "width": 1.88,
+        "height": 2.71,
         "unit": "m"
       },
       "boundsMeters": {
         "min": [
-          -4.57,
+          -4.41,
           0,
-          -0.9395
+          -0.958
         ],
         "max": [
-          4.57,
-          2.5973,
-          0.9
+          4.46,
+          2.715,
+          0.922
         ],
         "size": [
-          9.14,
-          2.5973,
-          1.8395
+          8.87,
+          2.715,
+          1.88
         ]
       },
-      "lod1Triangles": 2752,
-      "lod2Triangles": 2304,
-      "lod1GlbKB": 291,
-      "lod2GlbKB": 236,
-      "uvCoveragePct": 97.6,
+      "lod1Triangles": 9312,
+      "lod2Triangles": 4530,
+      "lod1GlbKB": 410,
+      "lod2GlbKB": 271,
+      "uvCoveragePct": 53,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
@@ -310,7 +327,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_cooler_shaft"
+          ]
         }
       },
       "mesResourceType": "FISHMEAL_COOLER",
@@ -329,9 +349,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 9.1,
-        "width": 2.35,
-        "height": 3.15,
+        "length": 9.11,
+        "width": 2.4,
+        "height": 3.2,
         "unit": "m"
       },
       "boundsMeters": {
@@ -353,8 +373,8 @@
       },
       "lod1Triangles": 22658,
       "lod2Triangles": 17240,
-      "lod1GlbKB": 813,
-      "lod2GlbKB": 684,
+      "lod1GlbKB": 819,
+      "lod2GlbKB": 689,
       "uvCoveragePct": 99,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -383,7 +403,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_dryer_shaft"
+          ]
         }
       },
       "mesResourceType": "FISHMEAL_DISC_DRYER",
@@ -402,36 +425,37 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 7,
-        "width": 1.55,
-        "height": 2.3,
+        "length": 7.04,
+        "width": 1.6,
+        "height": 2.31,
         "unit": "m"
       },
       "boundsMeters": {
         "min": [
-          -3.6137,
+          -3.5407,
           0,
-          -0.6325
+          -0.8
         ],
         "max": [
-          3.38,
-          2.2977,
-          0.79
+          3.5,
+          2.306,
+          0.801
         ],
         "size": [
-          6.9937,
-          2.2977,
-          1.4225
+          7.0407,
+          2.306,
+          1.601
         ]
       },
-      "lod1Triangles": 1688,
-      "lod2Triangles": 588,
-      "lod1GlbKB": 238,
-      "lod2GlbKB": 174,
-      "uvCoveragePct": 97.4,
+      "lod1Triangles": 9612,
+      "lod2Triangles": 4760,
+      "lod1GlbKB": 420,
+      "lod2GlbKB": 298,
+      "uvCoveragePct": 66.4,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
+        "paint_body",
         "paint_accent",
         "paint_guard"
       ],
@@ -454,7 +478,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_screen_shaft"
+          ]
         }
       },
       "mesResourceType": "FISHMEAL_SCREENER",
@@ -473,36 +500,37 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 7.2,
-        "width": 3.8,
-        "height": 3.1,
+        "length": 7.26,
+        "width": 3.83,
+        "height": 3.08,
         "unit": "m"
       },
       "boundsMeters": {
         "min": [
-          -3.59,
+          -3.725,
           0,
-          -1.89
+          -1.95
         ],
         "max": [
-          3.51,
-          3.12,
-          1.892
+          3.54,
+          3.08,
+          1.88
         ],
         "size": [
-          7.1,
-          3.12,
-          3.782
+          7.265,
+          3.08,
+          3.83
         ]
       },
-      "lod1Triangles": 2936,
-      "lod2Triangles": 2460,
-      "lod1GlbKB": 353,
-      "lod2GlbKB": 282,
-      "uvCoveragePct": 81.6,
+      "lod1Triangles": 9936,
+      "lod2Triangles": 6040,
+      "lod1GlbKB": 524,
+      "lod2GlbKB": 387,
+      "uvCoveragePct": 64.5,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
+        "paint_body",
         "paint_accent",
         "paint_guard"
       ],
@@ -527,7 +555,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_belt_drive"
+          ]
         }
       },
       "mesResourceType": "SPIRAL_FREEZER",
@@ -546,36 +577,37 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 8,
-        "width": 2.2,
-        "height": 2.35,
+        "length": 8.04,
+        "width": 2.1,
+        "height": 2.32,
         "unit": "m"
       },
       "boundsMeters": {
         "min": [
-          -4.07,
+          -4.02,
           0,
-          -1.03
+          -1.0255
         ],
         "max": [
-          4.07,
-          2.35,
-          1.0675
+          4.02,
+          2.32,
+          1.078
         ],
         "size": [
-          8.14,
-          2.35,
-          2.0975
+          8.04,
+          2.32,
+          2.1035
         ]
       },
-      "lod1Triangles": 2368,
-      "lod2Triangles": 1570,
-      "lod1GlbKB": 267,
-      "lod2GlbKB": 214,
-      "uvCoveragePct": 98.3,
+      "lod1Triangles": 10892,
+      "lod2Triangles": 6892,
+      "lod1GlbKB": 511,
+      "lod2GlbKB": 370,
+      "uvCoveragePct": 63.9,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
+        "paint_body",
         "paint_accent",
         "paint_guard"
       ],
@@ -599,7 +631,10 @@
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_freezer_door"
+          ]
         }
       },
       "mesResourceType": "TUNNEL_PLATE_FREEZER",
@@ -618,9 +653,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.6,
-        "width": 1.1,
-        "height": 1.85,
+        "length": 2.56,
+        "width": 1.05,
+        "height": 1.9,
         "unit": "m"
       },
       "boundsMeters": {
@@ -642,8 +677,8 @@
       },
       "lod1Triangles": 3556,
       "lod2Triangles": 2786,
-      "lod1GlbKB": 294,
-      "lod2GlbKB": 237,
+      "lod1GlbKB": 297,
+      "lod2GlbKB": 239,
       "uvCoveragePct": 96.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -669,7 +704,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_former_plunger"
+          ]
         }
       },
       "mesResourceType": "MEATBALL_FORMER_LINE",
@@ -688,9 +726,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.3,
-        "width": 1.8,
-        "height": 3.05,
+        "length": 2.25,
+        "width": 1.81,
+        "height": 3.2,
         "unit": "m"
       },
       "boundsMeters": {
@@ -712,12 +750,13 @@
       },
       "lod1Triangles": 6136,
       "lod2Triangles": 4768,
-      "lod1GlbKB": 376,
-      "lod2GlbKB": 305,
+      "lod1GlbKB": 383,
+      "lod2GlbKB": 308,
       "uvCoveragePct": 97.5,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
+        "paint_body",
         "paint_accent",
         "paint_guard"
       ],
@@ -744,7 +783,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_pouch_carousel",
+            "ANIM_weigher_heads"
+          ]
         }
       },
       "mesResourceType": "MULTIHEAD_POUCH_PACKER",
@@ -764,8 +807,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 3.2,
-        "width": 1.25,
-        "height": 1.6,
+        "width": 1.24,
+        "height": 1.61,
         "unit": "m"
       },
       "boundsMeters": {
@@ -787,8 +830,8 @@
       },
       "lod1Triangles": 4512,
       "lod2Triangles": 3376,
-      "lod1GlbKB": 416,
-      "lod2GlbKB": 335,
+      "lod1GlbKB": 421,
+      "lod2GlbKB": 337,
       "uvCoveragePct": 95.1,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -822,7 +865,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_film_roll",
+            "ANIM_seal_jaw"
+          ]
         }
       },
       "mesResourceType": "PILLOW_WRAPPER",
@@ -841,8 +888,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.8,
-        "width": 1.55,
+        "length": 2.76,
+        "width": 1.51,
         "height": 1.75,
         "unit": "m"
       },
@@ -865,8 +912,8 @@
       },
       "lod1Triangles": 7080,
       "lod2Triangles": 5908,
-      "lod1GlbKB": 430,
-      "lod2GlbKB": 350,
+      "lod1GlbKB": 437,
+      "lod2GlbKB": 355,
       "uvCoveragePct": 99.2,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -895,7 +942,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_fill_turret",
+            "ANIM_vac_turret"
+          ]
         }
       },
       "mesResourceType": "VACUUM_POUCH_PACKER",
@@ -914,9 +965,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 1.55,
-        "width": 0.85,
-        "height": 1.05,
+        "length": 1.54,
+        "width": 0.81,
+        "height": 1.08,
         "unit": "m"
       },
       "boundsMeters": {
@@ -938,8 +989,8 @@
       },
       "lod1Triangles": 1852,
       "lod2Triangles": 1504,
-      "lod1GlbKB": 286,
-      "lod2GlbKB": 230,
+      "lod1GlbKB": 290,
+      "lod2GlbKB": 233,
       "uvCoveragePct": 95.1,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -967,7 +1018,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_belt_roller"
+          ]
         }
       },
       "mesResourceType": "METAL_DETECTOR",
@@ -986,9 +1040,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 3.6,
+        "length": 3.57,
         "width": 0.9,
-        "height": 2.2,
+        "height": 2.16,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1010,8 +1064,8 @@
       },
       "lod1Triangles": 3540,
       "lod2Triangles": 2878,
-      "lod1GlbKB": 333,
-      "lod2GlbKB": 244,
+      "lod1GlbKB": 338,
+      "lod2GlbKB": 247,
       "uvCoveragePct": 79,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -1052,9 +1106,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 3.4,
-        "width": 1.15,
-        "height": 1.48,
+        "length": 3.38,
+        "width": 1.07,
+        "height": 1.45,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1076,8 +1130,8 @@
       },
       "lod1Triangles": 2880,
       "lod2Triangles": 2400,
-      "lod1GlbKB": 319,
-      "lod2GlbKB": 261,
+      "lod1GlbKB": 322,
+      "lod2GlbKB": 264,
       "uvCoveragePct": 96.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -1106,7 +1160,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_mesh_drive"
+          ]
         }
       },
       "mesResourceType": "BUBBLE_WASHER",
@@ -1179,7 +1236,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_agv_lift"
+          ]
         }
       },
       "mesResourceType": "AGV",
@@ -1223,7 +1283,7 @@
       "lod1Triangles": 1056,
       "lod2Triangles": 592,
       "lod1GlbKB": 230,
-      "lod2GlbKB": 152,
+      "lod2GlbKB": 151,
       "uvCoveragePct": 82.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -1262,9 +1322,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 48,
-        "width": 30,
-        "height": 8,
+        "length": 48.1,
+        "width": 30.12,
+        "height": 8.38,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1326,7 +1386,7 @@
       "dimensionsMeters": {
         "length": 48,
         "width": 30,
-        "height": 0.05,
+        "height": 0.046,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1383,7 +1443,7 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.2,
+        "length": 2.21,
         "width": 1.1,
         "height": 2.1,
         "unit": "m"
@@ -1435,7 +1495,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_fork_lift"
+          ]
         }
       },
       "mesResourceType": "FORKLIFT",
@@ -1454,9 +1517,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 1.25,
-        "width": 1.05,
-        "height": 0.98,
+        "length": 1.22,
+        "width": 1.02,
+        "height": 0.97,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1515,8 +1578,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2,
-        "width": 0.6,
+        "length": 2.03,
+        "width": 0.63,
         "height": 2,
         "unit": "m"
       },
@@ -1577,8 +1640,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.7,
-        "width": 1,
+        "length": 2.76,
+        "width": 1.06,
         "height": 3.6,
         "unit": "m"
       },
@@ -1644,7 +1707,7 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 2.2,
-        "width": 0.6,
+        "width": 0.4,
         "height": 1.4,
         "unit": "m"
       },
@@ -1702,8 +1765,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 3.2,
-        "width": 0.5,
+        "length": 3.16,
+        "width": 0.48,
         "height": 2.2,
         "unit": "m"
       },
@@ -1726,8 +1789,8 @@
       },
       "lod1Triangles": 1120,
       "lod2Triangles": 314,
-      "lod1GlbKB": 326,
-      "lod2GlbKB": 194,
+      "lod1GlbKB": 323,
+      "lod2GlbKB": 191,
       "uvCoveragePct": 100,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -1764,8 +1827,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 0.6,
-        "width": 0.4,
+        "length": 0.61,
+        "width": 0.41,
         "height": 0.28,
         "unit": "m"
       },
@@ -1828,8 +1891,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 0.55,
-        "width": 0.35,
+        "length": 0.5,
+        "width": 0.47,
         "height": 1.7,
         "unit": "m"
       },
@@ -1852,8 +1915,8 @@
       },
       "lod1Triangles": 6844,
       "lod2Triangles": 2159,
-      "lod1GlbKB": 486,
-      "lod2GlbKB": 317,
+      "lod1GlbKB": 490,
+      "lod2GlbKB": 323,
       "uvCoveragePct": 73.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -1880,7 +1943,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_worker_arm_r",
+            "ANIM_worker_head"
+          ]
         }
       },
       "mesResourceType": "OPERATOR",
@@ -1901,7 +1968,7 @@
       "dimensionsMeters": {
         "length": 0.8,
         "width": 0.5,
-        "height": 0.12,
+        "height": 0.113,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1961,8 +2028,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 4.99,
-        "width": 1.915,
-        "height": 3.0185,
+        "width": 1.92,
+        "height": 3.02,
         "unit": "m"
       },
       "boundsMeters": {
@@ -1984,8 +2051,8 @@
       },
       "lod1Triangles": 71470,
       "lod2Triangles": 25883,
-      "lod1GlbKB": 2805,
-      "lod2GlbKB": 1711,
+      "lod1GlbKB": 2819,
+      "lod2GlbKB": 1732,
       "uvCoveragePct": 84.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2008,7 +2075,9 @@
           "ANIM_robot_z",
           "ANIM_safety_door",
           "ANIM_tail_roller",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "IMM__toggle_arm_grp_lower",
+          "IMM__toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2048,22 +2117,50 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 14
+          "channels": 14,
+          "targetNodes": [
+            "ANIM_drive_roller",
+            "ANIM_ejector",
+            "ANIM_gripper",
+            "ANIM_injection_carriage",
+            "ANIM_mold_ejector",
+            "ANIM_mold_moving",
+            "ANIM_moving_platen",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z",
+            "ANIM_tail_roller",
+            "ANIM_toggle",
+            "IMM__toggle_arm_grp_lower",
+            "IMM__toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         },
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "INJECTION_CELL",
@@ -2083,8 +2180,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 5.99,
-        "width": 2.125,
-        "height": 3.4481,
+        "width": 2.13,
+        "height": 3.45,
         "unit": "m"
       },
       "boundsMeters": {
@@ -2106,8 +2203,8 @@
       },
       "lod1Triangles": 71586,
       "lod2Triangles": 25917,
-      "lod1GlbKB": 2806,
-      "lod2GlbKB": 1710,
+      "lod1GlbKB": 2820,
+      "lod2GlbKB": 1730,
       "uvCoveragePct": 84.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2130,7 +2227,9 @@
           "ANIM_robot_z",
           "ANIM_safety_door",
           "ANIM_tail_roller",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "IMM__toggle_arm_grp_lower",
+          "IMM__toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2170,22 +2269,50 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 14
+          "channels": 14,
+          "targetNodes": [
+            "ANIM_drive_roller",
+            "ANIM_ejector",
+            "ANIM_gripper",
+            "ANIM_injection_carriage",
+            "ANIM_mold_ejector",
+            "ANIM_mold_moving",
+            "ANIM_moving_platen",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z",
+            "ANIM_tail_roller",
+            "ANIM_toggle",
+            "IMM__toggle_arm_grp_lower",
+            "IMM__toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         },
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "INJECTION_CELL",
@@ -2205,8 +2332,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 7.01,
-        "width": 2.4817,
-        "height": 3.8906,
+        "width": 2.48,
+        "height": 3.89,
         "unit": "m"
       },
       "boundsMeters": {
@@ -2228,8 +2355,8 @@
       },
       "lod1Triangles": 71458,
       "lod2Triangles": 25879,
-      "lod1GlbKB": 2803,
-      "lod2GlbKB": 1709,
+      "lod1GlbKB": 2817,
+      "lod2GlbKB": 1729,
       "uvCoveragePct": 84.4,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2252,7 +2379,9 @@
           "ANIM_robot_z",
           "ANIM_safety_door",
           "ANIM_tail_roller",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "IMM__toggle_arm_grp_lower",
+          "IMM__toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2292,22 +2421,50 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 14
+          "channels": 14,
+          "targetNodes": [
+            "ANIM_drive_roller",
+            "ANIM_ejector",
+            "ANIM_gripper",
+            "ANIM_injection_carriage",
+            "ANIM_mold_ejector",
+            "ANIM_mold_moving",
+            "ANIM_moving_platen",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z",
+            "ANIM_tail_roller",
+            "ANIM_toggle",
+            "IMM__toggle_arm_grp_lower",
+            "IMM__toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         },
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "INJECTION_CELL",
@@ -2326,8 +2483,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 2.2,
-        "width": 1,
+        "length": 2.19,
+        "width": 0.96,
         "height": 2.1,
         "unit": "m"
       },
@@ -2444,7 +2601,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_drive_roller",
+            "ANIM_tail_roller"
+          ]
         }
       },
       "mesResourceType": "OUTFEED_CONVEYOR",
@@ -2464,7 +2625,7 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 7.5,
-        "width": 1.6,
+        "width": 1.68,
         "height": 1.5,
         "unit": "m"
       },
@@ -2516,7 +2677,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_crane_hook",
+            "ANIM_crane_trolley"
+          ]
         }
       },
       "mesResourceType": "OVERHEAD_CRANE",
@@ -2536,8 +2701,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 1.26,
-        "width": 0.88,
-        "height": 2.08,
+        "width": 0.84,
+        "height": 2.07,
         "unit": "m"
       },
       "boundsMeters": {
@@ -2599,9 +2764,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 48,
-        "width": 30,
-        "height": 8,
+        "length": 48.1,
+        "width": 30.12,
+        "height": 8.38,
         "unit": "m"
       },
       "boundsMeters": {
@@ -2621,11 +2786,11 @@
           30.12
         ]
       },
-      "lod1Triangles": 1110088,
-      "lod2Triangles": 857820,
-      "lod1GlbKB": 14652,
-      "lod2GlbKB": 11613,
-      "uvCoveragePct": 78.4,
+      "lod1Triangles": 1108696,
+      "lod2Triangles": 856428,
+      "lod1GlbKB": 9387,
+      "lod2GlbKB": 8009,
+      "uvCoveragePct": 79.3,
       "meshoptCompressed": true,
       "webpTextures": true,
       "paintSlots": [
@@ -2656,9 +2821,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 0.6,
-        "width": 0.48,
-        "height": 1.28,
+        "length": 0.65,
+        "width": 0.49,
+        "height": 1.27,
         "unit": "m"
       },
       "boundsMeters": {
@@ -2708,7 +2873,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_grn_rotor"
+          ]
         }
       },
       "mesResourceType": "GRANULATOR",
@@ -2751,8 +2919,8 @@
       },
       "lod1Triangles": 39128,
       "lod2Triangles": 12045,
-      "lod1GlbKB": 1861,
-      "lod2GlbKB": 1032,
+      "lod1GlbKB": 1854,
+      "lod2GlbKB": 1039,
       "uvCoveragePct": 94.7,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2767,7 +2935,9 @@
           "ANIM_injection_carriage",
           "ANIM_moving_platen",
           "ANIM_safety_door",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "toggle_arm_grp_lower",
+          "toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2790,17 +2960,31 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 6
+          "channels": 6,
+          "targetNodes": [
+            "ANIM_ejector",
+            "ANIM_injection_carriage",
+            "ANIM_moving_platen",
+            "ANIM_toggle",
+            "toggle_arm_grp_lower",
+            "toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         }
       },
       "mesResourceType": "INJECTION_MACHINE",
@@ -2843,8 +3027,8 @@
       },
       "lod1Triangles": 39004,
       "lod2Triangles": 25710,
-      "lod1GlbKB": 1882,
-      "lod2GlbKB": 1428,
+      "lod1GlbKB": 1872,
+      "lod2GlbKB": 1429,
       "uvCoveragePct": 92.8,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2859,7 +3043,9 @@
           "ANIM_injection_carriage",
           "ANIM_moving_platen",
           "ANIM_safety_door",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "toggle_arm_grp_lower",
+          "toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2882,17 +3068,31 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 6
+          "channels": 6,
+          "targetNodes": [
+            "ANIM_ejector",
+            "ANIM_injection_carriage",
+            "ANIM_moving_platen",
+            "ANIM_toggle",
+            "toggle_arm_grp_lower",
+            "toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         }
       },
       "mesResourceType": "INJECTION_MACHINE",
@@ -2935,8 +3135,8 @@
       },
       "lod1Triangles": 39584,
       "lod2Triangles": 12541,
-      "lod1GlbKB": 1884,
-      "lod2GlbKB": 1053,
+      "lod1GlbKB": 1877,
+      "lod2GlbKB": 1060,
       "uvCoveragePct": 95.2,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -2951,7 +3151,9 @@
           "ANIM_injection_carriage",
           "ANIM_moving_platen",
           "ANIM_safety_door",
-          "ANIM_toggle"
+          "ANIM_toggle",
+          "toggle_arm_grp_lower",
+          "toggle_arm_grp_upper"
         ],
         "bindable": [
           "BIND_hmi_screen",
@@ -2974,17 +3176,31 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 6
+          "channels": 6,
+          "targetNodes": [
+            "ANIM_ejector",
+            "ANIM_injection_carriage",
+            "ANIM_moving_platen",
+            "ANIM_toggle",
+            "toggle_arm_grp_lower",
+            "toggle_arm_grp_upper"
+          ]
         },
         "purge": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_injection_carriage"
+          ]
         },
         "door_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_safety_door"
+          ]
         }
       },
       "mesResourceType": "INJECTION_MACHINE",
@@ -3056,12 +3272,19 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_mold_ejector",
+            "ANIM_mold_moving"
+          ]
         },
         "mold_open": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_mold_moving"
+          ]
         }
       },
       "mesResourceType": "INJECTION_MOLD",
@@ -3081,7 +3304,7 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 2.6,
-        "width": 1.2,
+        "width": 1.05,
         "height": 2.1,
         "unit": "m"
       },
@@ -3130,7 +3353,10 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 1
+          "channels": 1,
+          "targetNodes": [
+            "ANIM_mold_drawer"
+          ]
         }
       },
       "mesResourceType": "MOLD_RACK",
@@ -3149,8 +3375,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 0.72,
-        "width": 0.28,
+        "length": 0.73,
+        "width": 0.3,
         "height": 0.57,
         "unit": "m"
       },
@@ -3214,8 +3440,8 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 1.5,
-        "width": 1.2,
+        "length": 1.48,
+        "width": 1.17,
         "height": 2.2,
         "unit": "m"
       },
@@ -3270,7 +3496,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_bowl_vib",
+            "ANIM_seal_jaw"
+          ]
         }
       },
       "mesResourceType": "COUNTING_BAGGER",
@@ -3291,7 +3521,7 @@
       "dimensionsMeters": {
         "length": 2.4,
         "width": 0.9,
-        "height": 1.35,
+        "height": 1.36,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3343,7 +3573,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_carton_flow",
+            "ANIM_seal_head"
+          ]
         }
       },
       "mesResourceType": "CARTON_SEALER",
@@ -3363,8 +3597,8 @@
       "brandNeutral": true,
       "dimensionsMeters": {
         "length": 1.8,
-        "width": 0.9,
-        "height": 1.55,
+        "width": 0.88,
+        "height": 1.83,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3416,7 +3650,11 @@
         "cycle": {
           "duration": 1,
           "normalized": true,
-          "channels": 2
+          "channels": 2,
+          "targetNodes": [
+            "ANIM_qc_force_head",
+            "ANIM_qc_probe"
+          ]
         }
       },
       "mesResourceType": "QC_STATION",
@@ -3459,8 +3697,8 @@
       },
       "lod1Triangles": 14158,
       "lod2Triangles": 3809,
-      "lod1GlbKB": 740,
-      "lod2GlbKB": 420,
+      "lod1GlbKB": 743,
+      "lod2GlbKB": 424,
       "uvCoveragePct": 100,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -3491,7 +3729,13 @@
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "TAKEOUT_ROBOT",
@@ -3534,8 +3778,8 @@
       },
       "lod1Triangles": 14158,
       "lod2Triangles": 3809,
-      "lod1GlbKB": 740,
-      "lod2GlbKB": 420,
+      "lod1GlbKB": 742,
+      "lod2GlbKB": 424,
       "uvCoveragePct": 100,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -3566,7 +3810,13 @@
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "TAKEOUT_ROBOT",
@@ -3585,9 +3835,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 0.85,
+        "length": 0.86,
         "width": 2.05,
-        "height": 2.05,
+        "height": 2.06,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3609,8 +3859,8 @@
       },
       "lod1Triangles": 14158,
       "lod2Triangles": 3809,
-      "lod1GlbKB": 741,
-      "lod2GlbKB": 420,
+      "lod1GlbKB": 743,
+      "lod2GlbKB": 424,
       "uvCoveragePct": 100,
       "meshoptCompressed": true,
       "webpTextures": true,
@@ -3641,7 +3891,13 @@
         "pick_place": {
           "duration": 1,
           "normalized": true,
-          "channels": 4
+          "channels": 4,
+          "targetNodes": [
+            "ANIM_gripper",
+            "ANIM_robot_x",
+            "ANIM_robot_y",
+            "ANIM_robot_z"
+          ]
         }
       },
       "mesResourceType": "TAKEOUT_ROBOT",
@@ -3660,9 +3916,9 @@
       "calibrationStatus": "public-reference",
       "brandNeutral": true,
       "dimensionsMeters": {
-        "length": 6.5,
+        "length": 6.57,
         "width": 22,
-        "height": 3.65,
+        "height": 3.63,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3734,7 +3990,7 @@
       "dimensionsMeters": {
         "length": 24,
         "width": 7.6,
-        "height": 5.2,
+        "height": 5.08,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3745,12 +4001,12 @@
         ],
         "max": [
           12,
-          5.0775,
+          5.075,
           3.8
         ],
         "size": [
           24,
-          5.0775,
+          5.075,
           7.6
         ]
       },
@@ -3798,7 +4054,7 @@
       "dimensionsMeters": {
         "length": 9.5,
         "width": 17.5,
-        "height": 2.25,
+        "height": 2.23,
         "unit": "m"
       },
       "boundsMeters": {
@@ -3879,7 +4135,7 @@
       "dimensionsMeters": {
         "length": 8,
         "width": 25,
-        "height": 3.65,
+        "height": 3.63,
         "unit": "m"
       },
       "boundsMeters": {

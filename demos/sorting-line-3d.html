@@ -818,7 +818,7 @@ const Line=(()=>{
    }else{
      const end=b.end;
      const slip=d-(end?1.84:1.13), atLip=end?1.18:.97;
-     lift=.028*(smooth(0,.21,d)-smooth(end?1.84:1.13,end?2.13:1.42,d));
+     lift=.028*(smooth(0,.21,d)-smooth(end?1.12:1.13,end?1.45:1.42,d));
      if(end) {
        x=side*(.312*smooth(.14,1.12,d)+.061*smooth(1.36,1.84,d));
        s=j.target+.53*smooth(.98,1.84,d);
@@ -832,8 +832,9 @@ const Line=(()=>{
        const rim=end?14.425:1.076;
        if(end)s=M(14,rim,u);else x=side*M(.55,rim,u);
        const down=end?END_DROP:.383;
+       const startY=end?H:H+.028;
        const tip=smooth(0,.235,v);
-       y=H+.028-down*u+.019*Math.sin(Math.PI*v)+.009*Math.sin(Math.PI*tip);
+       y=startY-down*u+.019*Math.sin(Math.PI*v)+.009*Math.sin(Math.PI*tip);
        const upper=b.base+.053+level*.082;
        const drop=t-j.land+.43;
        const f=clamp(drop/.31);
@@ -845,7 +846,7 @@ const Line=(()=>{
          if(end){s=M(rim,b.s,roll);x=b.x+drift*roll}
          else {x=side*M(rim,X,roll);s=b.s+drift*roll}
          const r=clamp((drop-.31)/.12);
-         y=M(H+.028-down,upper,.125*f+.875*f*f)+.012*Math.sin(r*Math.PI);
+         y=M(startY-down,upper,.125*f+.875*f*f)+.012*Math.sin(r*Math.PI);
          stretch=1-.13*Math.sin(r*Math.PI);
          yaw=roll*(j.i%5-2)*.048;
        }
@@ -918,7 +919,7 @@ const Line=(()=>{
        }
      }
      for(const j of active)if(t>=j.divert&&bins[j.port].length===CAP)bins[j.port].length=0;
-     return {t,jobs,active,count,bins,good,pending,rejected,latest,exit,stop:this.block,feeding:jobs[n],next:this.jobs[n+1]};
+     return {t,period:this.period,jobs,active,count,bins,good,pending,rejected,latest,exit,stop:this.block,feeding:jobs[n],next:this.jobs[n+1]};
    }
  }
  return {H,V,SCAN,GAP,CAP,X,END,END_BASE,END_DROP,START,S0,RELEASE,STEP,first,bins,bin,make,pose,phase,known,label,status,stamp,smooth,M,clamp,pad,kinds,names,Run};
@@ -1190,7 +1191,7 @@ function buildMachine(W){
  }
  // Stainless open channels and rounded rubber landing edges, with independent lamps.
  function ramp(b){
-   const anchor=g(frame,b.end?b.x:.55*b.side,H+.018,b.end?-14:-b.s);
+   const anchor=g(frame,b.end?b.x:.55*b.side,b.end?H-.002:H+.018,b.end?-14:-b.s);
    anchor.rotation.y=b.end?half:(b.side>0?0:PI);
    const length=b.end?.426:.522,drop=b.end?Line.END_DROP:.383,m=Math.hypot(length,drop);
    const slide=g(anchor);slide.rotation.z=-Math.atan2(drop,length);
@@ -1222,7 +1223,7 @@ function buildMachine(W){
    box(slide,m+.006,-.056,0,.004,.016,.584,b.end?enamel:jade);
    const face=g(slide,m+.008,-.02,0);face.rotation.y=half;
    panel(face,0,0,0,.229,.064,b.id,b.end?'orange':'plain',plate);
-   const lamp=box(details,b.end?b.x:b.side*.583,H+.05,b.end?-13.972:-b.s-.338,b.end?.21:.062,.017,b.end?.061:.094,A.off,.005);
+   const lamp=box(details,b.end?b.side*.653:b.side*.583,b.end?H+.136:H+.05,b.end?-13.845:-b.s-.338,b.end?.042:.062,.017,b.end?.22:.094,A.off,.005);
    lamp.castShadow=false;
    const beacon=g(details,anchor.position.x,anchor.position.y,anchor.position.z);
    beacon.rotation.y=anchor.rotation.y;
@@ -1355,7 +1356,7 @@ function buildMachine(W){
  for(const j of sides)box(cart,j*.292,.923,0,.016,.093,.526,plate,.007);
  ao(cart,0,.004,0,1.1,1);
  batch(frame);
- function update(S){
+ function update(S,paused=false){
    const {t,stop,latest}=S;
    for(const [p,k] of movingBelts)p.position.z=-((t*V+k*.918)%13.77)-.09;
    for(const {lift,runner} of tracks){lift.position.y=H-.006;runner.position.x=0}
@@ -1389,22 +1390,26 @@ function buildMachine(W){
    tower(mode);signal(mode);
    sensors[0].material=stop?.kind==='stack'?stopBeam:A.go;
    sensors[1].material=stop?stopBeam:A.go;
-   drawMonitor(tx,S);
+   drawMonitor(tx,S,paused);
  }
  return update;
 }
-function drawMonitor(tx,S){
+function drawMonitor(tx,S,paused=false){
  const j=S.latest,t=S.t,live=j?Line.status(j,t):'IDLE';
- const sig=[j?.i,live,S.jobs.length,S.good,S.rejected,S.pending.length,S.feeding.period,S.stop?.i].join('/');
+ const period=S.period??S.feeding.period;
+ const sig=[j?.i,live,S.jobs.length,S.good,S.rejected,S.pending.length,period,S.stop?.i,paused?1:0].join('/');
  if(tx.userDataSig===sig)return;tx.userDataSig=sig;
  const c=tx.image.getContext('2d'),dark='#3d3b32',white='#fffdf5',green='#187353',amber='#c9521d',cyan='#10697b';
  function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
  function text(a,x,y,n,col,align='left'){c.font='bold '+n+'px "Segoe UI",Arial,sans-serif';c.textAlign=align;c.fillStyle=col;c.fillText(a,x,y)}
  rect(0,0,1024,640,white);rect(0,0,1024,105,cyan);
  text('FORGETWIN  /  AUTO SORT',36,69,46,white);text('PLC  ·  01    SIM',990,66,34,white,'right');
- rect(28,132,968,99,S.stop?'#ffe1cf':'#def5e8');
- text(S.stop?'INTERLOCK STOP':'AUTO RUNNING',50,196,42,S.stop?amber:green);
- text('14 m  /  30 CHUTES  /  '+S.feeding.period+' s/bag',964,195,36,dark,'right');
+ const bannerBg=S.stop?'#ffe1cf':paused?'#f7edd6':'#def5e8';
+ const bannerCol=S.stop?amber:paused?'#996218':green;
+ const bannerTxt=S.stop?'INTERLOCK STOP':paused?'PAUSED':'AUTO RUNNING';
+ rect(28,132,968,99,bannerBg);
+ text(bannerTxt,50,196,42,bannerCol);
+ text('14 m  /  30 CHUTES  /  '+period+' s/bag',964,195,36,dark,'right');
  text('LAST SCAN',37,300,32,cyan);text(j?Line.label(j,t):'—',39,377,56,dark);
  text('TARGET',676,300,32,cyan);text(j&&Line.known(j,t)?j.dest.id:'—',676,377,64,j?.dest.end?amber:green);
  rect(33,417,956,3,'#dad7c8');
@@ -1705,7 +1710,7 @@ function makeView(W,packages,canvas,feed,change,selected){
  function shot(S,j){
    let w=canvas.clientWidth,h=canvas.clientHeight,r=w/h;
    const feed=look(-.028,1.017,-.413,-2.93,1.57,2.36,36);
-   const scan=look(0,1.29,-1.278,1.38,1.26,1.78,36);
+   const scan=look(0,1.40,-1.28,1.56,1.34,2.04,39);
    if(view==='free'&&manual)return manual;
    if(view==='hero'&&r>=.91)return look(0,.48,-4.856,8.70,6.51,17.40,16.62);
    if(view==='bin')return sideShot(bin);
@@ -1991,9 +1996,9 @@ function dialogUI(api){
    $('pickBin').onclick=()=>b.end?records('pending'):trial('ok',b.k)
  }
  function rate(){
-   const {run,S}=get();modal('Induction Cycle Rate','HMI Parameters  /  PLC-01');
+   const {run}=get();modal('Induction Cycle Rate','HMI Parameters  /  PLC-01');
    let chosen=run.period;
-   body.innerHTML='<p>Current induction interval: '+S.feeding.period+' sec/bag. Changes apply from the next parcel without rewriting history.</p>'+
+   body.innerHTML='<p>Current induction interval: '+run.period+' sec/bag. Changes apply from the next parcel without rewriting history.</p>'+
      '<div class="bar chooseRate">'+[9,10,12,15].map(n=>'<button data-sec="'+n+'">'+n+' s / bag</button>').join('')+'</div>'+
      '<p id="computed"></p><p>Calculated over a 12.5-hour net shift (excluding downtime). Playback speed multiplier affects viewing speed only.</p>'+
      '<div class="foot"><button class="soft" id="rateBack">Cancel</button><button class="primary" id="rateOK">Apply Cycle Rate</button></div>';
@@ -2003,7 +2008,7 @@ function dialogUI(api){
    };
    for(const btn of body.querySelectorAll('[data-sec]'))btn.onclick=()=>{chosen=Number(btn.dataset.sec);refresh()};
    refresh();$('rateBack').onclick=close;
-   $('rateOK').onclick=()=>{run.setPeriod(chosen);close();notify('Cycle set to '+chosen+' s / bag for upcoming parcels')};
+   $('rateOK').onclick=()=>{if(api.setPeriod)api.setPeriod(chosen);else run.setPeriod(chosen);close();notify('Cycle set to '+chosen+' s / bag for upcoming parcels')};
  }
  function about(){
    modal('System Specifications & Controls','ForgeTwin  /  30-Chute Sortation Line');
@@ -2133,6 +2138,7 @@ function dialogUI(api){
    sound.update(S,true,true);paint()
  }
  const dialogs=dialogUI({$,modal,close,notify,get:()=>({S,job,run}),add,
+   setPeriod(sec){run.setPeriod(sec);S=run.snapshot();paint()},
    review(j){run.review(j);S=run.snapshot();paint()},
    replay(j){seek(j.start,j.i,'follow',true)},
    bin(b){view.set('bin',b)}
@@ -2166,7 +2172,8 @@ function dialogUI(api){
    }
    if(dirty||view.transitioning){
      dirty=false;
-     machine(S);bags.update(S);view.update(S,job,fold,quiet,dt);
+     if(S.period!==run.period)S=run.snapshot();
+     machine(S,paused);bags.update(S);view.update(S,job,fold,quiet,dt);
      if(!fold&&!quiet)view.capture(S,job);
      W.draw();render();
      if(!shown){$('loading').hidden=true;shown=true}
